@@ -39,22 +39,93 @@ Tra-la-la,
 Ailsa 🎤✨`,
 };
 
-const SONG_OF_WEEK = {
+type WeekItem = { label?: string; text: string };
+type WeekSection = { heading: string; intro?: string; items: WeekItem[] };
+
+const SONG_OF_WEEK: Record<"en" | "fr", { title: string; sections: WeekSection[] }> = {
   en: {
-    title: "This Week: Review Week 1 🎶",
-    body: `No new song this week — we've learned all 10! Now we put the whole show together, start to finish, in the order we will sing it.
-
-Before choir, take a few minutes with the recordings and the YouTube links, follow along in your binder in showcase order, and highlight your own part on each song (Pink and Blue alternate between melody and parts — the concert song list shows which part you sing).
-
-Your checklist: your binder with all 10 songs in showcase order, your part highlighted, your glasses and some water.`,
+    title: "Week 12 – Review Week 2 🎶",
+    sections: [
+      {
+        heading: "This week in rehearsal",
+        items: [
+          { text: "We pick up where we left off on the concert list and finish reviewing the rest of the songs." },
+          { text: "We practise walking on, placement on stage, binder hold and page transitions." },
+          { text: "Review weeks are closed to guests, so we can focus and get ready for show night." },
+        ],
+      },
+      {
+        heading: "Please bring your binder, ready to go",
+        items: [
+          { label: "All ten songs, in showcase order.", text: "Please have your binder in order before you arrive, so we do not lose rehearsal time sorting pages." },
+          { label: "No screens.", text: "We sing from our binders in review weeks, just as we will on show night." },
+          { label: "Highlight your part.", text: "Mark your Pink or Blue part so you can find it quickly." },
+          { label: "Glasses and water.", text: "Bring your glasses if you need them, and a water bottle." },
+        ],
+      },
+      {
+        heading: "Rehearsal reminders from Week 1",
+        items: [
+          { label: "Listen up front.", text: "Please keep chatting to a minimum during rehearsal, so everyone can hear the notes and instructions." },
+          { label: "Look up and smile.", text: "Lift your eyes from the binder as often as you can. Our audience wants to see your faces, not the tops of your binders." },
+          { label: "Sing out.", text: "This is our chance to sing the songs at full voice and settle anything that still feels unsure. If something is not clear, please ask." },
+        ],
+      },
+      {
+        heading: "Show night reminders",
+        intro: "Our showcases are December 7 to 10. A few details to keep in mind:",
+        items: [
+          { label: "Dress rehearsal at 5:30 PM.", text: "Please arrive in time for the full dress rehearsal at 5:30 PM on your showcase night." },
+          { label: "Guests arrive at 6:30 PM.", text: "The show starts at 7:00 PM sharp, admission is free, and no reservation is needed." },
+          { label: "What to wear:", text: "dark bottoms of any type, and a solid colour top. Black, white and grey count as solid colours. No patterns, please." },
+          { label: "No fragrances, please.", text: "Many singers are sensitive to scent, on rehearsal nights and on show night." },
+          { label: "Water:", text: "water bottles are welcome, kept in a plastic container." },
+          { label: "Food collection:", text: "we will be collecting non-perishable items, including pharmaceutical items, to be donated locally in each area. Thank you for anything you and your guests can bring." },
+        ],
+      },
+    ],
   },
   fr: {
-    title: "Cette semaine : semaine de révision 1 🎶",
-    body: `Pas de nouvelle chanson cette semaine — nous avons appris les 10! Nous assemblons maintenant tout le spectacle, du début à la fin, dans l'ordre où nous allons le chanter.
-
-Avant la chorale, prenez quelques minutes avec les enregistrements et les liens YouTube, suivez dans votre cartable dans l'ordre du spectacle, et surlignez votre partie dans chaque chanson (Rose et Bleu alternent entre la mélodie et les harmonies — la liste des chansons du spectacle indique quelle partie vous chantez).
-
-Votre liste : votre cartable avec les 10 chansons dans l'ordre du spectacle, votre partie surlignée, vos lunettes et de l'eau.`,
+    title: "Semaine 12 – Semaine de révision 2 🎶",
+    sections: [
+      {
+        heading: "Cette semaine en répétition",
+        items: [
+          { text: "Nous reprenons là où nous nous sommes arrêtés dans la liste du concert et terminons la révision du reste des chansons." },
+          { text: "Nous pratiquons l'entrée sur scène, les places sur scène, la tenue du cartable et les tournes de pages." },
+          { text: "Les semaines de révision sont fermées aux invités, pour que nous puissions nous concentrer et nous préparer pour le soir du spectacle." },
+        ],
+      },
+      {
+        heading: "Apportez votre cartable, prêt à utiliser",
+        items: [
+          { label: "Les dix chansons, dans l'ordre du spectacle.", text: "Veuillez mettre votre cartable en ordre avant d'arriver, pour ne pas perdre de temps de répétition à trier les pages." },
+          { label: "Pas d'écran.", text: "Pendant les semaines de révision, nous chantons à partir de nos cartables, comme nous le ferons le soir du spectacle." },
+          { label: "Surlignez votre partie.", text: "Marquez votre partie Rose ou Bleu pour la retrouver rapidement." },
+          { label: "Lunettes et eau.", text: "Apportez vos lunettes si vous en avez besoin, et une bouteille d'eau." },
+        ],
+      },
+      {
+        heading: "Rappels de répétition de la semaine 1",
+        items: [
+          { label: "Écoutez bien.", text: "Veuillez limiter les conversations pendant la répétition, pour que tout le monde puisse entendre les notes et les consignes." },
+          { label: "Levez les yeux et souriez.", text: "Levez les yeux de votre cartable aussi souvent que possible. Notre public veut voir vos visages, pas le dessus de vos cartables." },
+          { label: "Chantez à pleine voix.", text: "C'est notre chance de chanter les chansons à pleine voix et de régler tout ce qui semble encore incertain. Si quelque chose n'est pas clair, n'hésitez pas à demander." },
+        ],
+      },
+      {
+        heading: "Rappels pour le soir du spectacle",
+        intro: "Nos spectacles ont lieu du 7 au 10 décembre. Quelques détails à garder en tête :",
+        items: [
+          { label: "Répétition générale à 17 h 30.", text: "Veuillez arriver à temps pour la répétition générale complète à 17 h 30 le soir de votre spectacle." },
+          { label: "Les invités arrivent à 18 h 30.", text: "Le spectacle commence à 19 h précises, l'entrée est gratuite et aucune réservation n'est nécessaire." },
+          { label: "Tenue :", text: "un bas foncé de votre choix et un haut de couleur unie. Le noir, le blanc et le gris comptent comme des couleurs unies. Pas de motifs, s'il vous plaît." },
+          { label: "Pas de parfum, s'il vous plaît.", text: "Plusieurs choristes sont sensibles aux odeurs, lors des répétitions comme le soir du spectacle." },
+          { label: "Eau :", text: "les bouteilles d'eau sont les bienvenues, rangées dans un contenant en plastique." },
+          { label: "Collecte de denrées :", text: "nous recueillerons des articles non périssables, y compris des produits pharmaceutiques, qui seront donnés localement dans chaque région. Merci pour tout ce que vous et vos invités pourrez apporter." },
+        ],
+      },
+    ],
   },
 };
 
@@ -246,8 +317,21 @@ export function MemberWelcomeMessage({ belowSong }: { belowSong?: ReactNode } = 
           </div>
           <h2 className="font-heading font-bold text-xl md:text-2xl text-foreground">{song.title}</h2>
         </div>
-        <div className="text-base text-foreground/90 whitespace-pre-line leading-relaxed">
-          {song.body}
+        <div className="space-y-5 text-base text-foreground/90 leading-relaxed">
+          {song.sections.map((section) => (
+            <section key={section.heading}>
+              <h3 className="font-heading font-bold text-lg text-foreground mb-2">{section.heading}</h3>
+              {section.intro && <p className="mb-2">{section.intro}</p>}
+              <ul className="list-disc space-y-1.5 pl-5">
+                {section.items.map((item) => (
+                  <li key={item.text}>
+                    {item.label && <strong className="font-semibold text-foreground">{item.label} </strong>}
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </div>
 
