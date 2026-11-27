@@ -45,7 +45,7 @@ const EMPTY_COUNTS = {
 
 const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = {
   "choir-tonight": "fall-2026-choir-tonight-week11-v1",
-  "resources-week3-paid": "fall-2026-resources-week11-paid-v1",
+  "resources-week3-paid": "fall-2026-resources-week13-paid-v1",
   "early-reg-showcase": "winter-2027-early-reg-showcase-invite-v1",
 };
 
@@ -64,8 +64,8 @@ const SEGMENTS: { key: Segment; title: string; description: string; color: strin
   },
   {
     key: "resources-week3-paid",
-    title: "Week 11 — Review Week 1 Resources",
-    description: "Send by location to paid members. Review Week 1: how the review weeks work, binder in showcase order, Pink/Blue parts and the concert song list, things to bring, extra practice, the four review links (with each location's video playlist), showcase song introductions, February registration and the Google review box. Bilingual EN/FR.",
+    title: "Week 13 — Review Week 3 Resources",
+    description: "Send by location to paid members. Review Week 3: final full concert run-through, song introductions, binders, showcase arrival times, clothing, no fragrance, water bottles and local food collection. Includes the existing resources and location video links. Bilingual EN/FR.",
     color: "bg-pink-50 border-pink-300",
   },
 ];

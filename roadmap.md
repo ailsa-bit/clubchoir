@@ -48,3 +48,8 @@
 ## Week 13 — Review Week 3
 - [x] Update Ailsa’s bilingual note from the uploaded draft, without a song list or potluck details.
 - [x] Update the bilingual This Week box for the full concert run-through and verify the signed-in page in English and French.
+
+
+## Week 13 resources email
+- [x] Replace Week 11 resources email with Ailsa’s Week 13 English message and French translation; preserve resource links and paid location targeting.
+- [x] Reset Week 13 tracking, deploy and verify all four location previews without sending; 241 eligible members, all not yet emailed.

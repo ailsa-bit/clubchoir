@@ -30,7 +30,7 @@ const CAMPAIGN_KEYS: Record<Segment, string> = {
   "binder-count-unpaid": "fall-2026-binder-count-unpaid-v1",
   "binder-count-considering": "fall-2026-binder-count-considering-v1",
   
-  "resources-week3-paid": "fall-2026-resources-week11-paid-v1",
+  "resources-week3-paid": "fall-2026-resources-week13-paid-v1",
   "welcome-new-paid": "fall-2026-welcome-new-paid-v1",
   "welcome-late-paid": "fall-2026-welcome-late-paid-v1",
   "choir-tonight": "fall-2026-choir-tonight-week11-v1",
@@ -698,69 +698,55 @@ function renderResourcesWeek3(r: Recipient) {
         </div>
       </div>`).join("");
   };
-  const reviewBox = (lang: "en" | "fr") => {
-    const lines = lang === "en" ? [
-      `📖 <strong>No more screen at rehearsal</strong> as of Monday, November 16 — please bring your <strong>binder every week</strong>, with your lyric sheets in <strong>showcase order</strong>.`,
-      `✅ Check that you have <strong>all 10 songs</strong> in your binder.`,
-      `🎨 <strong>Pink and Blue</strong> alternate between melody and parts depending on the song, so check the concert song list for which part you sing on each song, and <strong>highlight your own part</strong>.`,
-      `🖨️ The concert song list is in the portal, and I will print additional copies for those of you who did not get one this week.`,
-      `🚪 Review weeks are <strong>closed to guests</strong>.`,
-    ] : [
-      `📖 <strong>Plus d'écran aux répétitions</strong> à partir du lundi 16 novembre — veuillez apporter votre <strong>cartable chaque semaine</strong>, avec vos feuilles de paroles dans <strong>l'ordre du spectacle</strong>.`,
-      `✅ Vérifiez que vous avez bien <strong>les 10 chansons</strong> dans votre cartable.`,
-      `🎨 <strong>Rose et Bleu</strong> alternent entre la mélodie et les harmonies selon la chanson : consultez la liste des chansons du spectacle pour savoir quelle partie vous chantez dans chaque chanson, et <strong>surlignez votre partie</strong>.`,
-      `🖨️ La liste des chansons du spectacle est sur le portail, et j'imprimerai des copies supplémentaires pour celles et ceux qui n'en ont pas reçu cette semaine.`,
-      `🚪 Les semaines de révision sont <strong>fermées aux invités</strong>.`,
-    ];
-    return `
-    <div style="background:#fdf2f8;border-left:4px solid #f472b6;border-radius:10px;padding:14px 18px;margin:18px 0;">
-      <div style="font-weight:700;color:#9d174d;margin-bottom:6px;font-family:Quicksand,Arial,sans-serif;">${lang === "en" ? "Getting ready for the review weeks" : "Pour bien se préparer aux semaines de révision"}</div>
-      ${lines.map((l) => `<p style="margin:6px 0;font-size:15px;color:#831843;line-height:1.55;">${l}</p>`).join("")}
-    </div>`;
-  };
-  const bringBox = (lang: "en" | "fr") => `
-    <div style="background:#eff6ff;border-left:4px solid #3b82f6;border-radius:10px;padding:14px 18px;margin:18px 0;">
-      <div style="font-weight:700;color:#1e3a8a;margin-bottom:6px;font-family:Quicksand,Arial,sans-serif;">${lang === "en" ? "A few things to bring" : "Quelques choses à apporter"}</div>
-      <p style="margin:3px 0;font-size:15px;color:#1e3a8a;">👓 ${lang === "en" ? "<strong>Your glasses</strong>" : "<strong>Vos lunettes</strong>"}</p>
-      <p style="margin:3px 0;font-size:15px;color:#1e3a8a;">💧 ${lang === "en" ? "<strong>Water</strong> — these preparation weeks might feel a little more intense, and singing is thirsty work!" : "<strong>De l'eau</strong> — ces semaines de préparation pourraient être un peu plus intenses, et chanter donne soif!"}</p>
-    </div>`;
   const inner = `
-    ${greetEn(r)}
-    <p style="${P}">Welcome to <strong>Review Week 1</strong>! 🎶 No new song this week — we have learned all 10, and now the fun really starts: we put the whole show together, start to finish, in the order we will sing it.</p>
-    <p style="${P}"><strong>Here is how the review weeks will roll out:</strong> this upcoming week and next, we will go through as many songs as we can, singing each one right through and then going back to the moments that need a little more love. I am hoping we will get through all 10 songs in the first two weeks. In week three, we will have a full rehearsal standing in position, just like show night.</p>
-    ${reviewBox("en")}
-    ${BTN(CONCERT_LIST_URL, "Open the concert song list")}
-    ${bringBox("en")}
-    <p style="${P}">💪 <strong>Want some extra practice?</strong> You are welcome to join any of the other choirs during the week for an additional rehearsal. It is completely optional, but it is there for you if you want it. And do review the material available to you: the YouTube links and the recordings in the portal.</p>
-    <p style="${P}"><strong>To review this week:</strong></p>
-    ${linkBox("en")}
-    <p style="${P}">🎤 <strong>One more thing:</strong> as I mentioned this week, I will be looking for members to introduce the songs at the showcase. I will provide the introductions this week, and you are welcome to edit or adjust yours — a personal story is always fun! You can translate it to French or create a bilingual version, that is entirely up to you. If you would like to take on this task, <a href="mailto:${CONTACT}" style="color:#f472b6;">send me an email</a> and let me know which song you would like — first come, first served!</p>
-    <p style="${P}">📝 <strong>Registration for our February session is already open!</strong></p>
-    ${BTN(REGISTER_URL, "Register for February")}
-    <p style="${P}">⭐ Got a minute? A quick Google review helps new singers find Club Choir — thank you!</p>
-    ${BTN("https://g.page/r/CU1hiLJTYmtXEAE/review", "Leave us a Google review")}
-    <p style="${P}">I look forward to a full week of singing — see you at choir!</p>
+    <p style="${P}">Hi everyone,</p>
+    <p style="${P}">We are almost there! Next week, Review Week 3, this is our final rehearsal week before showcase week. Here is what is ahead, and a few friendly reminders.</p>
+    <p style="${P}"><strong>This week</strong></p>
+    <p style="${P}">We will run the full concert from start to finish, standing in our places, with the song introductions in between each song. If you are introducing a song, this is the week to practise saying it out loud.</p>
+    <p style="${P}">Please bring your binder, with your lyric sheets in showcase order and your part highlighted, plus your glasses and water. Review weeks are closed to guests, and if you cannot make your showcase night, please let me know as soon as possible.</p>
+    <p style="${P}"><strong>Show night, arrival times</strong></p>
+    <p style="${P}">On the night of your showcase, I will be at the venue from 5:00 PM, and our full dress rehearsal starts at 5:30 PM, so please arrive in time to be ready for 5:30. Friends and family start arriving at 6:30 PM, and around 6:50 PM I will gather everyone in the waiting area before we walk on stage.</p>
+    <p style="${P}"><strong>What to wear</strong></p>
+    <p style="${P}">Dark bottoms, jeans, pants or a skirt, any style is fine as long as they are dark. On top, a solid colour top, any style, as long as it is one solid colour. Black, white and grey count as colours too. The one thing to avoid is patterns.</p>
+    <p style="${P}"><strong>No perfume, please</strong></p>
+    <p style="${P}">Please do not wear any fragrance on show night. When we sing this close together, perfume can really affect people's breathing, and some of us have sensitivities and allergies. Thank you for keeping the air clear for everyone.</p>
+    <p style="${P}"><strong>Water bottles</strong></p>
+    <p style="${P}">You are welcome to bring a water bottle, just please pop it into a plastic container, so if it falls or gets kicked over it will not make a loud noise on the floor.</p>
+    <p style="${P}"><strong>Free concert, food collection</strong></p>
+    <p style="${P}">As always, our concert is free for all our friends and family. In exchange, we are collecting non-perishable items, including pharmaceutical items, to donate to a local organization in each area. Please bring something if you can.</p>
+    <p style="${P}">See you next week, and thank you for all the joy you bring to every rehearsal!</p>
     ${SIGN}
+    <p style="${P}"><strong>Your review links</strong></p>
+    ${BTN(CONCERT_LIST_URL, "Open the concert song list")}
+    ${linkBox("en")}
+    ${BTN(REGISTER_URL, "Register for February")}
+    ${BTN("https://g.page/r/CU1hiLJTYmtXEAE/review", "Leave us a Google review")}
     ${DIVIDER}
-    ${greetFr(r)}
-    <p style="${P}">Bienvenue à la <strong>semaine de révision 1</strong>! 🎶 Pas de nouvelle chanson cette semaine — nous avons appris les 10, et c'est maintenant que le plaisir commence vraiment : nous assemblons tout le spectacle, du début à la fin, dans l'ordre où nous allons le chanter.</p>
-    <p style="${P}"><strong>Voici comment se dérouleront les semaines de révision :</strong> cette semaine et la suivante, nous passerons en revue le plus de chansons possible, en chantant chacune du début à la fin, puis en revenant sur les passages qui ont besoin d'un peu plus d'amour. J'espère que nous aurons repassé les 10 chansons au cours des deux premières semaines. À la troisième semaine, nous ferons une répétition complète debout, en position, exactement comme le soir du spectacle.</p>
-    ${reviewBox("fr")}
+    <p style="${P}">Bonjour à toutes et à tous,</p>
+    <p style="${P}">Nous y sommes presque ! La semaine prochaine, ce sera la semaine de révision 3, notre dernière semaine de répétition avant la semaine des spectacles. Voici ce qui nous attend, ainsi que quelques petits rappels.</p>
+    <p style="${P}"><strong>Cette semaine</strong></p>
+    <p style="${P}">Nous répéterons le concert complet du début à la fin, debout à nos places, avec les présentations entre chaque chanson. Si vous présentez une chanson, c'est le moment de vous exercer à la présenter à voix haute.</p>
+    <p style="${P}">Apportez votre cartable, avec vos feuilles de paroles dans l'ordre du spectacle et votre partie surlignée, ainsi que vos lunettes et de l'eau. Les semaines de révision sont fermées aux invités. Si vous ne pouvez pas être là le soir de votre spectacle, veuillez me le dire dès que possible.</p>
+    <p style="${P}"><strong>Le soir du spectacle : heures d'arrivée</strong></p>
+    <p style="${P}">Le soir de votre spectacle, je serai sur place dès 17 h, et notre répétition générale complète commence à 17 h 30. Veuillez donc arriver à temps pour être prêts à 17 h 30. Les amis et la famille commencent à arriver à 18 h 30, et vers 18 h 50, je rassemblerai tout le monde dans l'espace d'attente avant notre entrée sur scène.</p>
+    <p style="${P}"><strong>Quoi porter</strong></p>
+    <p style="${P}">Un bas foncé : un jean, un pantalon ou une jupe, peu importe le style, pourvu qu'il soit foncé. Pour le haut, une couleur unie, peu importe le style, tant qu'il s'agit d'une seule couleur. Le noir, le blanc et le gris comptent aussi comme des couleurs. La seule chose à éviter, ce sont les motifs.</p>
+    <p style="${P}"><strong>Pas de parfum, s'il vous plaît</strong></p>
+    <p style="${P}">Veuillez ne porter aucun parfum ni produit parfumé le soir du spectacle. Lorsque nous chantons aussi près les uns des autres, le parfum peut vraiment affecter la respiration, et certains d'entre nous ont des sensibilités et des allergies. Merci de garder l'air sans parfum pour tout le monde.</p>
+    <p style="${P}"><strong>Bouteilles d'eau</strong></p>
+    <p style="${P}">Vous pouvez apporter une bouteille d'eau. Placez-la simplement dans un contenant en plastique pour qu'elle ne fasse pas de bruit sur le plancher si elle tombe ou si quelqu'un la renverse accidentellement avec le pied.</p>
+    <p style="${P}"><strong>Concert gratuit et collecte de denrées</strong></p>
+    <p style="${P}">Comme toujours, notre concert est gratuit pour tous nos amis et nos familles. En échange, nous recueillons des articles non périssables, y compris des produits pharmaceutiques, pour les donner à un organisme local dans chaque région. Apportez quelque chose si vous le pouvez.</p>
+    <p style="${P}">À la semaine prochaine, et merci pour toute la joie que vous apportez à chaque répétition !</p>
+    ${SIGN}
+    <p style="${P}"><strong>Vos liens pour réviser</strong></p>
     ${BTN(CONCERT_LIST_URL, "Voir la liste des chansons du spectacle")}
-    ${bringBox("fr")}
-    <p style="${P}">💪 <strong>Envie de pratiquer un peu plus?</strong> Vous êtes les bienvenus à n'importe quelle autre chorale pendant la semaine pour une répétition supplémentaire. C'est entièrement facultatif, mais c'est là pour vous si vous le souhaitez. Et n'hésitez pas à revoir le matériel à votre disposition : les liens YouTube et les enregistrements sur le portail.</p>
-    <p style="${P}"><strong>À réviser cette semaine :</strong></p>
     ${linkBox("fr")}
-    <p style="${P}">🎤 <strong>Une dernière chose :</strong> comme je l'ai mentionné cette semaine, je cherche des membres pour présenter les chansons au spectacle. Je fournirai les présentations cette semaine, et vous pourrez modifier ou adapter la vôtre — une histoire personnelle, c'est toujours sympathique! Vous pouvez la traduire en français ou en faire une version bilingue, c'est entièrement à vous de choisir. Si cette tâche vous intéresse, <a href="mailto:${CONTACT}" style="color:#f472b6;">envoyez-moi un courriel</a> en m'indiquant la chanson que vous aimeriez présenter — premier arrivé, premier servi!</p>
-    <p style="${P}">📝 <strong>Les inscriptions pour notre session de février sont déjà ouvertes!</strong></p>
     ${BTN(REGISTER_URL, "S'inscrire pour février")}
-    <p style="${P}">⭐ Vous avez une minute? Un petit avis Google aide de nouveaux choristes à découvrir Club Choir — merci!</p>
-    ${BTN("https://g.page/r/CU1hiLJTYmtXEAE/review", "Laisser un avis Google")}
-    <p style="${P}">J'ai hâte de vivre une belle semaine de chant avec vous — à bientôt à la chorale!</p>
-    ${SIGN}`;
+    ${BTN("https://g.page/r/CU1hiLJTYmtXEAE/review", "Laisser un avis Google")}`;
   return {
-    subject: `Week 11 — Review Week 1 is here, and the whole show comes together! 🎶 / Semaine 11 — La révision commence, le spectacle prend forme!`,
-    html: wrap(inner, "Review Week 1 — no new song this week: we put the whole show together, in showcase order. Bring your binder!"),
+    subject: `Week 13 — Review Week 3: our final rehearsal week! / Semaine 13 — Révision 3 : notre dernière semaine de répétition !`,
+    html: wrap(inner, "Review Week 3 — our final rehearsal before showcase week. Full concert run-through and show night reminders."),
   };
 }
 
