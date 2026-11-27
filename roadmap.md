@@ -44,3 +44,7 @@
 - [x] Bilingual Week 11 resources email with per-location video playlist and fresh counter (unsent).
 - [x] Week 11 note from Ailsa and Review Week box on My Choir.
 - [x] Post the concert song list PDF (showcase order, Pink/Blue parts, dates) on the song resources page.
+
+## Week 13 — Review Week 3
+- [x] Update Ailsa’s bilingual note from the uploaded draft, without a song list or potluck details.
+- [x] Update the bilingual This Week box for the full concert run-through and verify the signed-in page in English and French.
