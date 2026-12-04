@@ -11,7 +11,8 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 
-type Segment = "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase";
+type Segment = "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+const SW = ["showcase-week-montreal", "showcase-week-hudson", "showcase-week-saint-hubert", "showcase-week-pointe-claire"] as const;
 
 const LOCATIONS = ["Montreal", "Hudson", "Saint-Hubert", "Pointe-Claire"] as const;
 type LocationFilter = "all" | (typeof LOCATIONS)[number] | "unknown";
@@ -41,15 +42,44 @@ const EMPTY_COUNTS = {
   "early-reg-showcase": 0,
   "choir-tonight": 0,
   "resources-week3-paid": 0,
+  ...Object.fromEntries(SW.map((k) => [k, 0])),
 } as Record<Segment, number>;
 
 const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = {
   "choir-tonight": "fall-2026-choir-tonight-week11-v1",
   "resources-week3-paid": "fall-2026-resources-week13-paid-v1",
   "early-reg-showcase": "winter-2027-early-reg-showcase-invite-v1",
+  "showcase-week-montreal": "fall-2026-showcase-week-montreal-v1",
+  "showcase-week-hudson": "fall-2026-showcase-week-hudson-v1",
+  "showcase-week-saint-hubert": "fall-2026-showcase-week-saint-hubert-v1",
+  "showcase-week-pointe-claire": "fall-2026-showcase-week-pointe-claire-v1",
 };
 
 const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [
+  {
+    key: "showcase-week-montreal",
+    title: "Showcase Week — Montreal",
+    description: "For Montreal paid members only. Thank-you opening, Monday Dec 7 concert at Paroisse Notre-Dame-de-Grâce with parking, concert-night reminders and closing. English first, then French.",
+    color: "bg-rose-50 border-rose-300",
+  },
+  {
+    key: "showcase-week-hudson",
+    title: "Showcase Week — Hudson",
+    description: "For Hudson paid members only. Thank-you opening, Tuesday Dec 8 concert at Hudson Community Centre with potluck, concert-night reminders and closing. English first, then French.",
+    color: "bg-rose-50 border-rose-300",
+  },
+  {
+    key: "showcase-week-saint-hubert",
+    title: "Showcase Week — Saint-Hubert",
+    description: "For Saint-Hubert paid members only. Thank-you opening, Wednesday Dec 9 concert at St-Gabriel Catholic Church with potluck, concert-night reminders and closing. English first, then French.",
+    color: "bg-rose-50 border-rose-300",
+  },
+  {
+    key: "showcase-week-pointe-claire",
+    title: "Showcase Week — Pointe-Claire",
+    description: "For Pointe-Claire paid members only. Thank-you opening, Thursday Dec 10 concert at Valois United Church with parking and potluck, concert-night reminders and closing. English first, then French.",
+    color: "bg-rose-50 border-rose-300",
+  },
   {
     key: "early-reg-showcase",
     title: "Feb 2027 Early Registrants + Newsletter — Winter Showcase Invitation",
@@ -83,13 +113,15 @@ const Campaigns = () => {
     "early-reg-showcase": {},
     "choir-tonight": {},
     "resources-week3-paid": {},
-  });
+    ...Object.fromEntries(SW.map((k) => [k, {}])),
+  } as any);
   const [locFilter, setLocFilter] = useState<Record<Segment, LocationFilter>>({
     "showcase-invitations": "all",
     "early-reg-showcase": "all",
     "choir-tonight": "all",
     "resources-week3-paid": "all",
-  });
+    ...Object.fromEntries(SW.map((k) => [k, "all"])),
+  } as any);
   const [sentCounts, setSentCounts] = useState<Record<Segment, number>>({ ...EMPTY_COUNTS });
   const [newCounts, setNewCounts] = useState<Record<Segment, number | null>>({ ...EMPTY_COUNTS } as unknown as Record<Segment, number | null>);
   const [newByLocation, setNewByLocation] = useState<Record<Segment, Record<string, number>>>({
@@ -97,7 +129,8 @@ const Campaigns = () => {
     "early-reg-showcase": {},
     "choir-tonight": {},
     "resources-week3-paid": {},
-  });
+    ...Object.fromEntries(SW.map((k) => [k, {}])),
+  } as any);
 
   const [previewSegment, setPreviewSegment] = useState<Segment | null>(null);
   const [previewHtml, setPreviewHtml] = useState<string>("");

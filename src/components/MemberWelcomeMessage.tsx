@@ -10,7 +10,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Announcement = Database["public"]["Tables"]["weekly_announcements"]["Row"];
 
-const DEFAULT_TITLE = { en: "Week 13 — A Note from Ailsa", fr: "Semaine 13 — Un mot d'Ailsa" };
+const DEFAULT_TITLE = { en: "Showcase Week — A Note from Ailsa", fr: "Semaine des concerts — Un mot d'Ailsa" };
 
 const REVIEW_URL = "https://g.page/r/CU1hiLJTYmtXEAE/review";
 
@@ -19,26 +19,44 @@ const PLAYLIST_URL = "https://youtube.com/playlist?list=PLRCosHNTvops&si=2TDdHam
 const DEFAULT_MESSAGE = {
   en: `Hello wonderful singers!
 
-Welcome to Review Week 3, our final rehearsal week before showcase week! This week we put it all together: a full run-through of the concert from start to finish, standing in our places, with the song introductions in between each song. If you are introducing a song, this is the week to practise saying it out loud.
+Showcase week is here — and before anything else, I just want to say thank you. We have worked so hard together this session: ten songs, harmonies built from scratch, and so much laughter along the way. Whether this is your first Club Choir experience or your fourth, you are — and forever will be — part of the Club Choir family. You have all made this a successful and fun Club Choir session, and I could not be prouder of what we have created together. Now comes the best part: sharing it.
 
-Please bring your binder every week, with your lyric sheets in showcase order, and check that you have all 10 songs. Pink and Blue alternate between melody and parts depending on the song, so check the concert list for which part you sing on each song, and highlight your own part. Bring your glasses and water. Review weeks are closed to guests, and if you cannot make your showcase night, please let me know as soon as possible.
+Our concerts are free, and your friends and family are warmly invited — please remind them, life gets busy and people appreciate a friendly nudge.
 
-As we run the concert, remember to smile, lift your head from your binder every once in a while, and try to make a little eye contact with the audience. Please do not hold your binder in front of your face, we want to see your beautiful faces, and we do not want anything blocking your voice. Keep your eyes and ears up front, and save the chatting with your neighbour for after rehearsal.
+Montreal — Monday, December 7
+Hudson — Tuesday, December 8
+Saint-Hubert — Wednesday, December 9
+Pointe-Claire — Thursday, December 10
 
-Showcase week is next week! I will be at the venue from 5:00 PM, and our full dress rehearsal starts at 5:30 PM, so please arrive in time to be ready for 5:30. Friends and family start arriving at 6:30 PM, and around 6:50 PM I will gather everyone in the waiting area before we walk on stage. Dark bottoms, a solid colour top, no patterns, and please, no fragrance at all on show night. Water bottles are welcome, just pop yours into a plastic container. Our concert is free, and we are collecting non-perishable items, including pharmaceutical items, to donate locally, so please bring something if you can.
+I will be at the venue from 5:00 PM, and our full dress rehearsal starts at 5:30 PM, so please arrive in time to be ready for 5:30. Friends and family start arriving at 6:30 PM, the show begins at 7:00 PM sharp, and around 6:50 PM I will gather everyone in the waiting area before we walk on stage.
 
-I look forward to another great week of singing, see you there!`,
+Dark bottoms, a solid colour top (black, white, or grey are all fine), no patterns, and please, no fragrance at all on show night. Wear or bring comfortable shoes — we will be standing for a while. Water bottles are welcome, just pop yours into a plastic container, and do not forget your glasses if you need them. If you are introducing a song, please bring your printed introduction sheet. Phones on silent during the show, please.
+
+We are collecting non-perishable items, including pharmaceutical items, to donate locally, so please bring something if you can.
+
+And we close the night with Jingle Bell Rock, with the audience singing along. Smile, lift your head from your binder every once in a while, and make a little eye contact with the audience. We want to see your beautiful faces, and we do not want anything blocking your voice.
+
+Thank you for a wonderful session. See you at the showcase!`,
   fr: `Bonjour merveilleux choristes !
 
-Bienvenue à la semaine de révision 3, notre dernière semaine de répétition avant la semaine des spectacles ! Cette semaine, nous mettons tout ensemble : une répétition complète du concert du début à la fin, debout à nos places, avec les présentations entre chaque chanson. Si vous présentez une chanson, c'est le moment de vous exercer à la présenter à voix haute.
+La semaine des concerts est arrivée — et avant toute chose, je veux simplement vous dire merci. Nous avons travaillé si fort ensemble cette session : dix chansons, des harmonies construites à partir de zéro, et tellement de rires en chemin. Que ce soit votre première expérience Club Choir ou votre quatrième, vous faites partie — et vous ferez toujours partie — de la famille Club Choir. Vous avez toutes et tous fait de cette session un succès et un moment de pur plaisir, et je ne pourrais pas être plus fière de ce que nous avons créé ensemble. Maintenant, le meilleur reste à venir : le partager.
 
-Apportez votre cartable chaque semaine, avec vos paroles dans l'ordre du spectacle, et vérifiez que vous avez les 10 chansons. Les groupes Rose et Bleu alternent entre la mélodie et les autres parties selon la chanson : consultez donc la liste du concert pour savoir quelle partie vous chantez pour chaque chanson, et surlignez votre propre partie. Apportez vos lunettes et de l'eau. Les semaines de révision sont fermées aux invités. Si vous ne pouvez pas être là le soir de votre spectacle, veuillez me le dire dès que possible.
+Nos concerts sont gratuits, et vos amis et votre famille sont chaleureusement invités — pensez à le leur rappeler : la vie est occupée et un petit rappel amical est toujours apprécié.
 
-Pendant la répétition du concert, pensez à sourire, à lever la tête de votre cartable de temps en temps et à regarder un peu le public dans les yeux. Ne tenez pas votre cartable devant votre visage : nous voulons voir vos beaux visages et ne voulons rien qui bloque votre voix. Gardez les yeux et les oreilles tournés vers l'avant et réservez les conversations avec votre voisin pour après la répétition.
+Montréal — lundi 7 décembre
+Hudson — mardi 8 décembre
+Saint-Hubert — mercredi 9 décembre
+Pointe-Claire — jeudi 10 décembre
 
-La semaine des spectacles, c'est la semaine prochaine ! Je serai sur place dès 17 h, et notre répétition générale complète commence à 17 h 30. Veuillez donc arriver à temps pour être prêts à 17 h 30. Les amis et la famille commencent à arriver à 18 h 30, et vers 18 h 50, je rassemblerai tout le monde dans l'espace d'attente avant notre entrée sur scène. Un bas foncé, un haut de couleur unie, sans motifs, et s'il vous plaît, aucun parfum le soir du spectacle. Les bouteilles d'eau sont les bienvenues : placez simplement la vôtre dans un contenant en plastique. Notre concert est gratuit et nous recueillons des articles non périssables, y compris des produits pharmaceutiques, pour les donner localement. Apportez quelque chose si vous le pouvez.
+Je serai sur place dès 17 h, et notre répétition générale complète commence à 17 h 30 : arrivez donc à temps pour être prêts à 17 h 30. Les amis et la famille commencent à arriver à 18 h 30, le spectacle commence à 19 h précises, et vers 18 h 50, je rassemblerai tout le monde dans l'espace d'attente avant notre entrée sur scène.
 
-J'ai hâte de vivre une autre belle semaine de chant avec vous. À bientôt !`,
+Un bas foncé, un haut de couleur unie (noir, blanc ou gris, c'est parfait), sans motifs, et s'il vous plaît, aucun parfum le soir du spectacle. Portez ou apportez des chaussures confortables — nous serons debout un bon moment. Les bouteilles d'eau sont les bienvenues : placez simplement la vôtre dans un contenant en plastique, et n'oubliez pas vos lunettes si vous en avez besoin. Si vous présentez une chanson, apportez votre feuille de présentation imprimée. Téléphones en mode silencieux pendant le spectacle, s'il vous plaît.
+
+Nous recueillons des articles non périssables, y compris des produits pharmaceutiques, pour les donner localement. Apportez quelque chose si vous le pouvez.
+
+Et nous terminons la soirée avec Jingle Bell Rock, avec le public qui chante avec nous. Souriez, levez la tête de votre cartable de temps en temps et regardez un peu le public dans les yeux. Nous voulons voir vos beaux visages, et nous ne voulons rien qui bloque votre voix.
+
+Merci pour cette belle session. À très bientôt au concert !`,
 };
 
 type WeekItem = { label?: string; text: string };
@@ -46,85 +64,49 @@ type WeekSection = { heading: string; intro?: string; items: WeekItem[] };
 
 const SONG_OF_WEEK: Record<"en" | "fr", { title: string; sections: WeekSection[] }> = {
   en: {
-    title: "Week 13 – Review Week 3 🎶",
+    title: "Showcase Week 🎶",
     sections: [
       {
-        heading: "This week in rehearsal",
+        heading: "Concert nights",
         items: [
-          { text: "We run the full concert from start to finish, standing in our places, with the song introductions between each song." },
-          { text: "If you are introducing a song, practise saying your introduction out loud this week." },
-          { text: "Review weeks are closed to guests, so we can focus and get ready for show night." },
+          { label: "Montreal —", text: "Monday, December 7" },
+          { label: "Hudson —", text: "Tuesday, December 8" },
+          { label: "Saint-Hubert —", text: "Wednesday, December 9" },
+          { label: "Pointe-Claire —", text: "Thursday, December 10" },
         ],
       },
       {
-        heading: "Please bring your binder, ready to go",
+        heading: "Show night timing",
         items: [
-          { label: "All ten songs, in showcase order.", text: "Please have your binder in order before you arrive, so we do not lose rehearsal time sorting pages." },
-          { label: "No screens.", text: "We sing from our binders in review weeks, just as we will on show night." },
-          { label: "Highlight your part.", text: "Pink and Blue alternate between melody and parts depending on the song. Check the concert list and highlight your own part for each song." },
-          { label: "Glasses and water.", text: "Bring your glasses if you need them, and a water bottle." },
-        ],
-      },
-      {
-        heading: "Rehearsal reminders",
-        items: [
-          { label: "Listen up front.", text: "Keep your eyes and ears up front, and save chatting with your neighbour for after rehearsal." },
-          { label: "Look up and smile.", text: "Lift your head from your binder and make a little eye contact with the audience. Do not hold your binder in front of your face or block your voice." },
-          { label: "Sing out.", text: "This is our chance to sing the songs at full voice and settle anything that still feels unsure. If something is not clear, please ask." },
-        ],
-      },
-      {
-        heading: "Show night reminders",
-        intro: "Showcase week is next week, December 7 to 10. If you cannot make your showcase night, please let Ailsa know as soon as possible.",
-        items: [
-          { label: "Dress rehearsal at 5:30 PM.", text: "Ailsa will be at the venue from 5:00 PM. Please arrive in time to be ready for the full dress rehearsal at 5:30 PM." },
-          { label: "Guests arrive at 6:30 PM.", text: "Around 6:50 PM, Ailsa will gather everyone in the waiting area before we walk on stage. The show starts at 7:00 PM, admission is free, and no reservation is needed." },
-          { label: "What to wear:", text: "dark bottoms of any type, and a solid colour top. Black, white and grey count as solid colours. No patterns, please." },
-          { label: "No fragrances, please.", text: "Many singers are sensitive to scent, on rehearsal nights and on show night." },
-          { label: "Water:", text: "water bottles are welcome, kept in a plastic container." },
-          { label: "Food collection:", text: "we will be collecting non-perishable items, including pharmaceutical items, to be donated locally in each area. Thank you for anything you and your guests can bring." },
+          { label: "5:00 PM", text: "Ailsa is at the venue." },
+          { label: "5:30 PM", text: "Full dress rehearsal — please arrive in time to be ready." },
+          { label: "6:30 PM", text: "Friends and family start arriving." },
+          { label: "6:50 PM", text: "Everyone gathers in the waiting area." },
+          { label: "7:00 PM", text: "Show begins, sharp. Admission is free." },
         ],
       },
     ],
   },
   fr: {
-    title: "Semaine 13 – Semaine de révision 3 🎶",
+    title: "Semaine des concerts 🎶",
     sections: [
       {
-        heading: "Cette semaine en répétition",
+        heading: "Soirées de concert",
         items: [
-          { text: "Nous répétons le concert complet du début à la fin, debout à nos places, avec les présentations entre chaque chanson." },
-          { text: "Si vous présentez une chanson, exercez-vous à dire votre présentation à voix haute cette semaine." },
-          { text: "Les semaines de révision sont fermées aux invités, pour que nous puissions nous concentrer et nous préparer pour le soir du spectacle." },
+          { label: "Montréal —", text: "lundi 7 décembre" },
+          { label: "Hudson —", text: "mardi 8 décembre" },
+          { label: "Saint-Hubert —", text: "mercredi 9 décembre" },
+          { label: "Pointe-Claire —", text: "jeudi 10 décembre" },
         ],
       },
       {
-        heading: "Apportez votre cartable, prêt à utiliser",
+        heading: "Horaire du soir du spectacle",
         items: [
-          { label: "Les dix chansons, dans l'ordre du spectacle.", text: "Veuillez mettre votre cartable en ordre avant d'arriver, pour ne pas perdre de temps de répétition à trier les pages." },
-          { label: "Pas d'écran.", text: "Pendant les semaines de révision, nous chantons à partir de nos cartables, comme nous le ferons le soir du spectacle." },
-          { label: "Surlignez votre partie.", text: "Les groupes Rose et Bleu alternent entre la mélodie et les autres parties selon la chanson. Consultez la liste du concert et surlignez votre partie pour chaque chanson." },
-          { label: "Lunettes et eau.", text: "Apportez vos lunettes si vous en avez besoin, et une bouteille d'eau." },
-        ],
-      },
-      {
-        heading: "Rappels de répétition",
-        items: [
-          { label: "Écoutez bien.", text: "Gardez les yeux et les oreilles tournés vers l'avant et réservez les conversations avec votre voisin pour après la répétition." },
-          { label: "Levez les yeux et souriez.", text: "Levez la tête de votre cartable et regardez un peu le public dans les yeux. Ne tenez pas votre cartable devant votre visage et ne bloquez pas votre voix." },
-          { label: "Chantez à pleine voix.", text: "C'est notre chance de chanter les chansons à pleine voix et de régler tout ce qui semble encore incertain. Si quelque chose n'est pas clair, n'hésitez pas à demander." },
-        ],
-      },
-      {
-        heading: "Rappels pour le soir du spectacle",
-        intro: "La semaine des spectacles, c'est la semaine prochaine, du 7 au 10 décembre. Si vous ne pouvez pas être là le soir de votre spectacle, veuillez le dire à Ailsa dès que possible.",
-        items: [
-          { label: "Répétition générale à 17 h 30.", text: "Ailsa sera sur place dès 17 h. Veuillez arriver à temps pour être prêts pour la répétition générale complète à 17 h 30." },
-          { label: "Les invités arrivent à 18 h 30.", text: "Vers 18 h 50, Ailsa rassemblera tout le monde dans l'espace d'attente avant notre entrée sur scène. Le spectacle commence à 19 h, l'entrée est gratuite et aucune réservation n'est nécessaire." },
-          { label: "Tenue :", text: "un bas foncé de votre choix et un haut de couleur unie. Le noir, le blanc et le gris comptent comme des couleurs unies. Pas de motifs, s'il vous plaît." },
-          { label: "Pas de parfum, s'il vous plaît.", text: "Plusieurs choristes sont sensibles aux odeurs, lors des répétitions comme le soir du spectacle." },
-          { label: "Eau :", text: "les bouteilles d'eau sont les bienvenues, rangées dans un contenant en plastique." },
-          { label: "Collecte de denrées :", text: "nous recueillerons des articles non périssables, y compris des produits pharmaceutiques, qui seront donnés localement dans chaque région. Merci pour tout ce que vous et vos invités pourrez apporter." },
+          { label: "17 h", text: "Ailsa est sur place." },
+          { label: "17 h 30", text: "Répétition générale complète — arrivez à temps pour être prêts." },
+          { label: "18 h 30", text: "Les amis et la famille commencent à arriver." },
+          { label: "18 h 50", text: "Tout le monde se rassemble dans l'espace d'attente." },
+          { label: "19 h", text: "Le spectacle commence, à l'heure précise. L'entrée est gratuite." },
         ],
       },
     ],

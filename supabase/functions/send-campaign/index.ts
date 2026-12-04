@@ -15,7 +15,7 @@ const CONTACT = "ailsa@clubchoir.ca";
 const TEST_RECIPIENT = "ailsa@clubchoir.ca";
 const GARY_WHITE_EMAIL = "garwhite@hotmail.com";
 
-type Segment = "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase";
+type Segment = "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 
 const CAMPAIGN_KEYS: Record<Segment, string> = {
   "showcase-invitations": SHOWCASE_CAMPAIGN_KEY,
@@ -35,6 +35,18 @@ const CAMPAIGN_KEYS: Record<Segment, string> = {
   "welcome-late-paid": "fall-2026-welcome-late-paid-v1",
   "choir-tonight": "fall-2026-choir-tonight-week11-v1",
   "early-reg-showcase": "winter-2027-early-reg-showcase-invite-v1",
+  "showcase-week-montreal": "fall-2026-showcase-week-montreal-v1",
+  "showcase-week-hudson": "fall-2026-showcase-week-hudson-v1",
+  "showcase-week-saint-hubert": "fall-2026-showcase-week-saint-hubert-v1",
+  "showcase-week-pointe-claire": "fall-2026-showcase-week-pointe-claire-v1",
+};
+
+// Showcase Week: one campaign per location, each only for that location's paid members.
+const SHOWCASE_WEEK_LOCATION: Partial<Record<Segment, string>> = {
+  "showcase-week-montreal": "Montreal",
+  "showcase-week-hudson": "Hudson",
+  "showcase-week-saint-hubert": "Saint-Hubert",
+  "showcase-week-pointe-claire": "Pointe-Claire",
 };
 
 // Aug 18, 2026 Hudson Open House
@@ -1012,9 +1024,82 @@ function renderEarlyRegShowcase(r: Recipient) {
   };
 }
 
+const SHOWCASE_WEEK_BLOCKS: Record<string, { en: string; fr: string }> = {
+  "Montreal": {
+    en: `<strong>Your concert: Monday, December 7</strong> — Paroisse Notre-Dame-de-Grâce, 5333 av. Notre-Dame-de-Grâce, Montreal.</p><p style="${P}"><strong>Parking:</strong> we have access to the parking lot next door at École Notre-Dame-de-Grâce — please use this parking lot when you arrive, and let your guests know they can park there too.`,
+    fr: `<strong>Votre concert : lundi 7 décembre</strong> — Paroisse Notre-Dame-de-Grâce, 5333, av. Notre-Dame-de-Grâce, Montréal.</p><p style="${P}"><strong>Stationnement :</strong> nous avons accès au stationnement de l'école Notre-Dame-de-Grâce, juste à côté — utilisez ce stationnement à votre arrivée, et dites à vos invités qu'ils peuvent aussi s'y stationner.`,
+  },
+  "Hudson": {
+    en: `<strong>Your concert: Tuesday, December 8</strong> — Hudson Community Centre, 394 Rue Main, Hudson.</p><p style="${P}">After the show, we celebrate with a potluck — bring a dish to share if you can.`,
+    fr: `<strong>Votre concert : mardi 8 décembre</strong> — Centre communautaire de Hudson, 394, rue Main, Hudson.</p><p style="${P}">Après le spectacle, nous célébrons avec un repas-partage — apportez un plat à partager si vous le pouvez.`,
+  },
+  "Saint-Hubert": {
+    en: `<strong>Your concert: Wednesday, December 9</strong> — St-Gabriel Catholic Church, 5070 Rue Gilbert, Saint-Hubert.</p><p style="${P}">After the show, we celebrate with a potluck — bring a dish to share if you can.`,
+    fr: `<strong>Votre concert : mercredi 9 décembre</strong> — Église catholique Saint-Gabriel, 5070, rue Gilbert, Saint-Hubert.</p><p style="${P}">Après le spectacle, nous célébrons avec un repas-partage — apportez un plat à partager si vous le pouvez.`,
+  },
+  "Pointe-Claire": {
+    en: `<strong>Your concert: Thursday, December 10</strong> — Valois United Church, 70 Av. Belmont, Pointe-Claire.</p><p style="${P}"><strong>Parking:</strong> we have permission to use the St. John Fisher School parking lot (87 Av. Belmont).</p><p style="${P}">After the show, we celebrate with a potluck — bring a dish to share if you can.`,
+    fr: `<strong>Votre concert : jeudi 10 décembre</strong> — Église unie Valois, 70, av. Belmont, Pointe-Claire.</p><p style="${P}"><strong>Stationnement :</strong> nous avons la permission d'utiliser le stationnement de l'école St. John Fisher (87, av. Belmont).</p><p style="${P}">Après le spectacle, nous célébrons avec un repas-partage — apportez un plat à partager si vous le pouvez.`,
+  },
+};
+
+const SHOWCASE_WEEK_REMINDERS = {
+  en: [
+    "Dress rehearsal is at 5:30 PM — please arrive in time to be ready (I will be there from 5:00 PM).",
+    "Doors open to the audience at 6:30 PM, show at 7:00 PM sharp.",
+    "Wear dark bottoms and a solid-coloured top (black, white, or grey are all fine) — no patterns, please.",
+    "No fragrances, please.",
+    "Wear or bring comfortable shoes — we will be standing for a while.",
+    "Bring your water in a plastic bottle.",
+    "Do not forget your glasses if you need them.",
+    "Phones on silent during the show, please.",
+    "Bring a non-perishable food item (or pharmaceutical item) for our collection.",
+    "Invite your friends and family — and remind them! Life gets busy and people appreciate a friendly nudge. The concert is free.",
+  ],
+  fr: [
+    "La répétition générale est à 17 h 30 — arrivez à temps pour être prêts (je serai sur place dès 17 h).",
+    "Les portes ouvrent au public à 18 h 30, le spectacle commence à 19 h précises.",
+    "Portez un bas foncé et un haut uni (noir, blanc ou gris, c'est parfait) — pas de motifs, s'il vous plaît.",
+    "Aucun parfum, s'il vous plaît.",
+    "Portez ou apportez des chaussures confortables — nous serons debout un bon moment.",
+    "Apportez votre eau dans une bouteille de plastique.",
+    "N'oubliez pas vos lunettes si vous en avez besoin.",
+    "Téléphones en mode silencieux pendant le spectacle, s'il vous plaît.",
+    "Apportez un aliment non périssable (ou un produit pharmaceutique) pour notre collecte.",
+    "Invitez vos amis et votre famille — et rappelez-le-leur ! La vie est occupée et un petit rappel amical est toujours apprécié. Le concert est gratuit.",
+  ],
+};
+
+function renderShowcaseWeek(location: string) {
+  const block = SHOWCASE_WEEK_BLOCKS[location];
+  const list = (items: string[]) => `<ul style="margin:0 0 14px;padding-left:20px;color:#111;font-size:15px;line-height:1.65;">${items.map((i) => `<li style="margin:0 0 6px;">${i}</li>`).join("")}</ul>`;
+  const box = (html: string) => `<div style="background:#fdf2f8;border-left:4px solid #db2777;border-radius:10px;padding:14px 18px 2px;margin:18px 0;"><p style="${P}">${html}</p></div>`;
+  const inner = `
+    <p style="${P}">Hi everyone,</p>
+    <p style="${P}">Showcase week is here — and before anything else, I just want to say thank you. We have worked so hard together this session: ten songs, harmonies built from scratch, and so much laughter along the way. Whether this is your first Club Choir experience or your fourth, you are — and forever will be — part of the Club Choir family. You have all made this a successful and fun Club Choir session, and I could not be prouder of what we have created together. Now comes the best part: sharing it.</p>
+    ${box(block.en)}
+    <p style="${P}"><strong>A few reminders for your concert night:</strong></p>
+    ${list(SHOWCASE_WEEK_REMINDERS.en)}
+    <p style="${P}">Thank you for a wonderful session. See you at the showcase!</p>
+    ${SIGN}
+    ${DIVIDER}
+    <p style="${P}">Bonjour à toutes et à tous,</p>
+    <p style="${P}">La semaine des concerts est arrivée — et avant toute chose, je veux simplement vous dire merci. Nous avons travaillé si fort ensemble cette session : dix chansons, des harmonies construites à partir de zéro, et tellement de rires en chemin. Que ce soit votre première expérience Club Choir ou votre quatrième, vous faites partie — et vous ferez toujours partie — de la famille Club Choir. Vous avez toutes et tous fait de cette session un succès et un moment de pur plaisir, et je ne pourrais pas être plus fière de ce que nous avons créé ensemble. Maintenant, le meilleur reste à venir : le partager.</p>
+    ${box(block.fr)}
+    <p style="${P}"><strong>Quelques rappels pour votre soirée de concert :</strong></p>
+    ${list(SHOWCASE_WEEK_REMINDERS.fr)}
+    <p style="${P}">Merci pour cette belle session. À très bientôt au concert !</p>
+    ${SIGN}`;
+  return {
+    subject: "Showcase Week — see you at the concert! / Semaine des concerts — à très bientôt !",
+    html: wrap(inner, "Showcase week is here — your concert details and reminders."),
+  };
+}
+
 function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = []): { subject: string; html: string } {
   if (segment === SHOWCASE_SEGMENT) return renderShowcaseInvitations(r, invitations);
   if (segment === "early-reg-showcase") return renderEarlyRegShowcase(r);
+  if (SHOWCASE_WEEK_LOCATION[segment]) return renderShowcaseWeek(SHOWCASE_WEEK_LOCATION[segment]!);
 
   if (segment === "fall-paid") return renderPaid(r);
   if (segment === "fall-unpaid") return renderUnpaid(r);
@@ -1110,6 +1195,11 @@ async function loadRecipientsInner(supabase: any, segment: Segment): Promise<Rec
   if (segment === "welcome-new-paid" || segment === "welcome-late-paid") return Array.from(newlyPaidMap.values());
 
   if (segment === "fall-paid" || segment === "resources-week3-paid" || segment === SHOWCASE_SEGMENT) return Array.from(paidMap.values());
+
+  if (SHOWCASE_WEEK_LOCATION[segment]) {
+    const loc = SHOWCASE_WEEK_LOCATION[segment];
+    return Array.from(paidMap.values()).filter((r) => r.location === loc);
+  }
 
   if (segment === "choir-tonight") {
     // Same-day reminders are for paid Fall 2026 members only.
@@ -1415,7 +1505,7 @@ serve(async (req) => {
       : location === "unknown" ? all.filter((r) => !r.location)
       : all.filter((r) => r.location === location);
     // Gary White (accompanist, home location Hudson) must be on every Saint-Hubert mailing
-    if (location === "Saint-Hubert" && !recipients.some((r) => r.email.toLowerCase() === GARY_WHITE_EMAIL)) {
+    if ((location === "Saint-Hubert" || segment === "showcase-week-saint-hubert") && !recipients.some((r) => r.email.toLowerCase() === GARY_WHITE_EMAIL)) {
       const { data: gary } = await supabase
         .from("members")
         .select("email, first_name, last_name, crm_tags")

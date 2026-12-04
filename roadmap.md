@@ -53,3 +53,7 @@
 ## Week 13 resources email
 - [x] Replace Week 11 resources email with Ailsa’s Week 13 English message and French translation; preserve resource links and paid location targeting.
 - [x] Reset Week 13 tracking, deploy and verify all four location previews without sending; 241 eligible members, all not yet emailed.
+
+## Showcase Week
+- [x] Showcase Week note and This Week box on My Choir (EN/FR).
+- [x] Four location Showcase Week campaigns (EN then FR), unsent.
