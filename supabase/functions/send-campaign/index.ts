@@ -1081,6 +1081,8 @@ function renderShowcaseWeek(location: string) {
     ${box(block.en)}
     <p style="${P}"><strong>A few reminders for your concert night:</strong></p>
     ${list(SHOWCASE_WEEK_REMINDERS.en)}
+    <p style="${P}">Every resource you need for showcase week — your songs, your practice tracks, and this week's message — is on your <a href="https://clubchoir.ca/this-week" style="color:#2563eb;text-decoration:underline;">My Choir page</a>. And if you have any questions at all, just email me at <a href="mailto:ailsa@clubchoir.ca" style="color:#2563eb;text-decoration:underline;">ailsa@clubchoir.ca</a> — I am happy to help.</p>
+    <p style="${P}">One big ask: if you haven't already, please leave us a review on <a href="https://g.page/r/CU1hiLJTYmtXEAE/review" style="color:#2563eb;text-decoration:underline;">Google</a> or on our <a href="https://www.facebook.com/clubchoir/" style="color:#2563eb;text-decoration:underline;">Facebook page</a>. Your words help new singers find their way to us — and they mean the world to me. Thank you!</p>
     <p style="${P}">Thank you for a wonderful session. See you at the showcase!</p>
     ${SIGN}
     ${DIVIDER}
@@ -1090,6 +1092,8 @@ function renderShowcaseWeek(location: string) {
     ${box(block.fr)}
     <p style="${P}"><strong>Quelques rappels pour votre soirée de concert :</strong></p>
     ${list(SHOWCASE_WEEK_REMINDERS.fr)}
+    <p style="${P}">Toutes les ressources dont vous avez besoin pour la semaine des concerts — vos chansons, vos pistes de pratique et le message de la semaine — se trouvent sur votre <a href="https://clubchoir.ca/this-week" style="color:#2563eb;text-decoration:underline;">page My Choir</a>. Et si vous avez des questions, écrivez-moi simplement à <a href="mailto:ailsa@clubchoir.ca" style="color:#2563eb;text-decoration:underline;">ailsa@clubchoir.ca</a> — je serai ravie de vous aider.</p>
+    <p style="${P}">Une grande demande : si ce n'est pas déjà fait, laissez-nous un avis sur <a href="https://g.page/r/CU1hiLJTYmtXEAE/review" style="color:#2563eb;text-decoration:underline;">Google</a> ou sur notre <a href="https://www.facebook.com/clubchoir/" style="color:#2563eb;text-decoration:underline;">page Facebook</a>. Vos mots aident de nouveaux chanteurs à nous trouver — et ils comptent énormément pour moi. Merci !</p>
     <p style="${P}">Merci pour cette belle session. À très bientôt au concert !</p>
     ${SIGN}`;
   return {
