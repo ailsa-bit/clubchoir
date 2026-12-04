@@ -7,3 +7,4 @@
 - Showcase campaigns resolve all four invitation versions from the portal's location-specific uploads and block missing or mismatched files, so attachments never cross choir locations.
 - One-time campaign schedules use private-token authentication, pinned campaign versions, local-time date bounds and self-removing jobs; scheduled sends are paced to respect provider limits and never require an open browser.
 - Decide signed-in vs signed-out only through the shared session watcher, which treats a missing session as signed out only after an explicit sign-out or when no saved sign-in remains, and sign out with local scope, so slow reconnects or another device never sign a member out.
+- Campaign sends are always paced one at a time with rate-limit retries, and only `status = sent` rows count as already emailed, so provider rate-limit failures can be re-sent with the same button.
