@@ -19,7 +19,9 @@ const PLAYLIST_URL = "https://youtube.com/playlist?list=PLRCosHNTvops&si=2TDdHam
 const DEFAULT_MESSAGE = {
   en: `Hello wonderful singers!
 
-Showcase week is here — and before anything else, I just want to say thank you. We have worked so hard together this session: ten songs, harmonies built from scratch, and so much laughter along the way. Whether this is your first Club Choir experience or your fourth, you are — and forever will be — part of the Club Choir family. You have all made this a successful and fun Club Choir session, and I could not be prouder of what we have created together. Now comes the best part: sharing it.
+Showcase week is here — and before anything else, I just want to say thank you. We have worked so hard together this session. We have learned how to sing in unison, in harmony, and how to hold our own part while someone else sings a rhythmic part beside us. You have pushed yourselves beyond what you thought was possible — and we did it together. This week is the product of all that hard work, and next week we get to share it with our friends and family. You should all be so proud.
+
+Whether this is your first Club Choir experience or your fourth, you are — and forever will be — part of the Club Choir family. You have all made this a successful and fun Club Choir session, and I could not be prouder of what we have created together. Now comes the best part: sharing it.
 
 Our concerts are free, and your friends and family are warmly invited — please remind them, life gets busy and people appreciate a friendly nudge.
 
@@ -39,7 +41,9 @@ And we close the night with Jingle Bell Rock, with the audience singing along. S
 Thank you for a wonderful session. See you at the showcase!`,
   fr: `Bonjour merveilleux choristes !
 
-La semaine des concerts est arrivée — et avant toute chose, je veux simplement vous dire merci. Nous avons travaillé si fort ensemble cette session : dix chansons, des harmonies construites à partir de zéro, et tellement de rires en chemin. Que ce soit votre première expérience Club Choir ou votre quatrième, vous faites partie — et vous ferez toujours partie — de la famille Club Choir. Vous avez toutes et tous fait de cette session un succès et un moment de pur plaisir, et je ne pourrais pas être plus fière de ce que nous avons créé ensemble. Maintenant, le meilleur reste à venir : le partager.
+La semaine des concerts est arrivée — et avant toute chose, je veux simplement vous dire merci. Nous avons travaillé si fort ensemble cette session. Nous avons appris à chanter à l’unisson, en harmonie, et à tenir notre propre partie pendant qu’une autre voix chante un rythme à côté de nous. Vous vous êtes dépassés au-delà de ce que vous croyiez possible — et nous l’avons fait ensemble. Cette semaine est le fruit de tout ce travail, et la semaine prochaine, nous pourrons le partager avec nos amis et nos familles. Vous pouvez toutes et tous être si fiers.
+
+Que ce soit votre première expérience Club Choir ou votre quatrième, vous faites partie — et vous ferez toujours partie — de la famille Club Choir. Vous avez toutes et tous fait de cette session un succès et un moment de pur plaisir, et je ne pourrais pas être plus fière de ce que nous avons créé ensemble. Maintenant, le meilleur reste à venir : le partager.
 
 Nos concerts sont gratuits, et vos amis et votre famille sont chaleureusement invités — pensez à le leur rappeler : la vie est occupée et un petit rappel amical est toujours apprécié.
 
