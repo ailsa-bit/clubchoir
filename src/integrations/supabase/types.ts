@@ -25,6 +25,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           campaign_key: string
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           message: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -80,6 +82,7 @@ export type Database = {
           name: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name: string
@@ -103,6 +106,7 @@ export type Database = {
           payment_received: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -135,6 +139,7 @@ export type Database = {
           session_date: string
           week: string
         }
+        ComputedFields: never
         Insert: {
           activity: string
           artist?: string | null
@@ -167,6 +172,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -199,6 +205,7 @@ export type Database = {
           member_id: string
           note: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -230,6 +237,7 @@ export type Database = {
           member_id: string
           session_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -271,6 +279,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -327,6 +336,7 @@ export type Database = {
           utm_source: string | null
           utm_term: string | null
         }
+        ComputedFields: never
         Insert: {
           attribution_captured_at?: string | null
           created_at?: string
@@ -379,6 +389,7 @@ export type Database = {
           ticket_token: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           checked_in_at?: string | null
           created_at?: string
@@ -420,6 +431,7 @@ export type Database = {
           id: string
           last_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -450,6 +462,7 @@ export type Database = {
           terms_accepted_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active_until?: string | null
           created_at?: string
@@ -494,6 +507,7 @@ export type Database = {
           utm_source: string | null
           utm_term: string | null
         }
+        ComputedFields: never
         Insert: {
           attribution_captured_at?: string | null
           created_at?: string
@@ -543,11 +557,12 @@ export type Database = {
           from_email: string | null
           id: string
           message_id: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           received_at: string
           recipient_email: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           clicked_url?: string | null
           created_at?: string
@@ -556,7 +571,7 @@ export type Database = {
           from_email?: string | null
           id?: string
           message_id?: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           received_at?: string
           recipient_email?: string | null
           subject?: string | null
@@ -569,7 +584,7 @@ export type Database = {
           from_email?: string | null
           id?: string
           message_id?: string | null
-          raw_payload?: Json
+          raw_payload?: NonNullable<Json>
           received_at?: string
           recipient_email?: string | null
           subject?: string | null
@@ -590,6 +605,7 @@ export type Database = {
           user_id: string | null
           week: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device?: string | null
@@ -645,6 +661,7 @@ export type Database = {
           utm_source: string | null
           utm_term: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           attribution_captured_at?: string | null
@@ -722,6 +739,7 @@ export type Database = {
           uploaded_by: string
           week: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -766,6 +784,7 @@ export type Database = {
           song: string | null
           week: string | null
         }
+        ComputedFields: never
         Insert: {
           attended?: boolean
           created_at?: string
@@ -800,6 +819,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -822,6 +842,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_from?: string
           created_at?: string
@@ -847,7 +868,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      accept_member_terms: { Args: never; Returns: undefined }
+      accept_member_terms: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       activate_member_for_paid_registration: {
         Args: { _active_until?: string; _email: string }
         Returns: {
@@ -856,7 +880,7 @@ export type Database = {
         }[]
       }
       admin_terms_report: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           email: string
@@ -865,10 +889,16 @@ export type Database = {
           terms_accepted_at: string
         }[]
       }
-      can_manage_private_member_notes: { Args: never; Returns: boolean }
-      expire_stale_members: { Args: never; Returns: number }
+      can_manage_private_member_notes: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      expire_stale_members: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       get_my_member_profile: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_until: string
           display_name: string
@@ -879,14 +909,14 @@ export type Database = {
         }[]
       }
       get_private_member_file_notes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           notes: string
         }[]
       }
       get_public_choir_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           locations: number
           singers: number
