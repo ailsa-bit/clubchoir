@@ -1717,6 +1717,9 @@ serve(async (req) => {
           if (delivery.error) throw new Error(delivery.error.message);
 
           results.success.push(r.email);
+          // A retry replaces the earlier failed row (one row per person per campaign).
+          await supabase.from("campaign_sends").delete()
+            .eq("campaign_key", key).ilike("recipient_email", r.email).eq("status", "failed");
           await supabase.from("campaign_sends").insert({
             campaign_key: key, segment, recipient_email: r.email, subject, status: "sent",
           });
