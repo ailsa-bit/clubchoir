@@ -14,7 +14,7 @@ var choirLocations = {
     slug: "montreal",
     city: "Montreal",
     pageTitle: "Montreal Choir \u2013 Club Choir | No-Audition Adult Choir in Montr\xE9al",
-    metaDescription: "Join Club Choir in Montreal \u2014 a friendly no-audition adult community choir. Early registration for Winter/Spring 2027 is open, with the new session beginning in late February.",
+    metaDescription: "Join Club Choir in Montreal \u2014 a friendly no-audition adult community choir. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
     pageTitleFr: "Chorale Montr\xE9al \u2013 Club Choir | chorale pour adultes sans audition \xE0 Montr\xE9al",
     metaDescriptionFr: "Joignez Club Choir \xE0 Montr\xE9al \u2014 une chorale communautaire chaleureuse et sans audition pour adultes. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes; la nouvelle session commencera \xE0 la fin de f\xE9vrier.",
     heroHeadline: {
@@ -27,24 +27,24 @@ var choirLocations = {
     },
     about: {
       en: [
-        "Club Choir Montreal is a relaxed, no-audition choir for adults of all ages and skill levels. We meet Monday evenings at Paroisse Notre-Dame-De-Gr\xE2ce in NDG, and you don't need to read music or have any choir experience to take part. If you love singing \u2014 or have always wanted to try \u2014 you belong here.",
+        "Club Choir Montreal is a relaxed, no-audition choir for adults of all ages and skill levels. We meet Monday evenings at Kensington Presbyterian Church in NDG, and you don't need to read music or have any choir experience to take part. If you love singing \u2014 or have always wanted to try \u2014 you belong here.",
         "Every week, founder and director Ailsa leads the group through pop classics, soulful ballads, and feel-good harmonies, with live instrumental accompaniment at every rehearsal. Sessions run for 14 weeks each fall (September\u2013December) and winter (February\u2013May) and end with a fun community showcase. It's a chance to learn something new, meet wonderful people across Montreal, and leave each rehearsal a little lighter than you arrived."
       ],
       fr: [
-        "Club Choir Montr\xE9al est une chorale d\xE9tendue et sans audition pour les adultes de tous \xE2ges et niveaux. Nous nous rencontrons le lundi soir \xE0 la Paroisse Notre-Dame-De-Gr\xE2ce \xE0 NDG, et vous n'avez pas besoin de lire la musique ou d'avoir de l'exp\xE9rience pour participer. Si vous aimez chanter \u2014 ou avez toujours voulu essayer \u2014 vous avez votre place ici.",
+        "Club Choir Montr\xE9al est une chorale d\xE9tendue et sans audition pour les adultes de tous \xE2ges et niveaux. Nous nous rencontrons le lundi soir \xE0 la Kensington Presbyterian Church \xE0 NDG, et vous n'avez pas besoin de lire la musique ou d'avoir de l'exp\xE9rience pour participer. Si vous aimez chanter \u2014 ou avez toujours voulu essayer \u2014 vous avez votre place ici.",
         "Chaque semaine, la fondatrice et directrice Ailsa guide le groupe \xE0 travers des classiques pop, des ballades soul et des harmonies entra\xEEnantes, avec un accompagnement instrumental live \xE0 chaque r\xE9p\xE9tition. Les sessions durent 14 semaines, \xE0 l'automne (septembre\u2013d\xE9cembre) et \xE0 l'hiver (f\xE9vrier\u2013mai), et se terminent par un spectacle communautaire convivial. C'est l'occasion d'apprendre, de rencontrer des gens formidables et de repartir un peu plus l\xE9ger chaque semaine."
       ]
     },
     day: { en: "Mondays", fr: "Lundis" },
     time: "7:00\u20138:30 PM",
-    dates: { en: "Late February 2027 \xB7 Schedule TBD", fr: "Fin f\xE9vrier 2027 \xB7 Horaire \xE0 d\xE9terminer" },
-    venueName: "Paroisse Notre-Dame-De-Gr\xE2ce",
-    venueAddress: "5333 avenue Notre-Dame-De-Gr\xE2ce (corner D\xE9carie)",
+    dates: { en: "Feb 15 \u2013 May 17, 2027", fr: "15 f\xE9vr. \u2013 17 mai 2027" },
+    venueName: "Kensington Presbyterian Church",
+    venueAddress: "6225 Ave. Godfrey",
     venueCity: "Montr\xE9al",
-    postalCode: "H4A 1L2",
+    postalCode: "H4B 1K3",
     region: "QC",
     country: "CA",
-    mapsUrl: "https://maps.google.com/?q=Paroisse+Notre-Dame-De-Grace+5333+avenue+Notre-Dame-De-Grace+Montreal",
+    mapsUrl: "https://maps.google.com/?q=Kensington+Presbyterian+Church+6225+Godfrey+Avenue+Montreal",
     theme: { bg: "bg-pink-light", border: "border-pink/30", dot: "bg-pink" },
     photoIds: ["stage-performance", "group-christmas", "group-rehearsal"],
     openHouse: { en: "Monday, August 3, 2026", fr: "Lundi 3 ao\xFBt 2026", time: "7:00 PM" }
@@ -53,7 +53,7 @@ var choirLocations = {
     slug: "hudson",
     city: "Hudson",
     pageTitle: "Hudson Choir \u2013 Club Choir | NEW No-Audition Community Choir at The Hudson Legion",
-    metaDescription: "Join Club Choir Hudson \u2014 a welcoming no-audition community choir. Early registration for Winter/Spring 2027 is open, with the new session beginning in late February.",
+    metaDescription: "Join Club Choir Hudson \u2014 a welcoming no-audition community choir. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
     pageTitleFr: "Chorale Hudson \u2013 Club Choir | NOUVELLE chorale sans audition au Hudson Legion",
     metaDescriptionFr: "Joignez Club Choir Hudson \u2014 une chorale communautaire chaleureuse et sans audition. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes; la nouvelle session commencera \xE0 la fin de f\xE9vrier.",
     heroHeadline: {
@@ -61,13 +61,13 @@ var choirLocations = {
       fr: "Chorale Hudson \u2013 Chantez avec nous"
     },
     heroBlurb: {
-      en: "A brand-new no-audition adult choir is coming to Hudson at The Hudson Legion on Beach Road \u2014 a warm, welcoming community hall built for singing together.",
+      en: "A no-audition adult choir in Hudson, at the Hudson Legion on Beach Road \u2014 a warm, welcoming community hall built for singing together.",
       fr: "Une toute nouvelle chorale sans audition pour adultes arrive \xE0 Hudson, au Hudson Legion sur Beach Road \u2014 une salle communautaire chaleureuse et accueillante, parfaite pour chanter ensemble."
     },
     about: {
       en: [
-        "Club Choir Hudson will launch in September 2026 at The Hudson Legion \u2014 a much-loved community gathering place on Beach Road, right in the heart of the village. It's a warm, welcoming space with plenty of room to sing, laugh, and make new friends.",
-        "The session will meet every Tuesday night, led by director Ailsa through pop, folk, and feel-good harmonies with live instrumental accompaniment at every rehearsal. It's a no-audition community choir for adults, so whether you've sung your whole life or never set foot in a rehearsal, you'll be welcome to pull up a chair. Expect laughter, an end-of-term showcase, and friendships that spill out into the village long after rehearsal ends."
+        "Club Choir Hudson meets at the Hudson Legion \u2014 a much-loved community gathering place on Beach Road, right in the heart of the village. It's a warm, welcoming space with plenty of room to sing, laugh, and make new friends.",
+        "We meet every Tuesday night, led by director Ailsa through pop, folk, and feel-good harmonies with live instrumental accompaniment at every rehearsal. It's a no-audition community choir for adults, so whether you've sung your whole life or never set foot in a rehearsal, you're welcome to pull up a chair. Expect laughter, an end-of-term showcase, and friendships that spill out into the village long after rehearsal ends."
       ],
       fr: [
         "Club Choir Hudson sera lanc\xE9e en septembre 2026 au Hudson Legion \u2014 un lieu de rassemblement communautaire tr\xE8s aim\xE9, sur Beach Road, au c\u0153ur du village. C'est un espace chaleureux et accueillant, avec beaucoup de place pour chanter, rire et faire de nouvelles rencontres.",
@@ -76,14 +76,14 @@ var choirLocations = {
     },
     day: { en: "Tuesdays", fr: "Mardis" },
     time: "7:00\u20138:30 PM",
-    dates: { en: "Late February 2027 \xB7 Schedule TBD", fr: "Fin f\xE9vrier 2027 \xB7 Horaire \xE0 d\xE9terminer" },
-    venueName: "The Hudson Legion",
-    venueAddress: "57 Beach Road",
+    dates: { en: "Feb 16 \u2013 May 18, 2027", fr: "16 f\xE9vr. \u2013 18 mai 2027" },
+    venueName: "Hudson Legion",
+    venueAddress: "56 Beach Road",
     venueCity: "Hudson",
     postalCode: "J0P 1H0",
     region: "QC",
     country: "CA",
-    mapsUrl: "https://maps.google.com/?q=Hudson+Legion+57+Beach+Road+Hudson+QC",
+    mapsUrl: "https://maps.google.com/?q=Hudson+Legion+56+Beach+Road+Hudson+QC",
     theme: { bg: "bg-orange-light", border: "border-orange/30", dot: "bg-orange" },
     photoIds: ["pub-conducting", "pub-singing", "hudson-lyrics"],
     openHouse: { en: "Tuesday, August 4, 2026", fr: "Mardi 4 ao\xFBt 2026", time: "7:00 PM" },
@@ -93,7 +93,7 @@ var choirLocations = {
     slug: "saint-hubert",
     city: "Saint-Hubert",
     pageTitle: "Saint-Hubert Choir \u2013 Club Choir | South Shore Community Choir",
-    metaDescription: "Join Club Choir Saint-Hubert \u2014 a no-audition adult community choir on Montreal's South Shore. Early registration for Winter/Spring 2027 is open.",
+    metaDescription: "Join Club Choir Saint-Hubert \u2014 a no-audition adult community choir on Montreal's South Shore. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
     pageTitleFr: "Chorale Saint-Hubert \u2013 Club Choir | chorale communautaire de la Rive-Sud",
     metaDescriptionFr: "Joignez Club Choir Saint-Hubert \u2014 une chorale communautaire pour adultes, sans audition, sur la Rive-Sud de Montr\xE9al. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes.",
     heroHeadline: {
@@ -116,7 +116,7 @@ var choirLocations = {
     },
     day: { en: "Wednesdays", fr: "Mercredis" },
     time: "7:00\u20138:30 PM",
-    dates: { en: "Late February 2027 \xB7 Schedule TBD", fr: "Fin f\xE9vrier 2027 \xB7 Horaire \xE0 d\xE9terminer" },
+    dates: { en: "Feb 17 \u2013 May 19, 2027", fr: "17 f\xE9vr. \u2013 19 mai 2027" },
     venueName: "St-Gabriel Catholic Church",
     venueAddress: "5070 Rue Gilbert",
     venueCity: "Saint-Hubert",
@@ -132,7 +132,7 @@ var choirLocations = {
     slug: "pointe-claire",
     city: "Pointe-Claire",
     pageTitle: "Pointe-Claire Choir \u2013 Club Choir | West Island Adult Choir",
-    metaDescription: "Sing with Club Choir Pointe-Claire \u2014 a no-audition community choir for adults on the West Island. Early registration for Winter/Spring 2027 is open.",
+    metaDescription: "Sing with Club Choir Pointe-Claire \u2014 a no-audition community choir for adults on the West Island. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
     pageTitleFr: "Chorale Pointe-Claire \u2013 Club Choir | chorale pour adultes dans l'Ouest-de-l'\xCEle",
     metaDescriptionFr: "Chantez avec Club Choir Pointe-Claire \u2014 une chorale communautaire sans audition pour adultes dans l'Ouest-de-l'\xCEle. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes.",
     heroHeadline: {
@@ -155,7 +155,7 @@ var choirLocations = {
     },
     day: { en: "Thursdays", fr: "Jeudis" },
     time: "7:00\u20138:30 PM",
-    dates: { en: "Late February 2027 \xB7 Schedule TBD", fr: "Fin f\xE9vrier 2027 \xB7 Horaire \xE0 d\xE9terminer" },
+    dates: { en: "Feb 18 \u2013 May 20, 2027", fr: "18 f\xE9vr. \u2013 20 mai 2027" },
     venueName: "Valois United Church",
     venueAddress: "70 Av. Belmont",
     venueCity: "Pointe-Claire",

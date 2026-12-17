@@ -25,6 +25,8 @@ const testimonials = [
   { name: "Kerry Johnson", stars: 5, text: "ClubChoir is awesome! It's a fantastic way to bring people together, celebrate community, and share the love of music in a welcoming space where everyone can sing, no experience required. Every session is filled with laughter and connection. A truly uplifting and fun experience!" },
 ];
 
+import { SESSION_DATES } from "@/data/currentSession";
+
 const Index = () => {
   const { language, t } = useLanguage();
   const isFr = language === "fr";
@@ -43,10 +45,10 @@ const Index = () => {
   ];
 
   const locations = [
-    { location: "Montreal", slug: "montreal", venue: "Paroisse Notre-Dame-De-Grâce\n5333 avenue Notre-Dame-De-Grâce (corner Décarie), Montréal", color: "bg-pink-light border-pink/20", day: t("day.monday"), time: "7:00–8:30 PM", dot: "bg-pink", dates: isFr ? "Fin février 2027 · Horaire à déterminer" : "Late February 2027 · Schedule TBD", isNew: false },
-    { location: "Hudson", slug: "hudson", venue: "The Hudson Legion\n57 Beach Road, Hudson", color: "bg-orange-light border-orange/20", day: t("day.tuesday"), time: "7:00–8:30 PM", dot: "bg-orange", dates: isFr ? "Fin février 2027 · Horaire à déterminer" : "Late February 2027 · Schedule TBD", isNew: true },
-    { location: "Saint-Hubert", slug: "saint-hubert", venue: "St-Gabriel Catholic Church\n5070 Rue Gilbert, Saint-Hubert", color: "bg-lime-light border-lime/20", day: t("day.wednesday"), time: "7:00–8:30 PM", dot: "bg-lime", dates: isFr ? "Fin février 2027 · Horaire à déterminer" : "Late February 2027 · Schedule TBD", isNew: false },
-    { location: "Pointe-Claire", slug: "pointe-claire", venue: "Valois United Church\n70 Av. Belmont, Pointe-Claire", color: "bg-purple-light border-purple/20", day: t("day.thursday"), time: "7:00–8:30 PM", dot: "bg-purple", dates: isFr ? "Fin février 2027 · Horaire à déterminer" : "Late February 2027 · Schedule TBD", isNew: false },
+    { location: "Montreal", slug: "montreal", venue: "Kensington Presbyterian Church\n6225 Ave. Godfrey, Montréal", color: "bg-pink-light border-pink/20", day: t("day.monday"), time: "7:00–8:30 PM", dot: "bg-pink", dates: SESSION_DATES["Montreal"][isFr ? "fr" : "en"], isNew: false },
+    { location: "Hudson", slug: "hudson", venue: "Hudson Legion\n56 Beach Road, Hudson", color: "bg-orange-light border-orange/20", day: t("day.tuesday"), time: "7:00–8:30 PM", dot: "bg-orange", dates: SESSION_DATES["Hudson"][isFr ? "fr" : "en"], isNew: true },
+    { location: "Saint-Hubert", slug: "saint-hubert", venue: "St-Gabriel Catholic Church\n5070 Rue Gilbert, Saint-Hubert", color: "bg-lime-light border-lime/20", day: t("day.wednesday"), time: "7:00–8:30 PM", dot: "bg-lime", dates: SESSION_DATES["Saint-Hubert"][isFr ? "fr" : "en"], isNew: false },
+    { location: "Pointe-Claire", slug: "pointe-claire", venue: "Valois United Church\n70 Av. Belmont, Pointe-Claire", color: "bg-purple-light border-purple/20", day: t("day.thursday"), time: "7:00–8:30 PM", dot: "bg-purple", dates: SESSION_DATES["Pointe-Claire"][isFr ? "fr" : "en"], isNew: false },
   ];
 
 
@@ -153,9 +155,7 @@ const Index = () => {
             {t("home.sessions.fall2026")}
           </p>
           <p className="text-base text-muted-foreground text-center mb-8 max-w-2xl mx-auto leading-relaxed">
-            {isFr
-              ? "Nous n'acceptons plus de nouveaux membres pour la session automne/hiver 2026. Inscrivez-vous à l'avance pour recevoir les détails de la prochaine session en priorité."
-              : "We are no longer accepting new members for the Fall/Winter 2026 session. Register early to receive details about the next session first."}
+            {"Registration is open for Winter/Spring 2027. 14 weeks, $280 all-in: 13 rehearsals from 7:00 to 8:30 PM, first rehearsals February 15 to 18, and a showcase on Monday, May 17, 2027. No auditions, no experience needed, everyone welcome."}
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {locations.map((item) => (

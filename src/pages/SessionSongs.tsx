@@ -12,35 +12,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import SongAudioPlayer from "@/components/SongAudioPlayer";
 import { trackResourceView } from "@/lib/trackResourceView";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ConcertSongList } from "@/components/ConcertSongList";
+import { CURRENT_SESSION, MONTREAL_SCHEDULE_NOTE, SESSION_SONGS } from "@/data/currentSession";
 
-const SESSION = "fall-2026";
-const AILSA_FALL_SESSION_URL = "https://youtube.com/playlist?list=PLRCosHNTvops&si=2TDdHamGWowrP-_t";
-const WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const WEEK_TITLES: Record<number, string> = {
-  1: "Lovely Day",
-  2: "Dreams",
-  3: "Flowers",
-  4: "When Doves Cry",
-  5: "Time of The Season",
-  6: "Toxic",
-  7: "Bloom",
-  8: "J'entends Frapper",
-  9: "Losing My Religion",
-  10: "So Easy (To Fall In Love)",
-};
-const SONG_YOUTUBE: Record<number, string> = {
-  1: "https://youtu.be/4KcvYn_Q0ow?si=_4Ng9D40L_VsqrMu",
-  2: "https://youtu.be/oKDVJJUSzjk?si=h-W0VSgoxflQ5b28",
-  3: "https://youtu.be/KnMRmHMYeYs?si=32RmUQaGNGIaKEk6",
-  4: "https://youtu.be/xp2nQiFG600?si=POpHBa7QBLZVZlsA",
-  5: "https://youtu.be/QrRwD1_Gn1c?si=b0xsE9P8oMl2kNhS",
-  6: "https://youtu.be/d2lzg7d6mbw?si=0JlloV43Xhhw9tk8",
-  7: "https://youtu.be/rvl6G3mOJYE?si=jfBb1LrkT3Jz-10F",
-  8: "https://youtu.be/uahZbV3445U",
-  9: "https://youtu.be/K7eNts6JWmU?si=Ya1iLh0Rf88mDrIM",
-  10: "https://youtu.be/mHofBwGdl2I",
-};
+const SESSION = CURRENT_SESSION;
+const WEEKS = SESSION_SONGS.map((s) => s.week);
+const WEEK_TITLES: Record<number, string> = Object.fromEntries(SESSION_SONGS.map((s) => [s.week, s.title]));
+const WEEK_ARTISTS: Record<number, string | null> = Object.fromEntries(SESSION_SONGS.map((s) => [s.week, s.artist]));
+// Ailsa adds recordings and links as the session goes; none exist yet.
+const SONG_YOUTUBE: Record<number, string> = {};
 
 type ResourceType = "audio" | "lyrics" | "slides" | "sheet_music";
 
@@ -58,8 +37,8 @@ interface Row {
 
 const copy = {
   en: {
-    title: "Fall 2026 Song Resources",
-    intro: "Recordings, lyrics, slides and sheet music for every week of the session.",
+    title: "Winter/Spring 2027 Song Resources",
+    intro: "The song list for the session, with the week each song is learned. Recordings, lyrics, slides and sheet music will appear under each song as they are added.",
     pickWeek: "Choose a week",
     week: "Week",
     backToWeeks: "Back to all weeks",
@@ -90,7 +69,7 @@ const copy = {
     reorderHint: "Drag a file, or use the arrows, to change the order members see.",
   },
   fr: {
-    title: "Ressources – session d'automne 2026",
+    title: "Ressources – session hiver/printemps 2027",
     intro: "Enregistrements, paroles, diapositives et partitions pour chaque semaine de la session.",
     pickWeek: "Choisissez une semaine",
     week: "Semaine",
@@ -123,7 +102,7 @@ const copy = {
   },
 };
 
-const FallSongs = () => {
+const SessionSongs = () => {
   const { language } = useLanguage();
   const c = copy[language === "fr" ? "fr" : "en"];
   const { isAdmin, loading: adminLoading, user } = useAdmin();
@@ -175,9 +154,9 @@ const FallSongs = () => {
   // Record page/week opens so admins can see what members use most
   useEffect(() => {
     if (selectedWeek) {
-      trackResourceView({ page: "fall-2026", week: selectedWeek, song: WEEK_TITLES[selectedWeek] || null });
+      trackResourceView({ page: SESSION, week: selectedWeek, song: WEEK_TITLES[selectedWeek] || null });
     } else {
-      trackResourceView({ page: "fall-2026" });
+      trackResourceView({ page: SESSION });
     }
   }, [selectedWeek]);
 
@@ -207,7 +186,7 @@ const FallSongs = () => {
 
   const trackFile = (row: Row, event: "open" | "download" | "play") =>
     trackResourceView({
-      page: "fall-2026",
+      page: SESSION,
       week: row.week,
       song: row.song_name,
       event,
@@ -596,16 +575,9 @@ const FallSongs = () => {
             <h1 className="text-3xl font-heading font-bold mb-2">{c.title}</h1>
             <p className="text-muted-foreground mb-6">{c.intro}</p>
 
-            <ConcertSongList language={language} onOpenWeek={goWeek} />
-
-            <section className="mb-6 rounded-xl border border-pink/20 bg-pink-light p-5">
-              <h2 className="font-heading text-xl font-bold text-foreground mb-3">{language === "fr" ? "Ressources YouTube" : "YouTube Resources"}</h2>
-              <div className="flex flex-wrap gap-3">
-                <a href="https://youtube.com/playlist?list=PLMuitaLUSyZs&si=xESO2NJJw30HF3kF" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">{language === "fr" ? "Échauffements vocaux avec Singeo" : "Warm up with Singeo"}</a>
-                <a href={AILSA_FALL_SESSION_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">{language === "fr" ? "Ailsa (enregistrements YouTube)" : "Ailsa (YouTube Recordings)"}</a>
-                <a href="https://www.youtube.com/watch?v=bEeaS6fuUoA&list=PLcV8Anv7jfrk" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">{language === "fr" ? "Automne 2026 (original)" : "Fall 2026 (Original)"}</a>
-              </div>
-            </section>
+            <p className="mb-6 rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm text-foreground/90 leading-relaxed">
+              Weeks 11, 12 and 13 are review weeks, and Week 14 is show night. {MONTREAL_SCHEDULE_NOTE}
+            </p>
 
             <div className="relative mb-6">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -652,6 +624,7 @@ const FallSongs = () => {
                         <button onClick={() => goWeek(w)} className="block w-full text-left">
                           <span className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.week} {w}</span>
                           <span className="block text-lg font-heading font-bold leading-tight mt-0.5">{WEEK_TITLES[w]}</span>
+                          {WEEK_ARTISTS[w] && <span className="block text-sm text-muted-foreground">{WEEK_ARTISTS[w]}</span>}
                           <span className="block text-xs text-muted-foreground mt-1">
                             {count > 0 ? `${count} ${c.items}` : "—"}
                           </span>
@@ -674,7 +647,10 @@ const FallSongs = () => {
               </>
             )}
 
-            <div className="mt-10">
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/resources/archive" className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg border border-border text-sm font-semibold">
+                Past sessions archive <ChevronRight className="w-4 h-4" />
+              </Link>
               <Link to="/this-week" className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg border border-border text-sm font-semibold">
                 <ArrowLeft className="w-4 h-4" /> {language === "fr" ? "Retour à Ma chorale" : "Back to My Choir"}
               </Link>
@@ -686,4 +662,4 @@ const FallSongs = () => {
   );
 };
 
-export default FallSongs;
+export default SessionSongs;

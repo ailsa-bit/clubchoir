@@ -7,6 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { format, parseISO, isThisWeek, isPast } from "date-fns";
 import AdminScheduleUpload from "@/components/AdminScheduleUpload";
 import { Helmet } from "react-helmet-async";
+import { CURRENT_SESSION, CURRENT_SESSION_NAME, CURRENT_SESSION_RESOURCES_PATH, MONTREAL_SCHEDULE_NOTE, songWeekForTitle } from "@/data/currentSession";
 
 interface SessionRow {
   id: string;
@@ -28,10 +29,10 @@ interface LocationMeta {
 }
 
 const locationMeta: Record<string, LocationMeta> = {
-  "Montreal": { dot: "bg-pink", bg: "bg-pink-light border-pink/20", venue: "Paroisse Notre-Dame-De-Grâce", day: "Monday", time: "7:00–8:30 PM", address: "5333 avenue Notre-Dame-De-Grâce (corner Décarie)" },
-  "Hudson": { dot: "bg-orange", bg: "bg-orange-light border-orange/20", venue: "The Hudson Legion", day: "Tuesday", time: "7:00–8:30 PM", address: "57 Beach Road, Hudson, J0P 1H0" },
+  "Montreal": { dot: "bg-pink", bg: "bg-pink-light border-pink/20", venue: "Kensington Presbyterian Church", day: "Monday", time: "7:00–8:30 PM", address: "6225 Ave. Godfrey, Montréal (rehearsals in Kensington Hall, showcase in Knox Hall)", notice: { en: MONTREAL_SCHEDULE_NOTE, fr: MONTREAL_SCHEDULE_NOTE } },
+  "Hudson": { dot: "bg-orange", bg: "bg-orange-light border-orange/20", venue: "Hudson Legion", day: "Tuesday", time: "7:00–8:30 PM", address: "56 Beach Road, Hudson" },
   "Saint-Hubert": { dot: "bg-lime", bg: "bg-lime-light border-lime/20", venue: "St-Gabriel Catholic Church", day: "Wednesday", time: "7:00–8:30 PM", address: "5070 Rue Gilbert, Saint-Hubert" },
-  "Pointe-Claire": { dot: "bg-purple", bg: "bg-purple-light border-purple/20", venue: "Valois United Church", day: "Thursday", time: "7:00–8:30 PM", address: "70 Belmont Ave, Pointe-Claire" },
+  "Pointe-Claire": { dot: "bg-purple", bg: "bg-purple-light border-purple/20", venue: "Valois United Church", day: "Thursday", time: "7:00–8:30 PM", address: "70 Av. Belmont, Pointe-Claire" },
 };
 
 function getSessionType(activity: string): "song" | "review" | "show" | "off" {
@@ -92,7 +93,7 @@ const LocationSchedule = () => {
     supabase
       .from("location_sessions")
       .select("*")
-      .eq("location", locationName)
+      .eq("location", locationName).eq("session_label", CURRENT_SESSION)
       .order("session_date", { ascending: true })
       .then(({ data }) => {
         setSessions((data as SessionRow[]) || []);
@@ -179,7 +180,7 @@ const LocationSchedule = () => {
                   supabase
                     .from("location_sessions")
                     .select("*")
-                    .eq("location", locationName)
+                    .eq("location", locationName).eq("session_label", CURRENT_SESSION)
                     .order("session_date", { ascending: true })
                     .then(({ data }) => setSessions((data as SessionRow[]) || []));
                 }}
@@ -188,7 +189,7 @@ const LocationSchedule = () => {
           </div>
         )}
 
-        <h2 className="font-heading font-bold text-lg text-foreground mb-4">{t("schedule.seasonSchedule")}</h2>
+        <h2 className="font-heading font-bold text-lg text-foreground mb-4">{t("schedule.seasonSchedule")} · {CURRENT_SESSION_NAME[language === "fr" ? "fr" : "en"]}</h2>
 
         {loading ? (
           <p className="text-muted-foreground text-sm">{t("schedule.loading")}</p>
@@ -238,11 +239,11 @@ const LocationSchedule = () => {
                       {type === "song" ? (
                         (() => {
                           const cleanTitle = s.activity.replace(/^\d+-/, "").trim();
-                          // Use first 2 words as search query so variants (e.g. "O'Mine" vs "O' Mine") all match
-                          const searchTerm = cleanTitle.split(/[\s/]+/).slice(0, 2).join(" ");
+                          const songWeek = songWeekForTitle(cleanTitle);
+                          if (!songWeek) return cleanTitle;
                           return (
                             <Link
-                              to={`/resources?search=${encodeURIComponent(searchTerm)}`}
+                              to={`${CURRENT_SESSION_RESOURCES_PATH}?week=${songWeek}`}
                               className="hover:underline text-primary"
                             >
                               {cleanTitle}

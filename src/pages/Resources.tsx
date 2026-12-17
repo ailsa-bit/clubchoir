@@ -75,7 +75,7 @@ const Resources = () => {
 
   const fetchResources = async () => {
     try {
-      const { data, error } = await supabase.from("song_resources").select("*").order("song_name", { ascending: true });
+      const { data, error } = await supabase.from("song_resources").select("*").eq("session_label", "archive").order("song_name", { ascending: true });
       if (error) {
         console.error("Fetch error:", error);
         toast({ title: t("resources.error"), description: error.message, variant: "destructive" });
@@ -104,7 +104,7 @@ const Resources = () => {
     const path = `songs/${safeSongName}/${uploadType}-${Date.now()}.${ext}`;
     const { error: storageError } = await supabase.storage.from("song-resources").upload(path, file);
     if (storageError) { toast({ title: t("resources.toast.uploadFail"), description: storageError.message, variant: "destructive" }); setUploading(false); return; }
-    const { error: dbError } = await supabase.from("song_resources").insert({ song_name: uploadSong.trim(), resource_type: uploadType, file_name: file.name, storage_path: path, location: "all", uploaded_by: user.id });
+    const { error: dbError } = await supabase.from("song_resources").insert({ song_name: uploadSong.trim(), resource_type: uploadType, file_name: file.name, storage_path: path, location: "all", uploaded_by: user.id, session_label: "archive" });
     if (dbError) { toast({ title: t("resources.toast.saveFail"), description: dbError.message, variant: "destructive" }); }
     else { toast({ title: t("resources.toast.uploaded"), description: `${file.name} → ${uploadSong.trim()}` }); setUploadSong(""); fetchResources(); }
     setUploading(false);
@@ -245,6 +245,9 @@ const Resources = () => {
             <ArrowLeft className="w-4 h-4" /> {t("resources.backToSchedule")}
           </button>
         )}
+        <Link to="/resources" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4" /> Current session song resources
+        </Link>
         <h1 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-2 text-center">{t("resources.title")}</h1>
         <p className="text-center text-muted-foreground mb-8 max-w-lg mx-auto">{t("resources.subtitle")}</p>
 

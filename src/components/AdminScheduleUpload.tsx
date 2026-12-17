@@ -1,3 +1,4 @@
+import { CURRENT_SESSION } from "@/data/currentSession";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Upload, CheckCircle, AlertCircle } from "lucide-react";
@@ -48,7 +49,7 @@ const AdminScheduleUpload = ({ onComplete }: Props) => {
       const text = await file.text();
       const lines = text.trim().split("\n");
 
-      const rows: { week: string; location: string; session_date: string; activity: string; artist: string | null }[] = [];
+      const rows: { week: string; location: string; session_date: string; activity: string; artist: string | null; session_label: string }[] = [];
       for (let i = 1; i < lines.length; i++) {
         const cols = parseCSVLine(lines[i]);
         if (cols.length < 5) continue;
@@ -58,6 +59,7 @@ const AdminScheduleUpload = ({ onComplete }: Props) => {
           session_date: parseDate(cols[2].trim()),
           activity: cols[3].trim(),
           artist: cols[4]?.trim() || null,
+          session_label: CURRENT_SESSION,
         });
       }
 
@@ -68,7 +70,8 @@ const AdminScheduleUpload = ({ onComplete }: Props) => {
 
       // Delete existing sessions for these locations
       for (const loc of locations) {
-        await supabase.from("location_sessions").delete().eq("location", loc);
+        // Only replace the current session: earlier sessions stay in the database
+        await supabase.from("location_sessions").delete().eq("location", loc).eq("session_label", CURRENT_SESSION);
       }
 
       // Insert in batches of 50

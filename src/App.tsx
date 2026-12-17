@@ -22,7 +22,8 @@ import BringAFriend from "./pages/BringAFriend";
 import NotFound from "./pages/NotFound";
 import LocationSchedule from "./pages/LocationSchedule";
 import Resources from "./pages/Resources";
-import FallSongs from "./pages/FallSongs";
+import SessionSongs from "./pages/SessionSongs";
+import { CURRENT_SESSION_RESOURCES_PATH } from "@/data/currentSession";
 import SendEmail from "./pages/SendEmail";
 import LocationChat from "./pages/LocationChat";
 import ManageMembers from "./pages/ManageMembers";
@@ -75,8 +76,11 @@ const App = () => (
             <Route path="/events" element={<Events />} />
             <Route path="/register" element={<Register />} />
             <Route path="/terms" element={<Terms />} />
-            <Route path="/resources" element={<ActiveMemberGate><Navigate to="/resources/fall-2026" replace /></ActiveMemberGate>} />
-            <Route path="/resources/fall-2026" element={<ActiveMemberGate><FallSongs /></ActiveMemberGate>} />
+            <Route path="/resources" element={<ActiveMemberGate><KeepQueryRedirect to={CURRENT_SESSION_RESOURCES_PATH} /></ActiveMemberGate>} />
+            <Route path={CURRENT_SESSION_RESOURCES_PATH} element={<ActiveMemberGate><SessionSongs /></ActiveMemberGate>} />
+            <Route path="/resources/archive" element={<ActiveMemberGate><Resources /></ActiveMemberGate>} />
+            {/* Fall 2026 is archived: old links land on the archive */}
+            <Route path="/resources/fall-2026" element={<ActiveMemberGate><Navigate to="/resources/archive" replace /></ActiveMemberGate>} />
             <Route path="/corporate" element={<Corporate />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/login" element={<Login />} />

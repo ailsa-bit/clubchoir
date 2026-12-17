@@ -1,3 +1,4 @@
+import { SESSION_DATES, type SessionLocation } from "@/data/currentSession";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, AlertCircle, Calendar } from "lucide-react";
@@ -11,7 +12,7 @@ import { toast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
 type Loc = {
-  name: string;
+  name: SessionLocation;
   color: string;
   border: string;
   dot: string;
@@ -71,24 +72,18 @@ const Register = () => {
   }, []);
 
   const t = {
-    title: isFr ? "Inscription anticipée — Hiver/Printemps 2027" : "Early Registration — Winter/Spring 2027",
-    subtitle: isFr
-      ? "Nous n'acceptons plus de nouveaux membres pour la session automne/hiver 2026."
-      : "We are no longer accepting new members for the Fall/Winter 2026 session.",
+    title: isFr ? "Inscription — Hiver/Printemps 2027" : "Registration — Winter/Spring 2027",
+    subtitle: "Winter/Spring 2027 registration is open.",
     introTitle: isFr ? "Un endroit accueillant pour chanter" : "A welcoming place to sing",
-    intro: isFr
-      ? "Club Choir est une chorale communautaire chaleureuse et sans audition pour les adultes qui aiment chanter. Notre prochaine session commencera vers la fin de février 2027; l'horaire reste à déterminer. Inscrivez-vous maintenant pour être parmi les premières personnes à recevoir tous les détails dès qu'ils seront annoncés."
-      : "Club Choir is a warm, no-audition community choir for adults who love to sing. Our next session will begin near the end of February 2027, with the schedule still to be determined. Register now to be among the first to receive full details as soon as they are announced.",
+    intro: "Club Choir is a warm, no-audition community choir for adults who love to sing. No experience needed, and everyone is welcome. The Winter/Spring 2027 session runs 14 weeks: first rehearsals the week of February 15, 2027, 13 rehearsals from 7:00 to 8:30 PM, and a showcase on Monday, May 17, 2027.",
     reassurances: isFr ? ["Aucune audition", "Pas besoin de lire la musique", "Venez comme vous êtes"] : ["No audition", "No music reading required", "Come as you are"],
-    feeNote: isFr
-      ? "Début prévu : fin février 2027 · Horaire et tarif à déterminer"
-      : "Expected start: late February 2027 · Schedule and fee to be determined",
+    feeNote: "Session starts the week of February 15, 2027 · $280 all-in · Paid by e-transfer only",
     first: isFr ? "Prénom" : "First name",
     last: isFr ? "Nom" : "Last name",
     email: "Courriel",
     chooseLocation: isFr ? "Choisissez votre lieu préféré" : "Choose your preferred location",
     optionalMessage: isFr ? "Message (facultatif)" : "Message (optional)",
-    submit: isFr ? "Faire une inscription anticipée" : "Join early registration",
+    submit: isFr ? "S'inscrire" : "Register",
     submitting: isFr ? "Envoi..." : "Submitting...",
     back: isFr ? "Retour à l'accueil" : "Back to home",
     fillFields: isFr ? "Veuillez remplir tous les champs requis." : "Please fill in all required fields.",
@@ -96,15 +91,11 @@ const Register = () => {
     pickLocation: isFr ? "Veuillez choisir une chorale." : "Please choose a location.",
     errorTitle: isFr ? "Oups" : "Oops",
     errorDesc: isFr ? "Quelque chose s'est mal passé. Veuillez réessayer." : "Something went wrong. Please try again.",
-    successTitleNew: isFr ? "Vous êtes sur la liste !" : "You're on the early list!",
+    successTitleNew: "You're registered!",
     successTitleReturning: isFr ? "Nous avons hâte de vous retrouver !" : "We look forward to singing with you again!",
-    successDesc: isFr
-      ? "Votre inscription anticipée pour l'hiver/printemps 2027 est reçue. Vous serez parmi les premières personnes informées dès que l'horaire et les détails de la nouvelle session seront annoncés."
-      : "Your early registration for Winter/Spring 2027 is received. You'll be among the first to hear as soon as the new session schedule and details are announced.",
+    successDesc: "Your registration for Winter/Spring 2027 is received. The session starts the week of February 15, 2027. The fee is $280, paid by e-transfer only.",
     alreadyTitle: isFr ? "Vous êtes déjà inscrit·e" : "You're already registered",
-    alreadyDesc: isFr
-      ? "Nous avons déjà une inscription anticipée pour ce lieu à votre nom. Si vous pensez qu'il s'agit d'une erreur, écrivez-nous."
-      : "We already have an early registration for this location under your name. If you think this is a mistake, please get in touch.",
+    alreadyDesc: "We already have a registration for this location under your name. If you think this is a mistake, please get in touch.",
     contact: isFr ? "Écrire à Ailsa" : "Email Ailsa",
   };
 
@@ -263,7 +254,7 @@ const Register = () => {
                     </div>
                     <p className="text-sm text-foreground/80 flex items-start gap-1.5">
                       <Calendar className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
-                      <span>{isFr ? "Fin février 2027 · Horaire à déterminer" : "Late February 2027 · Schedule to be determined"}</span>
+                      <span>{SESSION_DATES[loc.name][isFr ? "fr" : "en"]} · 7:00–8:30 PM</span>
                     </p>
                   </button>
                 );

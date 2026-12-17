@@ -1,20 +1,20 @@
 import PageMeta from "@/components/PageMeta";
 import { MemberWelcomeMessage } from "@/components/MemberWelcomeMessage";
 import { ChoirSocialRsvp } from "@/components/ChoirSocialRsvp";
-import { ShowcaseInvitations } from "@/components/ShowcaseInvitations";
+import { SESSION_DATES } from "@/data/currentSession";
 import { Link } from "react-router-dom";
-import { Music, MapPin, Clock, Calendar, ArrowRight, Download } from "lucide-react";
+import { Music, MapPin, Clock, Calendar, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const ThisWeek = () => {
   const { t, language } = useLanguage();
 
   const sessions = [
-    { location: "Montreal", slug: "montreal", venue: "Paroisse Notre-Dame-De-Grâce", day: t("day.monday"), time: "7:00–8:30 PM", address: "5333 avenue Notre-Dame-De-Grâce (corner Décarie)", dot: "bg-pink", bg: "bg-pink-light border-pink/20", dates: "Sept 7 – Dec 7, 2026" },
-    { location: "Hudson", slug: "hudson", venue: "The Hudson Legion", day: t("day.tuesday"), time: "7:00–8:30 PM", address: "57 Beach Road, Hudson, J0P 1H0", dot: "bg-orange", bg: "bg-orange-light border-orange/20", dates: "Sept 8 – Dec 8, 2026" },
+    { location: "Montreal", slug: "montreal", venue: "Kensington Presbyterian Church", day: t("day.monday"), time: "7:00–8:30 PM", address: "6225 Ave. Godfrey, Montréal", dot: "bg-pink", bg: "bg-pink-light border-pink/20", dates: SESSION_DATES["Montreal"][language === "fr" ? "fr" : "en"] },
+    { location: "Hudson", slug: "hudson", venue: "Hudson Legion", day: t("day.tuesday"), time: "7:00–8:30 PM", address: "56 Beach Road, Hudson", dot: "bg-orange", bg: "bg-orange-light border-orange/20", dates: SESSION_DATES["Hudson"][language === "fr" ? "fr" : "en"] },
     
-    { location: "Saint-Hubert", slug: "saint-hubert", venue: "St-Gabriel Catholic Church", day: t("day.wednesday"), time: "7:00–8:30 PM", address: "5070 Rue Gilbert, Saint-Hubert", dot: "bg-lime", bg: "bg-lime-light border-lime/20", dates: "Sept 9 – Dec 9, 2026" },
-    { location: "Pointe-Claire", slug: "pointe-claire", venue: "Valois United Church", day: t("day.thursday"), time: "7:00–8:30 PM", address: "70 Belmont Ave, Pointe-Claire", dot: "bg-purple", bg: "bg-purple-light border-purple/20", dates: "Sept 10 – Dec 10, 2026" },
+    { location: "Saint-Hubert", slug: "saint-hubert", venue: "St-Gabriel Catholic Church", day: t("day.wednesday"), time: "7:00–8:30 PM", address: "5070 Rue Gilbert, Saint-Hubert", dot: "bg-lime", bg: "bg-lime-light border-lime/20", dates: SESSION_DATES["Saint-Hubert"][language === "fr" ? "fr" : "en"] },
+    { location: "Pointe-Claire", slug: "pointe-claire", venue: "Valois United Church", day: t("day.thursday"), time: "7:00–8:30 PM", address: "70 Av. Belmont, Pointe-Claire", dot: "bg-purple", bg: "bg-purple-light border-purple/20", dates: SESSION_DATES["Pointe-Claire"][language === "fr" ? "fr" : "en"] },
   ];
 
   return (
@@ -29,25 +29,12 @@ const ThisWeek = () => {
           {t("thisWeek.subtitle")}
         </p>
 
-        <div className="mb-8 flex justify-center">
-          <a
-            href="#showcase-invitations"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("showcase-invitations")?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-            className="inline-flex items-center gap-2 rounded-full bg-powder-blue px-6 py-3 text-sm font-semibold text-powder-blue-foreground shadow hover:brightness-95"
-          >
-            <Download className="h-4 w-4" />
-            {language === "fr" ? "Votre invitation au spectacle" : "Your showcase invitation"}
-          </a>
-        </div>
 
         <div className="mb-8">
-          <MemberWelcomeMessage belowSong={<ShowcaseInvitations />} />
+          <MemberWelcomeMessage />
           <div className="mt-6 flex justify-center">
             <Link
-              to="/resources/fall-2026"
+              to="/resources"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90"
             >
               {t("thisWeek.songResources")}

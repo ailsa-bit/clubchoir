@@ -9,11 +9,23 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import PhotoGallery from "@/components/PhotoGallery";
 import { porchfestPhotos } from "@/assets/photos/porchfest";
-const inviteUrl = (loc: string, lang: string) => `/downloads/club-choir-showcase-${loc.toLowerCase()}-${lang}.png`;
 import { victoriaVillagePhotos } from "@/assets/photos/victoriaVillage";
 
 
 const events = [
+  {
+    title: { en: "Winter/Spring 2027 Showcase", fr: "Spectacle hiver/printemps 2027" },
+    date: { en: "Monday, May 17, 2027", fr: "Lundi 17 mai 2027" },
+    location: "Montreal",
+    venue: { en: "Knox Hall, Kensington Presbyterian Church, 6225 Ave. Godfrey, Montréal", fr: "Knox Hall, Kensington Presbyterian Church, 6225 Ave. Godfrey, Montréal" },
+    color: "border-pink/30 bg-pink-light",
+    dot: "bg-pink",
+    description: { en: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session.", fr: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session." },
+  },
+];
+
+// Fall 2026 showcases — now past events.
+const pastShowcases = [
   {
     title: { en: "Seasonal Showcase — Montreal", fr: "Spectacle saisonnier — Montréal" },
     date: { en: "Monday, December 7, 2026 · 7:00 PM", fr: "Lundi 7 décembre 2026 · 19 h" },
@@ -107,7 +119,7 @@ const Events = () => {
               item: {
                 "@type": "Event",
                 name: e.title.en,
-                startDate: ["2026-12-07","2026-12-08","2026-12-09","2026-12-10"][i] ?? "2026-12-07",
+                startDate: "2027-05-17",
                 eventStatus: "https://schema.org/EventScheduled",
                 eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
                 location: { "@type": "Place", name: e.venue.en.split(",")[0], address: `${e.venue.en}, QC, Canada` },
@@ -139,9 +151,9 @@ const Events = () => {
 
         {/* Seasonal Showcases — top of page */}
         <h2 className="font-heading font-bold text-2xl text-foreground mb-6 text-center">
-          {t("events.communityEvents")}
+          {language === "fr" ? "Événements à venir" : "Upcoming Events"}
         </h2>
-        <div className="grid sm:grid-cols-2 gap-5 mb-12">
+        <div className="grid gap-5 mb-12 max-w-2xl mx-auto">
           {events.map((event, i) => {
             const title = getText(event.title, language);
             return (
@@ -167,15 +179,6 @@ const Events = () => {
                   </span>
                 </div>
                 <p className="text-sm text-foreground/80 mb-4">{getText(event.description, language)}</p>
-                {(() => { const loc = getText(event.location, "en"); return (
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {(["en", "fr"] as const).map((lg) => inviteUrl(loc, lg) && (
-                    <a key={lg} href={inviteUrl(loc, lg)} download={`club-choir-showcase-${loc.toLowerCase()}-${lg}.png`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90">
-                      <Download className="w-3.5 h-3.5" />
-                      {lg === "en" ? (language === "fr" ? "Invitation (anglais)" : "Download invitation (English)") : (language === "fr" ? "Télécharger l'invitation (français)" : "Invitation (French)")}
-                    </a>))}
-                </div>); })()}
                 <button
                   onClick={() => handleShare(title)}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -188,7 +191,7 @@ const Events = () => {
           })}
         </div>
 
-        {/* Fall 2026 Registration CTA */}
+        {/* Current session registration CTA */}
         <Card className="mb-6 border-primary/30 bg-primary/5">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2 text-primary mb-1">
@@ -198,14 +201,12 @@ const Events = () => {
               </span>
             </div>
             <CardTitle className="text-xl font-heading">
-              {language === "fr" ? "Session d'automne 2026" : "Fall 2026 Session"}
+              {language === "fr" ? "Session hiver/printemps 2027" : "Winter/Spring 2027 Session"}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-muted-foreground leading-relaxed">
-              {language === "fr"
-                ? "Inscrivez-vous à l'une de nos chorales d'automne à Montréal, Hudson, Saint-Hubert ou Pointe-Claire."
-                : "Sign up for one of our fall choirs in Montreal, Hudson, Saint-Hubert, or Pointe-Claire."}
+              {"14 weeks, $280 all-in. First rehearsals the week of February 15, 2027, in Montreal, Hudson, Saint-Hubert and Pointe-Claire. No auditions, no experience needed, everyone welcome."}
             </p>
             <div className="pt-2">
               <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full font-semibold">
@@ -249,15 +250,37 @@ const Events = () => {
           </CardContent>
         </Card>
 
-        {/* Upcoming Events */}
-        <h2 className="font-heading font-bold text-2xl text-foreground mb-6 text-center">
-          {language === "fr" ? "Événements à venir" : "Upcoming Events"}
-        </h2>
 
         {/* Past Events */}
         <h2 className="font-heading font-bold text-2xl text-foreground mb-6 text-center mt-10">
           {language === "fr" ? "Événements passés" : "Past Events"}
         </h2>
+
+        {/* Fall 2026 seasonal showcases (past events) */}
+        <Card className="mb-8 border-pink/30 bg-pink-light">
+          <CardHeader className="pb-3">
+            <div className="flex items-center gap-2 text-pink mb-1">
+              <Music className="w-5 h-5" />
+              <span className="text-sm font-semibold uppercase tracking-wide">
+                {language === "fr" ? "Décembre 2026" : "December 2026"}
+              </span>
+            </div>
+            <CardTitle className="text-xl font-heading">
+              {language === "fr" ? "Spectacles saisonniers — Automne 2026" : "Seasonal Showcases — Fall 2026"}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3">
+              {pastShowcases.map((e) => (
+                <li key={e.location} className="text-sm">
+                  <span className="font-semibold text-foreground">{e.location}</span>
+                  <span className="text-muted-foreground"> · {getText(e.date, language)}</span>
+                  <span className="block text-muted-foreground">{getText(e.venue, language)}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
 
         {/* Sing for the Herd — thank you (past event) */}
         <Card className="mb-8 border-purple/30 bg-purple-light">

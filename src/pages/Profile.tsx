@@ -205,7 +205,7 @@ const Profile = () => {
               <Button variant="outline" onClick={() => navigate("/this-week")}>
                 <CalendarRange className="w-4 h-4 mr-2" /> {t("profile.myChoir")}
               </Button>
-              <Button variant="outline" onClick={() => navigate("/resources/fall-2026")}>
+              <Button variant="outline" onClick={() => navigate("/resources")}>
                 <Music className="w-4 h-4 mr-2" /> {t("profile.songResources")}
               </Button>
             </div>

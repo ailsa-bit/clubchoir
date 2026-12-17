@@ -137,6 +137,7 @@ export type Database = {
           id: string
           location: string
           session_date: string
+          session_label: string
           week: string
         }
         ComputedFields: never
@@ -147,6 +148,7 @@ export type Database = {
           id?: string
           location: string
           session_date: string
+          session_label?: string
           week: string
         }
         Update: {
@@ -156,6 +158,7 @@ export type Database = {
           id?: string
           location?: string
           session_date?: string
+          session_label?: string
           week?: string
         }
         Relationships: []

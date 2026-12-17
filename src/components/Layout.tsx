@@ -39,7 +39,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
   // Consolidated "My Choir" dropdown for member-only day-to-day items
   const myChoirChildren = [
     { label: t("nav.weeklyMessage"), path: "/this-week" },
-    { label: t("nav.songs.fall2026"), path: "/resources/fall-2026" },
+    { label: t("nav.songs.fall2026"), path: "/resources" },
     { label: "Montreal", path: "/schedule/montreal" },
     { label: "Hudson", path: "/schedule/hudson" },
     { label: "Saint-Hubert", path: "/schedule/saint-hubert" },
@@ -172,7 +172,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
                 <Link
                   to="/register"
                   className="ml-2 px-4 py-1.5 rounded-lg text-base font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm">
-                  {language === "fr" ? "Inscription anticipée 2027" : "Early Registration 2027"}
+                  {language === "fr" ? "Inscription 2027" : "Register 2027"}
                 </Link>
                 <Link
                   to="/login"
@@ -282,7 +282,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
                   to="/register"
                   onClick={() => setMobileOpen(false)}
                   className="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors text-center">
-                  {language === "fr" ? "Inscription anticipée 2027" : "Early Registration 2027"}
+                  {language === "fr" ? "Inscription 2027" : "Register 2027"}
                 </Link>
                 <Link
                   to="/login"

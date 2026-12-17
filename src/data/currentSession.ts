@@ -1,0 +1,44 @@
+// The session the site presents as current. Earlier sessions stay in the database
+// under their own session_label (song resources move to "archive").
+
+export const CURRENT_SESSION = "winter-spring-2027";
+export const CURRENT_SESSION_NAME = { en: "Winter/Spring 2027", fr: "Hiver/Printemps 2027" };
+export const CURRENT_SESSION_RESOURCES_PATH = `/resources/${CURRENT_SESSION}`;
+
+export type SessionLocation = "Montreal" | "Hudson" | "Saint-Hubert" | "Pointe-Claire";
+
+/** First rehearsal to showcase week, per choir. */
+export const SESSION_DATES: Record<SessionLocation, { en: string; fr: string }> = {
+  Montreal: { en: "Feb 15 – May 17, 2027", fr: "15 févr. – 17 mai 2027" },
+  Hudson: { en: "Feb 16 – May 18, 2027", fr: "16 févr. – 18 mai 2027" },
+  "Saint-Hubert": { en: "Feb 17 – May 19, 2027", fr: "17 févr. – 19 mai 2027" },
+  "Pointe-Claire": { en: "Feb 18 – May 20, 2027", fr: "18 févr. – 20 mai 2027" },
+};
+
+export const SESSION_VENUES: Record<SessionLocation, { name: string; address: string; city: string }> = {
+  Montreal: { name: "Kensington Presbyterian Church", address: "6225 Ave. Godfrey", city: "Montréal" },
+  Hudson: { name: "Hudson Legion", address: "56 Beach Road", city: "Hudson" },
+  "Saint-Hubert": { name: "St-Gabriel Catholic Church", address: "5070 Rue Gilbert", city: "Saint-Hubert" },
+  "Pointe-Claire": { name: "Valois United Church", address: "70 Av. Belmont", city: "Pointe-Claire" },
+};
+
+/** Song list with the week each song is learned (Weeks 11–13 are review weeks, Week 14 is show night). */
+export const SESSION_SONGS: { week: number; title: string; artist: string | null }[] = [
+  { week: 1, title: "Summer Breeze", artist: "Seals and Crofts" },
+  { week: 2, title: "We Go Home", artist: "Adam Cohen" },
+  { week: 3, title: "Running Up That Hill", artist: "Kate Bush" },
+  { week: 4, title: "Through Glass", artist: "Stone Sour" },
+  { week: 5, title: "The Door", artist: "Teddy Swims" },
+  { week: 6, title: "Love Is a Battlefield", artist: "Pat Benatar" },
+  { week: 7, title: "French song (to be determined)", artist: null },
+  { week: 8, title: "California Dreamin", artist: "The Mamas and The Papas" },
+  { week: 9, title: "High and Dry", artist: "Radiohead" },
+  { week: 10, title: "Jolene", artist: "Dolly Parton" },
+];
+
+export const MONTREAL_SCHEDULE_NOTE =
+  "Montreal: California Dreamin is learned at the extra early session on Monday, February 8. There is no rehearsal on Monday, March 29 (Kensington is closed Easter Monday), and the French song is learned on Monday, April 5.";
+
+/** Resource week for a song title on the schedule, if it is one of this session's songs. */
+export const songWeekForTitle = (title: string): number | null =>
+  SESSION_SONGS.find((s) => s.title.toLowerCase() === title.trim().toLowerCase())?.week ?? null;

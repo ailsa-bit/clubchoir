@@ -1,3 +1,4 @@
+import { MONTREAL_SCHEDULE_NOTE, SESSION_SONGS } from "@/data/currentSession";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -66,55 +67,36 @@ Merci pour cette belle session. À très bientôt au concert !`,
 type WeekItem = { label?: string; text: string };
 type WeekSection = { heading: string; intro?: string; items: WeekItem[] };
 
+const SESSION_OVERVIEW: { title: string; sections: WeekSection[] } = {
+  title: "Winter/Spring 2027 🎶",
+  sections: [
+    {
+      heading: "The session",
+      items: [
+        { label: "First rehearsals:", text: "Monday, February 15 to Thursday, February 18, 2027" },
+        { label: "Rehearsals:", text: "13 rehearsals, 7:00 to 8:30 PM" },
+        { label: "Showcase:", text: "Monday, May 17, 2027" },
+        { label: "Montreal —", text: "Mondays, Kensington Presbyterian Church, 6225 Ave. Godfrey (Kensington Hall)" },
+        { label: "Hudson —", text: "Tuesdays, Hudson Legion, 56 Beach Road" },
+        { label: "Saint-Hubert —", text: "Wednesdays, St-Gabriel Catholic Church, 5070 Rue Gilbert" },
+        { label: "Pointe-Claire —", text: "Thursdays, Valois United Church, 70 Av. Belmont" },
+      ],
+    },
+    {
+      heading: "Song list",
+      intro: MONTREAL_SCHEDULE_NOTE,
+      items: [
+        ...SESSION_SONGS.map((s) => ({ label: `Week ${s.week}:`, text: s.artist ? `${s.title}, ${s.artist}` : s.title })),
+        { label: "Weeks 11, 12 and 13:", text: "Review weeks" },
+        { label: "Week 14:", text: "Show night" },
+      ],
+    },
+  ],
+};
+// English only for now: the French page shows the same overview.
 const SONG_OF_WEEK: Record<"en" | "fr", { title: string; sections: WeekSection[] }> = {
-  en: {
-    title: "Showcase Week 🎶",
-    sections: [
-      {
-        heading: "Concert nights",
-        items: [
-          { label: "Montreal —", text: "Monday, December 7" },
-          { label: "Hudson —", text: "Tuesday, December 8" },
-          { label: "Saint-Hubert —", text: "Wednesday, December 9" },
-          { label: "Pointe-Claire —", text: "Thursday, December 10" },
-        ],
-      },
-      {
-        heading: "Show night timing",
-        items: [
-          { label: "5:00 PM", text: "Ailsa is at the venue." },
-          { label: "5:30 PM", text: "Full dress rehearsal — please arrive in time to be ready." },
-          { label: "6:30 PM", text: "Friends and family start arriving." },
-          { label: "6:50 PM", text: "Everyone gathers in the waiting area." },
-          { label: "7:00 PM", text: "Show begins, sharp. Admission is free." },
-        ],
-      },
-    ],
-  },
-  fr: {
-    title: "Semaine des concerts 🎶",
-    sections: [
-      {
-        heading: "Soirées de concert",
-        items: [
-          { label: "Montréal —", text: "lundi 7 décembre" },
-          { label: "Hudson —", text: "mardi 8 décembre" },
-          { label: "Saint-Hubert —", text: "mercredi 9 décembre" },
-          { label: "Pointe-Claire —", text: "jeudi 10 décembre" },
-        ],
-      },
-      {
-        heading: "Horaire du soir du spectacle",
-        items: [
-          { label: "17 h", text: "Ailsa est sur place." },
-          { label: "17 h 30", text: "Répétition générale complète — arrivez à temps pour être prêts." },
-          { label: "18 h 30", text: "Les amis et la famille commencent à arriver." },
-          { label: "18 h 50", text: "Tout le monde se rassemble dans l'espace d'attente." },
-          { label: "19 h", text: "Le spectacle commence, à l'heure précise. L'entrée est gratuite." },
-        ],
-      },
-    ],
-  },
+  en: SESSION_OVERVIEW,
+  fr: SESSION_OVERVIEW,
 };
 
 const SECTION_TITLES = {
