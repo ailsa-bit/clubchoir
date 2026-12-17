@@ -155,7 +155,7 @@ const Index = () => {
             {t("home.sessions.fall2026")}
           </p>
           <p className="text-base text-muted-foreground text-center mb-8 max-w-2xl mx-auto leading-relaxed">
-            {"Registration is open for Winter/Spring 2027. 14 weeks, $280 all-in: 13 rehearsals from 7:00 to 8:30 PM, first rehearsals February 15 to 18, and a showcase on Monday, May 17, 2027. No auditions, no experience needed, everyone welcome."}
+            {isFr ? "La session hiver/printemps 2027 dure 14 semaines : consultez votre lieu pour la date de début, 13 répétitions de 19 h à 20 h 30, et un concert durant la semaine du 17 mai 2027 — consultez votre lieu pour connaître votre soirée de concert." : "The Winter/Spring 2027 session runs 14 weeks: consult your location for the starting date, 13 rehearsals from 7:00 to 8:30 PM, and a showcase in the week of May 17, 2027 — consult your location for your showcase night."}
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {locations.map((item) => (

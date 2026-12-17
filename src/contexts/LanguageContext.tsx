@@ -466,8 +466,8 @@ const translations: Record<string, Record<Language, string>> = {
   "home.hero.tryASession": { en: "Try a session — free", fr: "Essayez une soirée — gratuit" },
   "home.hero.openHouseAugust": { en: "Open Houses — August", fr: "Portes ouvertes — août" },
   "home.hero.reassurance": {
-    en: "Winter/Spring 2027 registration is open · Session starts the week of February 15, 2027",
-    fr: "Inscriptions hiver/printemps 2027 ouvertes · Début la semaine du 15 février 2027",
+    en: "Winter/Spring 2027 registration is open · Session starts February 2027 · Consult your location for the starting date",
+    fr: "Inscriptions hiver/printemps 2027 ouvertes · Début en février 2027 · Consultez votre lieu pour la date de début",
   },
   // Open Houses strip
   "home.openHouse.title": { en: "Come try us before you register", fr: "Venez nous essayer avant de vous inscrire" },
@@ -930,7 +930,7 @@ const translations: Record<string, Record<Language, string>> = {
   "meta.corporate.title": { en: "Corporate Events – Club Choir", fr: "Événements corporatifs – Club Choir" },
   "meta.corporate.desc": { en: "Book Club Choir for your corporate event, team building, or private function. Unique musical experiences for groups of all sizes.", fr: "Réservez Club Choir pour votre événement corporatif, activité de consolidation d'équipe ou réception privée. Des expériences musicales uniques pour tous les groupes." },
   "meta.register.title": { en: "Winter/Spring 2027 Registration – Club Choir", fr: "Inscription anticipée hiver/printemps 2027 – Club Choir" },
-  "meta.register.desc": { en: "Register for Club Choir's Winter/Spring 2027 session in Montreal, Hudson, Saint-Hubert, or Pointe-Claire. Starts the week of February 15, 2027. $280, paid by e-transfer.", fr: "Inscrivez-vous à l'avance à la session hiver/printemps 2027 de Club Choir à Montréal, Hudson, Saint-Hubert ou Pointe-Claire." },
+  "meta.register.desc": { en: "Register for Club Choir's Winter/Spring 2027 session in Montreal, Hudson, Saint-Hubert, or Pointe-Claire. Starts February 2027 — consult your location for the starting date. $280, paid by e-transfer.", fr: "Inscrivez-vous à l'avance à la session hiver/printemps 2027 de Club Choir à Montréal, Hudson, Saint-Hubert ou Pointe-Claire. Début en février 2027 — consultez votre lieu pour la date de début." },
   "meta.registerDone.title": { en: "Registration received – Club Choir", fr: "Inscription reçue – Club Choir" },
   "meta.registerDone.desc": { en: "Your Winter/Spring 2027 registration is in.", fr: "Votre inscription anticipée pour l'hiver/printemps 2027 est enregistrée." },
   "meta.try.title": { en: "Try a Free Session – Club Choir", fr: "Essayez une séance gratuite – Club Choir" },

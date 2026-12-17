@@ -9,7 +9,7 @@ export type SessionLocation = "Montreal" | "Hudson" | "Saint-Hubert" | "Pointe-C
 
 /** First rehearsal to showcase week, per choir. */
 export const SESSION_DATES: Record<SessionLocation, { en: string; fr: string }> = {
-  Montreal: { en: "Feb 15 – May 17, 2027", fr: "15 févr. – 17 mai 2027" },
+  Montreal: { en: "Feb 8 – May 17, 2027", fr: "8 févr. – 17 mai 2027" },
   Hudson: { en: "Feb 16 – May 18, 2027", fr: "16 févr. – 18 mai 2027" },
   "Saint-Hubert": { en: "Feb 17 – May 19, 2027", fr: "17 févr. – 19 mai 2027" },
   "Pointe-Claire": { en: "Feb 18 – May 20, 2027", fr: "18 févr. – 20 mai 2027" },

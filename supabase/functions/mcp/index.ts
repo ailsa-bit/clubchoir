@@ -14,9 +14,9 @@ var choirLocations = {
     slug: "montreal",
     city: "Montreal",
     pageTitle: "Montreal Choir \u2013 Club Choir | No-Audition Adult Choir in Montr\xE9al",
-    metaDescription: "Join Club Choir in Montreal \u2014 a friendly no-audition adult community choir. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
+    metaDescription: "Join Club Choir in Montreal \u2014 a friendly no-audition adult community choir. Registration for Winter/Spring 2027 is open \u2014 the session starts February 2027; consult your location for the starting date.",
     pageTitleFr: "Chorale Montr\xE9al \u2013 Club Choir | chorale pour adultes sans audition \xE0 Montr\xE9al",
-    metaDescriptionFr: "Joignez Club Choir \xE0 Montr\xE9al \u2014 une chorale communautaire chaleureuse et sans audition pour adultes. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes; la nouvelle session commencera \xE0 la fin de f\xE9vrier.",
+    metaDescriptionFr: "Joignez Club Choir \xE0 Montr\xE9al \u2014 une chorale communautaire chaleureuse et sans audition pour adultes. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes; la session commence en f\xE9vrier 2027; consultez votre lieu pour la date de d\xE9but.",
     heroHeadline: {
       en: "Montreal Choir \u2013 Sing with us on Monday nights",
       fr: "Chorale Montr\xE9al \u2013 Chantez avec nous le lundi soir"
@@ -37,7 +37,7 @@ var choirLocations = {
     },
     day: { en: "Mondays", fr: "Lundis" },
     time: "7:00\u20138:30 PM",
-    dates: { en: "Feb 15 \u2013 May 17, 2027", fr: "15 f\xE9vr. \u2013 17 mai 2027" },
+    dates: { en: "Feb 8 \u2013 May 17, 2027", fr: "8 f\xE9vr. \u2013 17 mai 2027" },
     venueName: "Kensington Presbyterian Church",
     venueAddress: "6225 Ave. Godfrey",
     venueCity: "Montr\xE9al",
@@ -53,9 +53,9 @@ var choirLocations = {
     slug: "hudson",
     city: "Hudson",
     pageTitle: "Hudson Choir \u2013 Club Choir | NEW No-Audition Community Choir at The Hudson Legion",
-    metaDescription: "Join Club Choir Hudson \u2014 a welcoming no-audition community choir. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
+    metaDescription: "Join Club Choir Hudson \u2014 a welcoming no-audition community choir. Registration for Winter/Spring 2027 is open \u2014 the session starts February 2027; consult your location for the starting date.",
     pageTitleFr: "Chorale Hudson \u2013 Club Choir | NOUVELLE chorale sans audition au Hudson Legion",
-    metaDescriptionFr: "Joignez Club Choir Hudson \u2014 une chorale communautaire chaleureuse et sans audition. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes; la nouvelle session commencera \xE0 la fin de f\xE9vrier.",
+    metaDescriptionFr: "Joignez Club Choir Hudson \u2014 une chorale communautaire chaleureuse et sans audition. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes; la session commence en f\xE9vrier 2027; consultez votre lieu pour la date de d\xE9but.",
     heroHeadline: {
       en: "Hudson Choir \u2013 Sing with us",
       fr: "Chorale Hudson \u2013 Chantez avec nous"
@@ -93,7 +93,7 @@ var choirLocations = {
     slug: "saint-hubert",
     city: "Saint-Hubert",
     pageTitle: "Saint-Hubert Choir \u2013 Club Choir | South Shore Community Choir",
-    metaDescription: "Join Club Choir Saint-Hubert \u2014 a no-audition adult community choir on Montreal's South Shore. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
+    metaDescription: "Join Club Choir Saint-Hubert \u2014 a no-audition adult community choir on Montreal's South Shore. Registration for Winter/Spring 2027 is open \u2014 the session starts February 2027; consult your location for the starting date.",
     pageTitleFr: "Chorale Saint-Hubert \u2013 Club Choir | chorale communautaire de la Rive-Sud",
     metaDescriptionFr: "Joignez Club Choir Saint-Hubert \u2014 une chorale communautaire pour adultes, sans audition, sur la Rive-Sud de Montr\xE9al. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes.",
     heroHeadline: {
@@ -132,7 +132,7 @@ var choirLocations = {
     slug: "pointe-claire",
     city: "Pointe-Claire",
     pageTitle: "Pointe-Claire Choir \u2013 Club Choir | West Island Adult Choir",
-    metaDescription: "Sing with Club Choir Pointe-Claire \u2014 a no-audition community choir for adults on the West Island. Registration for Winter/Spring 2027 is open \u2014 the session starts the week of February 15, 2027.",
+    metaDescription: "Sing with Club Choir Pointe-Claire \u2014 a no-audition community choir for adults on the West Island. Registration for Winter/Spring 2027 is open \u2014 the session starts February 2027; consult your location for the starting date.",
     pageTitleFr: "Chorale Pointe-Claire \u2013 Club Choir | chorale pour adultes dans l'Ouest-de-l'\xCEle",
     metaDescriptionFr: "Chantez avec Club Choir Pointe-Claire \u2014 une chorale communautaire sans audition pour adultes dans l'Ouest-de-l'\xCEle. Les inscriptions anticip\xE9es pour l'hiver/printemps 2027 sont ouvertes.",
     heroHeadline: {

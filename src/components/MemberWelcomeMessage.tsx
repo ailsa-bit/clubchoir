@@ -73,9 +73,9 @@ const SESSION_OVERVIEW: { title: string; sections: WeekSection[] } = {
     {
       heading: "The session",
       items: [
-        { label: "First rehearsals:", text: "Monday, February 15 to Thursday, February 18, 2027" },
+        { label: "Session starts:", text: "February 2027 — consult your location for the starting date" },
         { label: "Rehearsals:", text: "13 rehearsals, 7:00 to 8:30 PM" },
-        { label: "Showcase:", text: "Monday, May 17, 2027" },
+        { label: "Showcase:", text: "Week of May 17, 2027 — consult your location for your showcase night" },
         { label: "Montreal —", text: "Mondays, Kensington Presbyterian Church, 6225 Ave. Godfrey (Kensington Hall)" },
         { label: "Hudson —", text: "Tuesdays, Hudson Legion, 56 Beach Road" },
         { label: "Saint-Hubert —", text: "Wednesdays, St-Gabriel Catholic Church, 5070 Rue Gilbert" },
@@ -93,10 +93,20 @@ const SESSION_OVERVIEW: { title: string; sections: WeekSection[] } = {
     },
   ],
 };
-// English only for now: the French page shows the same overview.
+// Keep the existing overview; translate the location-specific start and showcase guidance.
 const SONG_OF_WEEK: Record<"en" | "fr", { title: string; sections: WeekSection[] }> = {
   en: SESSION_OVERVIEW,
-  fr: SESSION_OVERVIEW,
+  fr: {
+    ...SESSION_OVERVIEW,
+    sections: SESSION_OVERVIEW.sections.map((section) => ({
+      ...section,
+      items: section.items.map((item) => item.label === "Session starts:"
+        ? { label: "Début de la session :", text: "Février 2027 — consultez votre lieu pour la date de début" }
+        : item.label === "Showcase:"
+          ? { label: "Concert :", text: "Semaine du 17 mai 2027 — consultez votre lieu pour connaître votre soirée de concert" }
+          : item),
+    })),
+  },
 };
 
 const SECTION_TITLES = {

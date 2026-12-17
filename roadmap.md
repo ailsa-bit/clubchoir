@@ -57,3 +57,7 @@
 ## Showcase Week
 - [x] Showcase Week note and This Week box on My Choir (EN/FR).
 - [x] Four location Showcase Week campaigns (EN then FR), unsent.
+
+## Session date wording
+- [x] Correct general start and showcase guidance in English and French; verify both preview pages.
+- [ ] Publish and verify the live homepage and registration page in both languages.
