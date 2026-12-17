@@ -65,3 +65,7 @@
 ## Plain price wording
 - [x] Remove “all-in” and its French equivalent, preserving location-specific date guidance.
 - [ ] Publish and check homepage, registration, events and all four choir pages in English and French.
+
+## Registration details wording
+- [x] Remove public payment-method wording in English and French; preserve $280 and location-specific dates.
+- [ ] Publish all three wording fixes and verify the live homepage, registration and four choir pages in both languages.
