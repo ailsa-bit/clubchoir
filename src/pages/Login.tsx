@@ -243,6 +243,33 @@ const Login = () => {
           </p>
         </div>
 
+        {!isForgotPassword && (
+          <div className="grid grid-cols-2 gap-3 mb-6" aria-label="Account options">
+            <Button
+              type="button"
+              size="lg"
+              variant={!isSignUp ? "default" : "outline"}
+              className="h-12 px-2 text-sm sm:text-base font-semibold"
+              aria-pressed={!isSignUp}
+              onClick={() => { setIsSignUp(false); setError(""); setMessage(""); }}
+            >
+              <LogIn className="w-4 h-4" aria-hidden="true" />
+              {t("login.signIn")}
+            </Button>
+            <Button
+              type="button"
+              size="lg"
+              variant={isSignUp ? "default" : "outline"}
+              className="h-12 px-2 text-sm sm:text-base font-semibold"
+              aria-pressed={isSignUp}
+              onClick={() => { setIsSignUp(true); setError(""); setMessage(""); }}
+            >
+              <UserPlus className="w-4 h-4" aria-hidden="true" />
+              {t("login.createAccount")}
+            </Button>
+          </div>
+        )}
+
         <div className="bg-muted/60 border border-border rounded-lg px-4 py-3 mb-6 text-sm text-muted-foreground text-center">
           {t("login.notice")}
         </div>

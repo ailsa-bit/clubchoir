@@ -69,3 +69,7 @@
 ## Registration details wording
 - [x] Remove public payment-method wording in English and French; preserve $280 and location-specific dates.
 - [x] Publish all three wording fixes and verify the live homepage, registration and four choir pages in both languages.
+
+## Login account choices
+- [x] Add equally prominent Sign In and Create Account buttons while preserving both form modes and direct signup links.
+- [ ] Verify both modes in the preview, publish, and confirm the live login page.
