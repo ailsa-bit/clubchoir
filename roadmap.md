@@ -61,3 +61,7 @@
 ## Session date wording
 - [x] Correct general start and showcase guidance in English and French; verify both preview pages.
 - [x] Publish and verify the live homepage and registration page in both languages.
+
+## Plain price wording
+- [x] Remove “all-in” and its French equivalent, preserving location-specific date guidance.
+- [ ] Publish and check homepage, registration, events and all four choir pages in English and French.

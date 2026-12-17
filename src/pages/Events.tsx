@@ -206,7 +206,7 @@ const Events = () => {
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-muted-foreground leading-relaxed">
-              {language === "fr" ? "14 semaines, 280 $ tout compris. Début en février 2027 — consultez votre lieu pour la date de début à Montréal, Hudson, Saint-Hubert et Pointe-Claire. Concerts durant la semaine du 17 mai 2027 — consultez votre lieu pour connaître votre soirée de concert. Aucune audition, aucune expérience nécessaire, tout le monde est bienvenu." : "14 weeks, $280 all-in. Session starts February 2027 — consult your location for the starting date in Montreal, Hudson, Saint-Hubert and Pointe-Claire. Showcase in the week of May 17, 2027 — consult your location for your showcase night. No auditions, no experience needed, everyone welcome."}
+              {language === "fr" ? "14 semaines, 280 $. Début en février 2027 — consultez votre lieu pour la date de début à Montréal, Hudson, Saint-Hubert et Pointe-Claire. Concerts durant la semaine du 17 mai 2027 — consultez votre lieu pour connaître votre soirée de concert. Aucune audition, aucune expérience nécessaire, tout le monde est bienvenu." : "14 weeks, $280. Session starts February 2027 — consult your location for the starting date in Montreal, Hudson, Saint-Hubert and Pointe-Claire. Showcase in the week of May 17, 2027 — consult your location for your showcase night. No auditions, no experience needed, everyone welcome."}
             </p>
             <div className="pt-2">
               <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full font-semibold">

@@ -77,7 +77,7 @@ const Register = () => {
     introTitle: isFr ? "Un endroit accueillant pour chanter" : "A welcoming place to sing",
     intro: isFr ? "Club Choir est une chorale communautaire chaleureuse et sans audition pour les adultes qui aiment chanter. Aucune expérience nécessaire, tout le monde est bienvenu. La session hiver/printemps 2027 dure 14 semaines : consultez votre lieu pour la date de début, 13 répétitions de 19 h à 20 h 30, et un concert durant la semaine du 17 mai 2027 — consultez votre lieu pour connaître votre soirée de concert." : "Club Choir is a warm, no-audition community choir for adults who love to sing. No experience needed, and everyone is welcome. The Winter/Spring 2027 session runs 14 weeks: consult your location for the starting date, 13 rehearsals from 7:00 to 8:30 PM, and a showcase in the week of May 17, 2027 — consult your location for your showcase night.",
     reassurances: isFr ? ["Aucune audition", "Pas besoin de lire la musique", "Venez comme vous êtes"] : ["No audition", "No music reading required", "Come as you are"],
-    feeNote: isFr ? "Début de la session en février 2027 · Consultez votre lieu pour la date de début · 280 $ tout compris · Paiement par virement Interac uniquement" : "Session starts February 2027 · Consult your location for the starting date · $280 all-in · Paid by e-transfer only",
+    feeNote: isFr ? "Début de la session en février 2027 · Consultez votre lieu pour la date de début · 280 $ · Paiement par virement Interac uniquement" : "Session starts February 2027 · Consult your location for the starting date · $280 · Paid by e-transfer only",
     first: isFr ? "Prénom" : "First name",
     last: isFr ? "Nom" : "Last name",
     email: "Courriel",
