@@ -80,4 +80,4 @@
 
 ## Confirmed showcase times
 - [x] Add the confirmed 7:00 PM start to all four showcase entries in English and French.
-- [ ] Verify the events page, publish, and confirm all four times live.
+- [x] Verify the events page, publish, and confirm all four times live.
