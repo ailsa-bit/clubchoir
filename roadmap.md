@@ -97,3 +97,9 @@
 ## Session navigation label
 - [x] Rename Ailsa's Weekly Message to Winter / Spring 2027 in English and French, preserving its link.
 - [x] Verify the menu, publish, and confirm the new label live.
+
+## Winter/Spring registration dashboard
+- [ ] Clear only the old resource-activity records; preserve all other data.
+- [ ] Replace Resource activity with current-session new, returning, registered-unpaid and paid counts by location and overall.
+- [ ] Reuse the existing payment-confirmation action, and test without changing real registrations or sending test emails.
+- [ ] Publish and confirm the registration dashboard live.
