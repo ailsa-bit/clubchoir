@@ -92,4 +92,4 @@
 
 ## Montreal week numbering
 - [x] Correct Montreal Weeks 1–7 in the stored schedule, preserve Weeks 8–14 and all other choirs, and add the unnumbered March 29 closure note.
-- [ ] Test and verify Montreal's full schedule in both languages, publish, and confirm live.
+- [x] Test and verify Montreal's full schedule in both languages, publish, and confirm live.
