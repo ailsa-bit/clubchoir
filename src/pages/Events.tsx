@@ -14,13 +14,44 @@ import { victoriaVillagePhotos } from "@/assets/photos/victoriaVillage";
 
 const events = [
   {
-    title: { en: "Winter/Spring 2027 Showcase", fr: "Spectacle hiver/printemps 2027" },
+    title: { en: "Winter/Spring 2027 Showcase — Montreal", fr: "Spectacle hiver/printemps 2027 — Montréal" },
     date: { en: "Monday, May 17, 2027", fr: "Lundi 17 mai 2027" },
+    dateISO: "2027-05-17",
     location: "Montreal",
     venue: { en: "Knox Hall, Kensington Presbyterian Church, 6225 Ave. Godfrey, Montréal", fr: "Knox Hall, Kensington Presbyterian Church, 6225 Ave. Godfrey, Montréal" },
     color: "border-pink/30 bg-pink-light",
     dot: "bg-pink",
-    description: { en: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session.", fr: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session." },
+    description: { en: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session.", fr: "Notre spectacle de fin de session. Amis et famille sont les bienvenus pour entendre les chansons que nous avons préparées tout au long de la session." },
+  },
+  {
+    title: { en: "Winter/Spring 2027 Showcase — Hudson", fr: "Spectacle hiver/printemps 2027 — Hudson" },
+    date: { en: "Tuesday, May 18, 2027", fr: "Mardi 18 mai 2027" },
+    dateISO: "2027-05-18",
+    location: "Hudson",
+    venue: { en: "Hudson Legion, 56 Beach Road, Hudson", fr: "Hudson Legion, 56, rue Beach, Hudson" },
+    color: "border-orange/30 bg-orange-light",
+    dot: "bg-orange",
+    description: { en: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session.", fr: "Notre spectacle de fin de session. Amis et famille sont les bienvenus pour entendre les chansons que nous avons préparées tout au long de la session." },
+  },
+  {
+    title: { en: "Winter/Spring 2027 Showcase — Saint-Hubert", fr: "Spectacle hiver/printemps 2027 — Saint-Hubert" },
+    date: { en: "Wednesday, May 19, 2027", fr: "Mercredi 19 mai 2027" },
+    dateISO: "2027-05-19",
+    location: "Saint-Hubert",
+    venue: { en: "St-Gabriel Catholic Church, 5070 Rue Gilbert, Saint-Hubert", fr: "Église catholique St-Gabriel, 5070, rue Gilbert, Saint-Hubert" },
+    color: "border-lime/20 bg-lime-light",
+    dot: "bg-lime",
+    description: { en: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session.", fr: "Notre spectacle de fin de session. Amis et famille sont les bienvenus pour entendre les chansons que nous avons préparées tout au long de la session." },
+  },
+  {
+    title: { en: "Winter/Spring 2027 Showcase — Pointe-Claire", fr: "Spectacle hiver/printemps 2027 — Pointe-Claire" },
+    date: { en: "Thursday, May 20, 2027", fr: "Jeudi 20 mai 2027" },
+    dateISO: "2027-05-20",
+    location: "Pointe-Claire",
+    venue: { en: "Valois United Church, 70 Av. Belmont, Pointe-Claire", fr: "Église unie Valois, 70, av. Belmont, Pointe-Claire" },
+    color: "border-purple/30 bg-purple-light",
+    dot: "bg-purple",
+    description: { en: "Our end-of-session showcase. Friends and family are welcome to come enjoy the songs we've been working on all session.", fr: "Notre spectacle de fin de session. Amis et famille sont les bienvenus pour entendre les chansons que nous avons préparées tout au long de la session." },
   },
 ];
 
@@ -119,7 +150,7 @@ const Events = () => {
               item: {
                 "@type": "Event",
                 name: e.title.en,
-                startDate: "2027-05-17",
+                startDate: e.dateISO,
                 eventStatus: "https://schema.org/EventScheduled",
                 eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
                 location: { "@type": "Place", name: e.venue.en.split(",")[0], address: `${e.venue.en}, QC, Canada` },

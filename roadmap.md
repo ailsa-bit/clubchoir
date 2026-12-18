@@ -72,4 +72,8 @@
 
 ## Login account choices
 - [x] Add equally prominent Sign In and Create Account buttons while preserving both form modes and direct signup links.
-- [ ] Verify both modes in the preview, publish, and confirm the live login page.
+- [x] Verify both modes in the preview, publish, and confirm the live login page.
+
+## Public session content corrections
+- [x] Replace stale homepage artists with surprise repertoire wording and list all four 2027 showcases without a start time.
+- [ ] Verify homepage and events in English and French, publish, and confirm the live corrections.

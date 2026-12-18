@@ -298,8 +298,8 @@ const Index = () => {
               <p className="text-base text-foreground/80 leading-relaxed mb-3">{t("home.whatWeSing.intro")}</p>
               <p className="text-base text-foreground/80 leading-relaxed mb-3 font-semibold">
                 {isFr
-                  ? "Cette session, nous chanterons des chansons d'artistes comme Miley Cyrus, Prince, Olivia Dean et The Zombies."
-                  : "This session we will be singing songs by artists like Miley Cyrus, Prince, Olivia Dean and The Zombies."}
+                  ? "Nous chantons un mélange de pop, de rock et de succès d’hier et d’aujourd’hui. Les chansons de la session hiver/printemps 2027 seront une surprise pour les membres."
+                  : "We sing a mix of pop, rock and favourites from across the decades. Our Winter/Spring 2027 songs will be a surprise for members."}
               </p>
               <p className="font-heading font-bold text-sm text-foreground mb-1">
                 {t("home.whatWeSing.recent")}
