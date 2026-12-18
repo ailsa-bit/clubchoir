@@ -36,6 +36,13 @@
       "when": 1797559388186,
       "tag": "0004_add_registration_language",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797559762545,
+      "tag": "0005_activate_paid_winter_spring_signups",
+      "breakpoints": true
     }
   ]
 }

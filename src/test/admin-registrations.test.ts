@@ -32,7 +32,18 @@ describe("registration dashboard rules", () => {
     expect(chain.update).toHaveBeenCalledWith({ payment_status: "paid", amount_paid: 280 });
     expect(chain.eq).toHaveBeenCalledWith("id", "registration-1");
     expect(chain.eq).toHaveBeenCalledWith("session_label", "winter-spring-2027");
+    expect(mocks.rpc).toHaveBeenCalledWith("activate_member_for_paid_registration", { _email: "singer@example.com", _active_until: "2027-05-20" });
     expect(mocks.invoke).toHaveBeenCalledWith("notify-payment-confirmed", { body: { email: "singer@example.com", first_name: "Singer", location: "Hudson", amount: 280, session_label: "winter-spring-2027" } });
+  });
+  it("still sends payment instructions when no account exists yet", async () => {
+    const chain = { update: vi.fn(), eq: vi.fn(), neq: vi.fn(), select: vi.fn() };
+    chain.update.mockReturnValue(chain); chain.eq.mockReturnValue(chain); chain.neq.mockReturnValue(chain);
+    chain.select.mockResolvedValue({ data: [{ id: "registration-2" }], error: null });
+    mocks.from.mockReturnValue(chain);
+    mocks.rpc.mockResolvedValue({ data: [{ matched_user_id: null, activated: false }], error: null });
+    mocks.invoke.mockResolvedValue({ data: { success: true }, error: null });
+    await markRegistrationPaid({ id: "registration-2", email: "new@example.com", first_name: "New", location: "Montreal", payment_status: "unpaid" } as Registration, 280);
+    expect(mocks.invoke).toHaveBeenCalledWith("notify-payment-confirmed", { body: { email: "new@example.com", first_name: "New", location: "Montreal", amount: 280, session_label: "winter-spring-2027" } });
   });
   it("does not send another confirmation when already paid", async () => {
     mocks.invoke.mockClear(); mocks.from.mockClear();

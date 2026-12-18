@@ -114,3 +114,9 @@
 ## Winter/Spring 2027 registration emails
 - [x] Email 1 (registration received) and email 2 (payment received) use Ailsa's exact EN/FR texts per location; admin notification updated; all three email functions deployed.
 - [ ] Waiting on Ailsa: a real send of each email has not been done; she can ask for a test copy to her own address.
+
+## Paid activation and member wording
+- [x] Explain on My Choir and Profile that activation follows receipt of the $280 membership fee.
+- [ ] Verify Winter/Spring 2027 mark-as-paid activates an existing account without emailing during the check.
+- [ ] Verify payment-received emails for members without profiles include the create-profile link.
+- [ ] Publish and confirm the member wording and both paid cases live.
