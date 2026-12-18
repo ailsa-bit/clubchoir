@@ -110,3 +110,7 @@
 ## Admin cleanup: Open House RSVPs and Campaigns
 - [x] Remove the Open House RSVPs page, route and admin links.
 - [x] Reset Campaigns to an empty Winter/Spring 2027 page, keeping stored send history; publish and confirm all three items live.
+
+## Winter/Spring 2027 registration emails
+- [x] Email 1 (registration received) and email 2 (payment received) use Ailsa's exact EN/FR texts per location; admin notification updated; all three email functions deployed.
+- [ ] Waiting on Ailsa: a real send of each email has not been done; she can ask for a test copy to her own address.

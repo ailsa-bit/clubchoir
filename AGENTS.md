@@ -10,3 +10,4 @@
 - Campaign sends are always paced one at a time with rate-limit retries, and only `status = sent` rows count as already emailed, so provider rate-limit failures can be re-sent with the same button.
 - The session the site presents as current (label, dates, venues, song list) lives in `src/data/currentSession.ts`; schedule rows and song resources are filtered by `session_label`, and ending a session relabels its song resources to `archive` instead of deleting, so past data is always kept.
 - Dashboard and member-profile payment confirmation share `markRegistrationPaid`; target the selected current-session registration and use `notify-payment-confirmed`, so payment state and email behavior stay consistent.
+- Registration and payment-received email wording lives in `supabase/functions/_shared/session-emails.ts` (pure TS, unit-tested from `src/test`); edge functions only choose recipient, language and location, so the texts cannot drift between senders.

@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { z } from "npm:zod@3.23.8";
+import { buildRegistrationEmail } from "../_shared/session-emails.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -145,6 +146,7 @@ const handler = async (req: Request): Promise<Response> => {
         is_returning_member: isReturning,
         terms_accepted_at: new Date().toISOString(),
         email_consent_at: new Date().toISOString(),
+        language: lang,
         ...attribution,
       });
 
@@ -167,10 +169,10 @@ const handler = async (req: Request): Promise<Response> => {
           from: "Club Choir <noreply@clubchoir.ca>",
           to: ["ailsa@clubchoir.ca"],
           replyTo: email,
-          subject: `🎶 Winter/Spring 2027 early registration — ${location} (${isReturning ? "returning" : "NEW"})`,
+          subject: `🎶 Winter/Spring 2027 registration — ${location} (${isReturning ? "returning" : "NEW"})`,
           html: `
             <div style="font-family: 'Nunito', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px;">
-              <h1 style="color: #333; font-size: 22px; margin-bottom: 16px;">Winter/Spring 2027 — Early Registration</h1>
+              <h1 style="color: #333; font-size: 22px; margin-bottom: 16px;">Winter/Spring 2027 — Registration</h1>
               <div style="background: #f4f4f4; border-radius: 8px; padding: 16px; margin: 16px 0;">
                 <p style="margin: 4px 0;"><strong>Name:</strong> ${escapeHtml(fullName)}</p>
                 <p style="margin: 4px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
@@ -183,7 +185,7 @@ const handler = async (req: Request): Promise<Response> => {
                 <p style="margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(notes)}</p>
               </div>` : ""}
               <p style="color: #333; font-size: 14px; line-height: 1.6;">
-                They have been told that the session begins in late February 2027 and that the detailed schedule and fee are still to be determined.
+                They have been sent the session details and payment instructions. Profile instructions will follow once their payment is received.
               </p>
             </div>
           `,
@@ -194,45 +196,15 @@ const handler = async (req: Request): Promise<Response> => {
 
       // Registrant confirmation
       try {
-        const greeting = lang === "fr"
-          ? (isReturning ? `Bon retour, ${first_name} !` : `Bienvenue à Club Choir, ${first_name} !`)
-          : (isReturning ? `Welcome back, ${first_name}!` : `Welcome to Club Choir, ${first_name}!`);
-
-        const bodyCopy = lang === "fr"
-          ? `Merci pour votre inscription anticipée à la session hiver/printemps 2027 à <strong>${escapeHtml(location)}</strong> ! La nouvelle session commencera vers la fin de février 2027. L'horaire et les autres détails restent à déterminer.`
-          : `Thanks for joining early registration for the Winter/Spring 2027 session in <strong>${escapeHtml(location)}</strong>! The new session will begin near the end of February 2027. The schedule and other details are still to be determined.`;
-        const noteText = lang === "fr"
-          ? `<strong>Vous serez parmi les premières personnes informées</strong> dès que l'horaire et les détails de la nouvelle session seront annoncés.`
-          : `<strong>You'll be among the first to receive information</strong> as soon as the new session schedule and details are announced.`;
-        const questionsText = lang === "fr"
-          ? `Une question ? Envoyez-nous un courriel à <a href="mailto:ailsa@clubchoir.ca" style="color:#f97316;">ailsa@clubchoir.ca</a>.`
-          : `Any questions? Send us an email at <a href="mailto:ailsa@clubchoir.ca" style="color:#f97316;">ailsa@clubchoir.ca</a>.`;
-        const sign = lang === "fr" ? "À très bientôt !<br/>— Ailsa et l'équipe Club Choir" : "See you soon!<br/>— Ailsa & the Club Choir team";
-
-        await resend.emails.send({
+        const { subject, html } = buildRegistrationEmail({ firstName: first_name, location, isReturning, lang });
+        const { error: sendError } = await resend.emails.send({
           from: "Club Choir <noreply@clubchoir.ca>",
           to: [email],
-          subject: lang === "fr"
-            ? `🎶 Inscription anticipée reçue — ${location} (Hiver/Printemps 2027)`
-            : `🎶 Early registration received — ${location} (Winter/Spring 2027)`,
-          html: `
-            <div style="font-family: 'Nunito', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #333;">
-              <div style="text-align: center; margin-bottom: 24px;">
-                <img src="https://vbbfpzszmtwhydhpgtgj.supabase.co/storage/v1/object/public/email-assets/club-choir-logo.png?v=1" alt="Club Choir" width="120" style="display: inline-block;" />
-              </div>
-              <h1 style="font-size: 24px; margin-bottom: 16px;">${escapeHtml(greeting)} 🎤</h1>
-              <p style="font-size: 16px; line-height: 1.6;">${bodyCopy}</p>
-              <div style="background: #fef3c7; border-radius: 8px; padding: 16px 20px; margin: 24px 0;">
-                <p style="margin: 0; font-size: 15px; line-height: 1.6;">${noteText}</p>
-              </div>
-
-              <p style="font-size: 16px; line-height: 1.6; margin-top: 24px;">${questionsText}</p>
-              <p style="font-size: 16px; line-height: 1.6; margin-top: 24px;">${sign}</p>
-              <hr style="border: none; border-top: 1px solid #eee; margin: 32px 0 16px;" />
-              <p style="color: #999; font-size: 12px; text-align: center;">clubchoir.ca</p>
-            </div>
-          `,
+          replyTo: "ailsa@clubchoir.ca",
+          subject,
+          html,
         });
+        if (sendError) console.error("Registrant email failed:", sendError);
       } catch (e) {
         console.error("Registrant email failed:", e);
       }

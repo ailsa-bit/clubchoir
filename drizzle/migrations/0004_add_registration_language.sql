@@ -1,0 +1,1 @@
+ALTER TABLE public.session_registrations ADD COLUMN IF NOT EXISTS language text CHECK (language IS NULL OR language IN ('en','fr'));

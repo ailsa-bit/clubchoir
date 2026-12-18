@@ -648,6 +648,7 @@ export type Database = {
           id: string
           is_returning_member: boolean
           landing_page: string | null
+          language: string | null
           last_name: string
           location: string
           member_id: string | null
@@ -675,6 +676,7 @@ export type Database = {
           id?: string
           is_returning_member?: boolean
           landing_page?: string | null
+          language?: string | null
           last_name: string
           location: string
           member_id?: string | null
@@ -701,6 +703,7 @@ export type Database = {
           id?: string
           is_returning_member?: boolean
           landing_page?: string | null
+          language?: string | null
           last_name?: string
           location?: string
           member_id?: string | null
