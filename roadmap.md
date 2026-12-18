@@ -81,3 +81,7 @@
 ## Confirmed showcase times
 - [x] Add the confirmed 7:00 PM start to all four showcase entries in English and French.
 - [x] Verify the events page, publish, and confirm all four times live.
+
+## Winter/Spring 2027 My Choir welcome
+- [ ] Replace the Fall showcase note with the bilingual session welcome and remove the My Choir YouTube button.
+- [ ] Verify the weekly update flow and signed-in page, publish, and confirm both languages live.

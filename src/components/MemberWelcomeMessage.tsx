@@ -11,57 +11,49 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Announcement = Database["public"]["Tables"]["weekly_announcements"]["Row"];
 
-const DEFAULT_TITLE = { en: "Showcase Week — A Note from Ailsa", fr: "Semaine des concerts — Un mot d'Ailsa" };
+const DEFAULT_TITLE = { en: "This Session at Choir", fr: "Cette session au chœur" };
 
 const REVIEW_URL = "https://g.page/r/CU1hiLJTYmtXEAE/review";
 
-const PLAYLIST_URL = "https://youtube.com/playlist?list=PLRCosHNTvops&si=2TDdHamGWowrP-_t";
-
 const DEFAULT_MESSAGE = {
-  en: `Hello wonderful singers!
+  en: `Welcome back, or welcome to Club Choir! Thank you so much for joining us this session. We're so glad you're here, and we can't wait to sing with you.
 
-Showcase week is here — and before anything else, I just want to say thank you. We have worked so hard together this session. We have learned how to sing in unison, in harmony, and how to hold our own part while someone else sings a rhythmic part beside us. You have pushed yourselves beyond what you thought was possible — and we did it together. This week is the product of all that hard work, and next week we get to share it with our friends and family. You should all be so proud.
+Here's how choir works, and what to expect this session.
 
-Whether this is your first Club Choir experience or your fourth, you are — and forever will be — part of the Club Choir family. You have all made this a successful and fun Club Choir session, and I could not be prouder of what we have created together. Now comes the best part: sharing it.
+Come a little early. Rehearsals run from 7:00 to 8:30 PM. If you're new, you'll collect your binder, and everyone will collect the lyrics for our first song. Lyric sheets are handed out every week at practice, so you'll always have what you need in your hands.
 
-Our concerts are free, and your friends and family are warmly invited — please remind them, life gets busy and people appreciate a friendly nudge.
+We learn one song a night for the first ten weeks. That's it, one song, one night, and by the end you'll know all ten. Resources to help you practise are uploaded weekly, always the week before we learn a song, and new resources go up on Fridays.
 
-Montreal — Monday, December 7
-Hudson — Tuesday, December 8
-Saint-Hubert — Wednesday, December 9
-Pointe-Claire — Thursday, December 10
+Bring water. Bring your glasses. We learn all of our songs from a screen at the front of the room, and every arrangement is written so all voices can sing it. We'll explain how to navigate the arrangement as we learn it together, so don't worry if it looks like a puzzle at first.
 
-I will be at the venue from 5:00 PM, and our full dress rehearsal starts at 5:30 PM, so please arrive in time to be ready for 5:30. Friends and family start arriving at 6:30 PM, the show begins at 7:00 PM sharp, and around 6:50 PM I will gather everyone in the waiting area before we walk on stage.
+Once you're a member, you belong to all four locations. If you miss your night or need to catch a song on a different evening, just visit another location. Check the schedule for dates and songs.
 
-Dark bottoms, a solid colour top (black, white, or grey are all fine), no patterns, and please, no fragrance at all on show night. Wear or bring comfortable shoes — we will be standing for a while. Water bottles are welcome, just pop yours into a plastic container, and do not forget your glasses if you need them. If you are introducing a song, please bring your printed introduction sheet. Phones on silent during the show, please.
+We end our session with a showcase for friends and family.
 
-We are collecting non-perishable items, including pharmaceutical items, to donate locally, so please bring something if you can.
+And bring a friend! You're always welcome to invite a neighbour, a sister or a mother, a father or a brother. Club Choir is open to the whole community, and the most important thing is to have fun and enjoy singing together.
 
-And we close the night with Jingle Bell Rock, with the audience singing along. Smile, lift your head from your binder every once in a while, and make a little eye contact with the audience. We want to see your beautiful faces, and we do not want anything blocking your voice.
+If you have any questions, just email me at ailsa@clubchoir.ca.
 
-Thank you for a wonderful session. See you at the showcase!`,
-  fr: `Bonjour merveilleux choristes !
+Let's sing!`,
+  fr: `Bon retour parmi nous, ou bienvenue au Club Choir ! Merci infiniment de vous joindre à nous cette session. Nous sommes si heureux de vous accueillir et nous avons tellement hâte de chanter avec vous.
 
-La semaine des concerts est arrivée — et avant toute chose, je veux simplement vous dire merci. Nous avons travaillé si fort ensemble cette session. Nous avons appris à chanter à l’unisson, en harmonie, et à tenir notre propre partie pendant qu’une autre voix chante un rythme à côté de nous. Vous vous êtes dépassés au-delà de ce que vous croyiez possible — et nous l’avons fait ensemble. Cette semaine est le fruit de tout ce travail, et la semaine prochaine, nous pourrons le partager avec nos amis et nos familles. Vous pouvez toutes et tous être si fiers.
+Voici comment fonctionne la chorale et ce à quoi vous attendre cette session.
 
-Que ce soit votre première expérience Club Choir ou votre quatrième, vous faites partie — et vous ferez toujours partie — de la famille Club Choir. Vous avez toutes et tous fait de cette session un succès et un moment de pur plaisir, et je ne pourrais pas être plus fière de ce que nous avons créé ensemble. Maintenant, le meilleur reste à venir : le partager.
+Arrivez un peu en avance. Les répétitions ont lieu de 19 h à 20 h 30. Si vous êtes un nouveau membre, vous recevrez votre cartable, et tout le monde recevra les paroles de notre première chanson. Les feuilles de paroles sont distribuées chaque semaine à la répétition, afin que vous ayez toujours ce qu’il vous faut entre les mains.
 
-Nos concerts sont gratuits, et vos amis et votre famille sont chaleureusement invités — pensez à le leur rappeler : la vie est occupée et un petit rappel amical est toujours apprécié.
+Nous apprenons une chanson par soirée pendant les dix premières semaines. C’est aussi simple que cela : une chanson, une soirée, et à la fin, vous connaîtrez les dix chansons. Des ressources pour vous aider à pratiquer sont ajoutées chaque semaine, toujours la semaine précédant l’apprentissage d’une chanson, et les nouvelles ressources sont publiées le vendredi.
 
-Montréal — lundi 7 décembre
-Hudson — mardi 8 décembre
-Saint-Hubert — mercredi 9 décembre
-Pointe-Claire — jeudi 10 décembre
+Apportez de l’eau. Apportez vos lunettes. Nous apprenons toutes nos chansons à partir d’un écran à l’avant de la salle, et chaque arrangement est écrit pour que toutes les voix puissent le chanter. Nous vous expliquerons comment vous repérer dans l’arrangement pendant que nous l’apprenons ensemble, alors ne vous inquiétez pas si cela ressemble à un casse-tête au début.
 
-Je serai sur place dès 17 h, et notre répétition générale complète commence à 17 h 30 : arrivez donc à temps pour être prêts à 17 h 30. Les amis et la famille commencent à arriver à 18 h 30, le spectacle commence à 19 h précises, et vers 18 h 50, je rassemblerai tout le monde dans l'espace d'attente avant notre entrée sur scène.
+Lorsque vous êtes membre, vous faites partie des quatre lieux. Si vous manquez votre soirée ou souhaitez rattraper une chanson un autre soir, visitez simplement un autre lieu. Consultez l’horaire pour connaître les dates et les chansons.
 
-Un bas foncé, un haut de couleur unie (noir, blanc ou gris, c'est parfait), sans motifs, et s'il vous plaît, aucun parfum le soir du spectacle. Portez ou apportez des chaussures confortables — nous serons debout un bon moment. Les bouteilles d'eau sont les bienvenues : placez simplement la vôtre dans un contenant en plastique, et n'oubliez pas vos lunettes si vous en avez besoin. Si vous présentez une chanson, apportez votre feuille de présentation imprimée. Téléphones en mode silencieux pendant le spectacle, s'il vous plaît.
+Nous terminons notre session avec un spectacle pour les amis et la famille.
 
-Nous recueillons des articles non périssables, y compris des produits pharmaceutiques, pour les donner localement. Apportez quelque chose si vous le pouvez.
+Et amenez un ami ! Vous pouvez toujours inviter un voisin, une sœur ou une mère, un père ou un frère. Le Club Choir est ouvert à toute la communauté, et le plus important est de s’amuser et de prendre plaisir à chanter ensemble.
 
-Et nous terminons la soirée avec Jingle Bell Rock, avec le public qui chante avec nous. Souriez, levez la tête de votre cartable de temps en temps et regardez un peu le public dans les yeux. Nous voulons voir vos beaux visages, et nous ne voulons rien qui bloque votre voix.
+Si vous avez des questions, écrivez-moi simplement à ailsa@clubchoir.ca.
 
-Merci pour cette belle session. À très bientôt au concert !`,
+Chantons !`,
 };
 
 type WeekItem = { label?: string; text: string };
@@ -280,13 +272,6 @@ export function MemberWelcomeMessage({ belowSong }: { belowSong?: ReactNode } = 
             <div className="text-base md:text-lg text-foreground/90 whitespace-pre-line leading-relaxed">
               {ailsaBody}
             </div>
-            <Button asChild className="mt-5">
-              <a href={PLAYLIST_URL} target="_blank" rel="noopener noreferrer">
-                <Music className="mr-2 h-4 w-4" />
-                {language === "fr" ? "Ailsa (enregistrements YouTube)" : "Ailsa (YouTube Recordings)"}
-              </a>
-            </Button>
-
           </>
         )}
       </div>
