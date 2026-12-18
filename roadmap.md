@@ -122,8 +122,8 @@
 - [x] Publish and confirm the member wording and both paid cases live.
 
 ## Winter/Spring song harmony colours
-- [ ] Colour the shared song cards by learning week and show bilingual parts/harmony and melody labels.
-- [ ] Test the alternating group rule, verify both languages in the browser, publish, and confirm live.
+- [x] Colour the shared song cards by learning week and show bilingual parts/harmony and melody labels.
+- [x] Test the alternating group rule, verify both languages in the browser, publish, and confirm live.
 
 ## Connected payment records
 - [x] Changing a current-session registration back from paid updates the linked member record, and the reverse.
