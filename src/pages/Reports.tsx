@@ -42,10 +42,8 @@ type ReportId =
 const REPORTS: { id: ReportId; label: string; description: string }[] = [
   { id: "paid", label: "Attendance list — paid members", description: "Registered and paid for Winter/Spring 2027. Best for weekly attendance." },
   { id: "early-2027", label: "Winter/Spring 2027 early registrations", description: "People who signed up through the early registration link for the February 2027 session." },
-  { id: "trial-guests", label: "Trial night guest list", description: "People booked in to try a free evening, with the date they chose." },
-  { id: "guest-list", label: "Guest list (first-night trials)", description: "Contacts tagged guest-list." },
-  { id: "terms", label: "Terms & email permission", description: "Winter/Spring 2027 members, including profile permissions not yet recorded." },
-  { id: "members", label: "Full contact list", description: "Contacts registered for Winter/Spring 2027." },
+  { id: "terms", label: "Terms & email permission accepted", description: "Members who checked the terms and email permission boxes, with dates." },
+  { id: "members", label: "Full contact list", description: "Every non-archived contact in the CRM." },
 ];
 
 const esc = (v: string) => `"${(v || "").replace(/"/g, '""')}"`;

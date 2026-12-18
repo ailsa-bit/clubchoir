@@ -105,3 +105,4 @@
 - [ ] Publish and confirm the registration dashboard live.
 - [ ] Reset Signup Issues and Reports to Winter/Spring 2027, retaining early registrations and all stored records; verify both live pages.
 - [x] Show existing profile terms acceptance and email consent on Dashboard and Reports, including members with no acceptance recorded.
+- [ ] Remove the social and both guest-list cards; preserve the three requested cards and update the paid-attendance description; verify live.
