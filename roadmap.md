@@ -88,4 +88,4 @@
 
 ## My Choir session heading correction
 - [x] Change the page heading to Winter / Spring 2027 Session, preserving the subtitle and welcome text.
-- [ ] Verify the whole page has no YouTube link, publish, and confirm the heading and welcome live in both languages.
+- [x] Verify the whole page has no YouTube link, publish, and confirm the heading and welcome live in both languages.
