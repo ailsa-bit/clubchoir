@@ -627,6 +627,7 @@ const translations: Record<string, Record<Language, string>> = {
   "profile.status": { en: "Membership status", fr: "Statut d'adhésion" },
   "profile.statusActive": { en: "Active", fr: "Actif" },
   "profile.statusInactive": { en: "Inactive", fr: "Inactif" },
+  "profile.inactivePaymentNote": { en: "Your account becomes active once the $280 membership fee is paid by e-transfer.", fr: "Votre compte devient actif une fois les frais d’adhésion de 280 $ payés par virement Interac." },
   "profile.activeUntil": { en: "Active until {date}", fr: "Actif jusqu'au {date}" },
   "profile.homeBase": { en: "Home base", fr: "Lieu principal" },
   "profile.memberSince": { en: "Member since", fr: "Membre depuis" },
@@ -952,7 +953,7 @@ const translations: Record<string, Record<Language, string>> = {
   "gate.membersOnly": { en: "Members Only", fr: "Réservé aux membres" },
   "gate.signInToAccess": { en: "Sign in to access this page.", fr: "Connectez-vous pour accéder à cette page." },
   "gate.pendingTitle": { en: "Account Pending", fr: "Compte en attente" },
-  "gate.pendingDesc": { en: "Your account is awaiting approval. An admin will review your registration shortly.", fr: "Votre compte est en attente d'approbation. Une personne de l'équipe examinera votre inscription sous peu." },
+  "gate.pendingDesc": { en: "Your account will be activated once the $280 membership fee has been received.", fr: "Votre compte sera activé dès réception des frais d’adhésion de 280 $." },
   "gate.pendingContact": { en: "If you believe this is an error, please contact", fr: "Si vous croyez qu'il s'agit d'une erreur, écrivez à" },
 
   // Location schedule

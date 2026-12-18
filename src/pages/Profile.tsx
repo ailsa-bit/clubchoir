@@ -192,6 +192,9 @@ const Profile = () => {
                         </span>
                       )}
                     </div>
+                    {!isActive && (
+                      <p className="mt-2 text-sm text-muted-foreground">{t("profile.inactivePaymentNote")}</p>
+                    )}
                   </Row>
                   <Row icon={MapPin} label={t("profile.homeBase")}>{profile?.location || t("profile.notSet")}</Row>
                   <Row icon={CalendarDays} label={t("profile.memberSince")}>{formatDate(profile?.member_since ?? null)}</Row>
