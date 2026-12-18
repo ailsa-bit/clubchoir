@@ -106,3 +106,7 @@
 - [x] Reset Signup Issues and Reports to Winter/Spring 2027, retaining early registrations and all stored records; verify both live pages.
 - [x] Show existing profile terms acceptance and email consent on Dashboard and Reports, including members with no acceptance recorded.
 - [x] Remove the social and both guest-list cards; preserve the three requested cards and update the paid-attendance description; verify live.
+
+## Admin cleanup: Open House RSVPs and Campaigns
+- [x] Remove the Open House RSVPs page, route and admin links.
+- [x] Reset Campaigns to an empty Winter/Spring 2027 page, keeping stored send history; publish and confirm all three items live.

@@ -45,63 +45,11 @@ const EMPTY_COUNTS = {
   ...Object.fromEntries(SW.map((k) => [k, 0])),
 } as Record<Segment, number>;
 
-const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = {
-  "choir-tonight": "fall-2026-choir-tonight-week11-v1",
-  "resources-week3-paid": "fall-2026-resources-week13-paid-v1",
-  "early-reg-showcase": "winter-2027-early-reg-showcase-invite-v1",
-  "showcase-week-montreal": "fall-2026-showcase-week-montreal-v1",
-  "showcase-week-hudson": "fall-2026-showcase-week-hudson-v1",
-  "showcase-week-saint-hubert": "fall-2026-showcase-week-saint-hubert-v1",
-  "showcase-week-pointe-claire": "fall-2026-showcase-week-pointe-claire-v1",
-};
+// Winter/Spring 2027 starts with no campaigns. Past sends stay stored in the
+// send history; add each new campaign here with its own campaign key.
+const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = {};
 
-const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [
-  {
-    key: "showcase-week-montreal",
-    title: "Showcase Week — Montreal",
-    description: "For Montreal paid members only. Thank-you opening, Monday Dec 7 concert at Paroisse Notre-Dame-de-Grâce with parking, concert-night reminders and closing. English first, then French.",
-    color: "bg-rose-50 border-rose-300",
-  },
-  {
-    key: "showcase-week-hudson",
-    title: "Showcase Week — Hudson",
-    description: "For Hudson paid members only. Thank-you opening, Tuesday Dec 8 concert at Hudson Community Centre with potluck, concert-night reminders and closing. English first, then French.",
-    color: "bg-rose-50 border-rose-300",
-  },
-  {
-    key: "showcase-week-saint-hubert",
-    title: "Showcase Week — Saint-Hubert",
-    description: "For Saint-Hubert paid members only. Thank-you opening, Wednesday Dec 9 concert at St-Gabriel Catholic Church with potluck, concert-night reminders and closing. English first, then French.",
-    color: "bg-rose-50 border-rose-300",
-  },
-  {
-    key: "showcase-week-pointe-claire",
-    title: "Showcase Week — Pointe-Claire",
-    description: "For Pointe-Claire paid members only. Thank-you opening, Thursday Dec 10 concert at Valois United Church with parking and potluck, concert-night reminders and closing. English first, then French.",
-    color: "bg-rose-50 border-rose-300",
-  },
-  {
-    key: "early-reg-showcase",
-    title: "Feb 2027 Early Registrants + Newsletter — Winter Showcase Invitation",
-    description: "For February 2027 early registrants and newsletter sign-ups who are NOT current members. Invites them to the showcase in their area and lists all four showcases (dates, venues, doors 6:30 PM / show 7:00 PM, free admission) so they can get a sense of the vibe. Bilingual EN/FR.",
-    color: "bg-blue-50 border-blue-300",
-  },
-  {
-    key: "choir-tonight",
-    title: "Week 11 — See You at Choir Tonight (Review Week 1)",
-    description: "Week 11 same-day reminder for paid members, sent by location. Review Week 1 reminders: no more screen, binder in showcase order with all 10 songs, Pink/Blue parts, glasses and water, closed to guests, concert song list, song introductions, extra practice, resources, Singeo warm-ups and showcase invitations. Bilingual EN/FR.",
-    color: "bg-indigo-50 border-indigo-300",
-  },
-  {
-    key: "resources-week3-paid",
-    title: "Week 13 — Review Week 3 Resources",
-    description: "Send by location to paid members. Review Week 3: final full concert run-through, song introductions, binders, showcase arrival times, clothing, no fragrance, water bottles and local food collection. Includes the existing resources and location video links. Bilingual EN/FR.",
-    color: "bg-pink-50 border-pink-300",
-  },
-];
-
-
-
+const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [];
 
 const Campaigns = () => {
   const { isAdmin, loading: adminLoading } = useAdmin();
@@ -328,12 +276,21 @@ const Campaigns = () => {
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-8">
           <Mail className="w-10 h-10 text-primary mx-auto mb-3" />
-          <h1 className="font-heading font-bold text-3xl mb-2">Fall 2026 Email Campaigns</h1>
+          <h1 className="font-heading font-bold text-3xl mb-2">Winter/Spring 2027 Email Campaigns</h1>
           <p className="text-muted-foreground">Bilingual email campaigns — send to everyone or one location at a time.</p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => navigate("/deliverability")}>
             View email deliverability
           </Button>
         </div>
+
+        {SEGMENTS.length === 0 && (
+          <div className="rounded-2xl border border-border bg-card p-8 text-center">
+            <h2 className="font-heading font-bold text-xl text-foreground">No campaigns yet</h2>
+            <p className="text-sm text-muted-foreground mt-2">
+              No email campaigns have been set up for Winter/Spring 2027 yet. New campaigns will appear here.
+            </p>
+          </div>
+        )}
 
         <div className="space-y-4">
           {SEGMENTS.map((s) => {

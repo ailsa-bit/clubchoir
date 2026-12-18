@@ -1,23 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const serverSource = readFileSync("supabase/functions/send-campaign/index.ts", "utf8");
 const pageSource = readFileSync("src/pages/Campaigns.tsx", "utf8");
 
-function trackingKey(source: string, segment: string) {
-  return source.match(new RegExp(`"${segment}":\\s*"([^"]+)"`))?.[1];
-}
-
-describe("Current campaign tracking resets", () => {
-  it("starts the resources campaign with a fresh Week 13 key on server and page", () => {
-    for (const source of [serverSource, pageSource]) {
-      expect(trackingKey(source, "resources-week3-paid")).toBe("fall-2026-resources-week13-paid-v1");
-    }
+describe("Winter/Spring 2027 campaigns page reset", () => {
+  it("offers no Fall 2026 campaign on the page", () => {
+    expect(pageSource).not.toMatch(/fall-2026/i);
+    expect(pageSource).not.toContain("Fall 2026");
   });
 
-  it("starts the weekly reminder with a fresh Week 11 key on server and page", () => {
-    for (const source of [serverSource, pageSource]) {
-      expect(trackingKey(source, "choir-tonight")).toBe("fall-2026-choir-tonight-week11-v1");
-    }
+  it("starts the new session with an empty campaign list", () => {
+    expect(pageSource).toMatch(/const SEGMENTS:[^=]*= \[\];/);
+    expect(pageSource).toContain("Winter/Spring 2027 Email Campaigns");
   });
 });
