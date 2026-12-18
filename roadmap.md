@@ -103,3 +103,4 @@
 - [ ] Replace Resource activity with current-session new, returning, registered-unpaid and paid counts by location and overall.
 - [ ] Reuse the existing payment-confirmation action, and test without changing real registrations or sending test emails.
 - [ ] Publish and confirm the registration dashboard live.
+- [ ] Reset Signup Issues and Reports to Winter/Spring 2027, retaining early registrations and all stored records; verify both live pages.
