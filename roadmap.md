@@ -93,3 +93,7 @@
 ## Montreal week numbering
 - [x] Correct Montreal Weeks 1–7 in the stored schedule, preserve Weeks 8–14 and all other choirs, and add the unnumbered March 29 closure note.
 - [x] Test and verify Montreal's full schedule in both languages, publish, and confirm live.
+
+## Session navigation label
+- [x] Rename Ailsa's Weekly Message to Winter / Spring 2027 in English and French, preserving its link.
+- [ ] Verify the menu, publish, and confirm the new label live.

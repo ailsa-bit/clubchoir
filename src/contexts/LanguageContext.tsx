@@ -22,7 +22,7 @@ const translations: Record<string, Record<Language, string>> = {
   "nav.songs.winter2026": { en: "Winter 2026", fr: "Hiver 2026" },
   "nav.singForTheHerd": { en: "Sing for the Herd", fr: "Chantons pour le troupeau" },
   "nav.songs.fall2026": { en: "Song Resources", fr: "Ressources chansons" },
-  "nav.weeklyMessage": { en: "Ailsa's Weekly Message", fr: "Message hebdomadaire d'Ailsa" },
+  "nav.weeklyMessage": { en: "Winter / Spring 2027", fr: "Hiver / Printemps 2027" },
   "songs.fall2026.title": { en: "Fall 2026 Songs", fr: "Chansons Automne 2026" },
   "songs.fall2026.comingSoon": { en: "Song resources for the Fall 2026 session will appear here soon.", fr: "Les ressources musicales pour la session Automne 2026 apparaîtront ici bientôt." },
   "nav.profile": { en: "Profile", fr: "Profil" },
