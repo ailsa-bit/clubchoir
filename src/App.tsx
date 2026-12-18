@@ -49,7 +49,6 @@ import SingForTheHerd from "./pages/SingForTheHerd";
 import Campaigns from "./pages/Campaigns";
 import Deliverability from "./pages/Deliverability";
 import RsvpConfirm from "./pages/RsvpConfirm";
-import OpenHouseRsvps from "./pages/OpenHouseRsvps";
 import OAuthConsent from "./pages/OAuthConsent";
 import HudsonOpenHouse from "./pages/HudsonOpenHouse";
 import SignupIssues from "./pages/SignupIssues";
@@ -111,7 +110,6 @@ const App = () => (
             <Route path="/campaigns" element={<Campaigns />} />
             <Route path="/deliverability" element={<Deliverability />} />
             <Route path="/rsvp" element={<RsvpConfirm />} />
-            <Route path="/open-house-rsvps" element={<OpenHouseRsvps />} />
             <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
             <Route path="/hudson-open-house" element={<HudsonOpenHouse />} />
             <Route path="/fr/hudson-open-house" element={<HudsonOpenHouse lang="fr" />} />
