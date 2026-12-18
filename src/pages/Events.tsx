@@ -15,8 +15,8 @@ import { victoriaVillagePhotos } from "@/assets/photos/victoriaVillage";
 const events = [
   {
     title: { en: "Winter/Spring 2027 Showcase — Montreal", fr: "Spectacle hiver/printemps 2027 — Montréal" },
-    date: { en: "Monday, May 17, 2027", fr: "Lundi 17 mai 2027" },
-    dateISO: "2027-05-17",
+    date: { en: "Monday, May 17, 2027 · 7:00 PM", fr: "Lundi 17 mai 2027 · 19 h" },
+    dateISO: "2027-05-17T19:00:00-04:00",
     location: "Montreal",
     venue: { en: "Knox Hall, Kensington Presbyterian Church, 6225 Ave. Godfrey, Montréal", fr: "Knox Hall, Kensington Presbyterian Church, 6225 Ave. Godfrey, Montréal" },
     color: "border-pink/30 bg-pink-light",
@@ -25,8 +25,8 @@ const events = [
   },
   {
     title: { en: "Winter/Spring 2027 Showcase — Hudson", fr: "Spectacle hiver/printemps 2027 — Hudson" },
-    date: { en: "Tuesday, May 18, 2027", fr: "Mardi 18 mai 2027" },
-    dateISO: "2027-05-18",
+    date: { en: "Tuesday, May 18, 2027 · 7:00 PM", fr: "Mardi 18 mai 2027 · 19 h" },
+    dateISO: "2027-05-18T19:00:00-04:00",
     location: "Hudson",
     venue: { en: "Hudson Legion, 56 Beach Road, Hudson", fr: "Hudson Legion, 56, rue Beach, Hudson" },
     color: "border-orange/30 bg-orange-light",
@@ -35,8 +35,8 @@ const events = [
   },
   {
     title: { en: "Winter/Spring 2027 Showcase — Saint-Hubert", fr: "Spectacle hiver/printemps 2027 — Saint-Hubert" },
-    date: { en: "Wednesday, May 19, 2027", fr: "Mercredi 19 mai 2027" },
-    dateISO: "2027-05-19",
+    date: { en: "Wednesday, May 19, 2027 · 7:00 PM", fr: "Mercredi 19 mai 2027 · 19 h" },
+    dateISO: "2027-05-19T19:00:00-04:00",
     location: "Saint-Hubert",
     venue: { en: "St-Gabriel Catholic Church, 5070 Rue Gilbert, Saint-Hubert", fr: "Église catholique St-Gabriel, 5070, rue Gilbert, Saint-Hubert" },
     color: "border-lime/20 bg-lime-light",
@@ -45,8 +45,8 @@ const events = [
   },
   {
     title: { en: "Winter/Spring 2027 Showcase — Pointe-Claire", fr: "Spectacle hiver/printemps 2027 — Pointe-Claire" },
-    date: { en: "Thursday, May 20, 2027", fr: "Jeudi 20 mai 2027" },
-    dateISO: "2027-05-20",
+    date: { en: "Thursday, May 20, 2027 · 7:00 PM", fr: "Jeudi 20 mai 2027 · 19 h" },
+    dateISO: "2027-05-20T19:00:00-04:00",
     location: "Pointe-Claire",
     venue: { en: "Valois United Church, 70 Av. Belmont, Pointe-Claire", fr: "Église unie Valois, 70, av. Belmont, Pointe-Claire" },
     color: "border-purple/30 bg-purple-light",

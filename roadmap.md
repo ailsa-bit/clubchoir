@@ -77,3 +77,7 @@
 ## Public session content corrections
 - [x] Replace stale homepage artists with surprise repertoire wording and list all four 2027 showcases without a start time.
 - [x] Verify homepage and events in English and French, publish, and confirm the live corrections.
+
+## Confirmed showcase times
+- [x] Add the confirmed 7:00 PM start to all four showcase entries in English and French.
+- [ ] Verify the events page, publish, and confirm all four times live.
