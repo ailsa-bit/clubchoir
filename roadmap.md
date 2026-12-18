@@ -85,3 +85,7 @@
 ## Winter/Spring 2027 My Choir welcome
 - [x] Replace the Fall showcase note with the bilingual session welcome and remove the My Choir YouTube button.
 - [x] Verify the weekly update flow and signed-in page, publish, and confirm both languages live.
+
+## My Choir session heading correction
+- [x] Change the page heading to Winter / Spring 2027 Session, preserving the subtitle and welcome text.
+- [ ] Verify the whole page has no YouTube link, publish, and confirm the heading and welcome live in both languages.

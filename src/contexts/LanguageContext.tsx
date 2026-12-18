@@ -337,7 +337,7 @@ const translations: Record<string, Record<Language, string>> = {
   "corporate.eventTypes.other": { en: "Other", fr: "Autre" },
 
   // This Week
-  "thisWeek.title": { en: "This Week at Choir", fr: "Cette semaine au chœur" },
+  "thisWeek.title": { en: "Winter / Spring 2027 Session", fr: "Session hiver / printemps 2027" },
   "thisWeek.subtitle": { en: "Find your session and come sing with us.", fr: "Trouvez votre session et venez chanter avec nous." },
   "thisWeek.schedule": { en: "View Season Schedule", fr: "Voir le calendrier de la saison" },
   "thisWeek.songResources": { en: "Go to Song Resources", fr: "Accéder aux ressources musicales" },
