@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/hooks/use-admin";
-import { CURRENT_SESSION } from "@/data/currentSession";
+import { loadCurrentRegistrations } from "@/lib/admin-registrations";
 import SignupIssuesPanel from "@/components/SignupIssuesPanel";
 import PageMeta from "@/components/PageMeta";
 import { Input } from "@/components/ui/input";
@@ -70,9 +70,7 @@ const SignupIssues = () => {
       const [authRes, memRes, regRes] = await Promise.all([
         supabase.functions.invoke("list-signups"),
         supabase.from("members").select("id,first_name,last_name,email,location,status,payment_status,crm_tags"),
-        supabase
-          .from("session_registrations")
-          .select("email,first_name,last_name,location,payment_status,session_label,created_at").eq("session_label", CURRENT_SESSION),
+        loadCurrentRegistrations().then(data => ({ data })),
       ]);
       if (authRes.error) throw authRes.error;
       setAuthUsers((authRes.data as AuthUserRow[]) || []);

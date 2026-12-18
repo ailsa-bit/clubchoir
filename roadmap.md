@@ -99,9 +99,9 @@
 - [x] Verify the menu, publish, and confirm the new label live.
 
 ## Winter/Spring registration dashboard
-- [ ] Clear only the old resource-activity records; preserve all other data.
-- [ ] Replace Resource activity with current-session new, returning, registered-unpaid and paid counts by location and overall.
-- [ ] Reuse the existing payment-confirmation action, and test without changing real registrations or sending test emails.
+- [x] Clear only the old resource-activity records; preserve all other data.
+- [x] Replace Resource activity with current-session new, returning, registered-unpaid and paid counts by location and overall.
+- [x] Reuse the existing payment-confirmation action, and test without changing real registrations or sending test emails.
 - [ ] Publish and confirm the registration dashboard live.
 - [ ] Reset Signup Issues and Reports to Winter/Spring 2027, retaining early registrations and all stored records; verify both live pages.
-- [ ] Show existing profile terms acceptance and email consent on Dashboard and Reports, including members with no acceptance recorded.
+- [x] Show existing profile terms acceptance and email consent on Dashboard and Reports, including members with no acceptance recorded.

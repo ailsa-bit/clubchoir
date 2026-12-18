@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, Download, Printer, FileText, RefreshCw } from "lucide-react";
 import { AttendanceSheet } from "@/components/AttendanceSheet";
 import { CURRENT_SESSION } from "@/data/currentSession";
-import { profileConsentFor } from "@/lib/admin-registrations";
+import { loadCurrentRegistrations, profileConsentFor } from "@/lib/admin-registrations";
 
 const LOCATIONS = ["Montreal", "Saint-Hubert", "Pointe-Claire", "Hudson"];
 const SESSION = CURRENT_SESSION;
@@ -93,7 +93,7 @@ const Reports = () => {
   const load = async () => {
     setLoading(true);
     const [r, m, tg, er, tr] = await Promise.all([
-      supabase.from("session_registrations").select("first_name,last_name,email,location,payment_status,session_label,created_at").eq("session_label", SESSION),
+      loadCurrentRegistrations().then(data => ({ data })),
       supabase.from("members").select("first_name,last_name,email,location,status,crm_tags,archived_at,created_at"),
       supabase.from("trial_guests").select("first_name,last_name,email,location,session_date,week,song,created_at").gte("session_date", "2027-02-08").lte("session_date", "2027-05-20").order("session_date"),
       supabase.from("member_event_rsvps").select("id,display_name,email,location,response,created_at,updated_at").eq("event_key", "wheel-club-social-2026-11-01"),
