@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Loader2, LifeBuoy, Send, RefreshCw, CheckCircle2, Search } from "lucide-react";
+import { CURRENT_SESSION } from "@/data/currentSession";
 import { Input } from "@/components/ui/input";
 
 interface AuthUserRow {
@@ -68,7 +69,7 @@ const SignupIssuesPanel = ({ onSelectPerson }: { onSelectPerson?: (email: string
         supabase
           .from("session_registrations")
           .select("email,first_name,last_name,location,payment_status")
-          .eq("session_label", "fall-2026")
+          .eq("session_label", CURRENT_SESSION)
           .eq("payment_status", "paid"),
       ]);
 
@@ -153,7 +154,7 @@ const SignupIssuesPanel = ({ onSelectPerson }: { onSelectPerson?: (email: string
         </Button>
       </div>
       <p className="text-xs text-muted-foreground mb-4">
-        Members who are stuck creating their portal account. Send a magic link — it signs them in and lets them set a password.
+        Paid Winter/Spring 2027 members who are stuck creating their portal account. Send a magic link — it signs them in and lets them set a password.
       </p>
 
       <div className="flex flex-wrap items-center gap-2 mb-4">

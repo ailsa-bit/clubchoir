@@ -9,9 +9,11 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Download, Printer, FileText, RefreshCw } from "lucide-react";
 import { AttendanceSheet } from "@/components/AttendanceSheet";
+import { CURRENT_SESSION } from "@/data/currentSession";
+import { profileConsentFor } from "@/lib/admin-registrations";
 
 const LOCATIONS = ["Montreal", "Saint-Hubert", "Pointe-Claire", "Hudson"];
-const SESSION = "fall-2026";
+const SESSION = CURRENT_SESSION;
 
 type Row = {
   name: string;
@@ -24,6 +26,8 @@ type Row = {
   song?: string;
   response?: string;
   id?: string;
+  terms?: string | null;
+  consent?: string | null;
 };
 
 type ReportId =
@@ -36,13 +40,12 @@ type ReportId =
   | "members";
 
 const REPORTS: { id: ReportId; label: string; description: string }[] = [
-  { id: "paid", label: "Attendance list — paid members", description: "Registered and paid for Fall 2026. Best for weekly attendance." },
+  { id: "paid", label: "Attendance list — paid members", description: "Registered and paid for Winter/Spring 2027. Best for weekly attendance." },
   { id: "early-2027", label: "Winter/Spring 2027 early registrations", description: "People who signed up through the early registration link for the February 2027 session." },
-  { id: "social-rsvp", label: "November 1 choir social RSVPs", description: "Yes, no and maybe responses for the Wheel Club social." },
   { id: "trial-guests", label: "Trial night guest list", description: "People booked in to try a free evening, with the date they chose." },
   { id: "guest-list", label: "Guest list (first-night trials)", description: "Contacts tagged guest-list." },
-  { id: "terms", label: "Terms & email permission accepted", description: "Members who checked the terms and email permission boxes, with dates." },
-  { id: "members", label: "Full contact list", description: "Every non-archived contact in the CRM." },
+  { id: "terms", label: "Terms & email permission", description: "Winter/Spring 2027 members, including profile permissions not yet recorded." },
+  { id: "members", label: "Full contact list", description: "Contacts registered for Winter/Spring 2027." },
 ];
 
 const esc = (v: string) => `"${(v || "").replace(/"/g, '""')}"`;
@@ -56,7 +59,7 @@ const Reports = () => {
   const [loading, setLoading] = useState(true);
   const [report, setReport] = useState<ReportId>(() => {
     const r = searchParams.get("report");
-    return r && REPORTS.some((x) => x.id === r) ? (r as ReportId) : "paid";
+    return r && REPORTS.some((x) => x.id === r) ? (r as ReportId) : "early-2027";
   });
   const [location, setLocation] = useState<string>("all");
   const [search, setSearch] = useState("");
@@ -90,14 +93,15 @@ const Reports = () => {
   const load = async () => {
     setLoading(true);
     const [r, m, tg, er, tr] = await Promise.all([
-      supabase.from("session_registrations").select("first_name,last_name,email,location,payment_status,session_label,created_at"),
+      supabase.from("session_registrations").select("first_name,last_name,email,location,payment_status,session_label,created_at").eq("session_label", SESSION),
       supabase.from("members").select("first_name,last_name,email,location,status,crm_tags,archived_at,created_at"),
-      supabase.from("trial_guests").select("first_name,last_name,email,location,session_date,week,song,created_at").order("session_date"),
+      supabase.from("trial_guests").select("first_name,last_name,email,location,session_date,week,song,created_at").gte("session_date", "2027-02-08").lte("session_date", "2027-05-20").order("session_date"),
       supabase.from("member_event_rsvps").select("id,display_name,email,location,response,created_at,updated_at").eq("event_key", "wheel-club-social-2026-11-01"),
       supabase.rpc("admin_terms_report" as any),
     ]);
     setRegs(r.data || []);
-    setMembers(m.data || []);
+    const currentEmails = new Set((r.data || []).map(x => (x.email || "").toLowerCase().trim()));
+    setMembers((m.data || []).filter(x => currentEmails.has((x.email || "").toLowerCase().trim())));
     setTrials(tg.data || []);
     setRsvps(er.data || []);
     setTerms((tr.data as any[]) || []);
@@ -136,14 +140,11 @@ const Reports = () => {
         tags: [],
       }));
     else if (report === "terms")
-      out = terms.map((t) => ({
-        name: t.display_name || t.email || "—",
-        email: t.email || "",
-        location: t.location || "—",
-        status: t.terms_accepted_at && t.email_consent_at ? "Both accepted" : t.terms_accepted_at ? "Terms only" : "Email only",
-        created_at: t.terms_accepted_at || t.email_consent_at,
-        tags: [],
-      }));
+      out = fromReg(regs).map(r => {
+        const profile = profileConsentFor(r.email, terms);
+        return { ...r, terms: profile?.terms_accepted_at, consent: profile?.email_consent_at,
+          status: profile?.terms_accepted_at && profile?.email_consent_at ? "Both accepted" : profile?.terms_accepted_at ? "Terms only" : profile?.email_consent_at ? "Email only" : "Not recorded" };
+      });
     else if (report === "trial-guests")
       out = trials.map((g) => ({
         name: fullName(g.first_name, g.last_name),
@@ -239,9 +240,9 @@ const Reports = () => {
 
   const downloadCsv = () => {
     const csv = [
-      report === "trial-guests" ? "Name,Email,Location,Evening,Song,Status,Added" : "Name,Email,Location,Status,Added",
+      report === "terms" ? "Name,Email,Location,Terms accepted,Email permission" : report === "trial-guests" ? "Name,Email,Location,Evening,Song,Status,Added" : "Name,Email,Location,Status,Added",
       ...rows.map((r) =>
-        (report === "trial-guests"
+        (report === "terms" ? [r.name, r.email, r.location, r.terms || "Not recorded", r.consent || "Not recorded"] : report === "trial-guests"
           ? [r.name, r.email, r.location, r.night || "", r.song || "", r.status, fmt(r.created_at)]
           : [r.name, r.email, r.location, r.status, fmt(r.created_at)]
         ).map(esc).join(","),
@@ -270,7 +271,7 @@ const Reports = () => {
         <div>
           <Link to="/dashboard" className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1 mb-2">← Dashboard</Link>
           <h1 className="font-heading font-bold text-3xl flex items-center gap-2"><FileText className="w-7 h-7 text-primary" /> Reports & lists</h1>
-          <p className="text-muted-foreground text-sm mt-1">Pick a list, filter it, then print a sign-in sheet or export to CSV.</p>
+          <p className="text-muted-foreground text-sm mt-1">Winter/Spring 2027 only. Early registrations are kept; past-session records remain unchanged.</p>
         </div>
         <Button variant="ghost" size="sm" onClick={load} disabled={loading}>
           <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} /> Refresh
@@ -358,6 +359,7 @@ const Reports = () => {
                   {report === "trial-guests" && <th className="py-2 pr-4 font-medium">Evening</th>}
                   {report === "trial-guests" && <th className="py-2 pr-4 font-medium">Song</th>}
                   <th className="py-2 pr-4 font-medium">Status</th>
+                  {report === "terms" && <><th className="py-2 pr-4 font-medium">Terms accepted</th><th className="py-2 pr-4 font-medium">Email permission</th></>}
                   <th className="py-2 font-medium w-28">Present</th>
                 </tr>
               </thead>
@@ -378,6 +380,7 @@ const Reports = () => {
                       ) : null}
                       <Badge variant={r.status === "Paid" ? "default" : "outline"} className={report === "social-rsvp" ? "hidden print:inline-flex" : ""}>{r.status}</Badge>
                     </td>
+                    {report === "terms" && <><td className="py-2 pr-4">{r.terms ? `Accepted · ${fmt(r.terms)}` : "Not recorded"}</td><td className="py-2 pr-4">{r.consent ? `Consented · ${fmt(r.consent)}` : "Not recorded"}</td></>}
                     <td className="py-2"><span className="inline-block w-16 border-b border-border h-4" /></td>
                   </tr>
                 ))}

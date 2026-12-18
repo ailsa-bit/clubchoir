@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/hooks/use-admin";
+import { CURRENT_SESSION } from "@/data/currentSession";
 import SignupIssuesPanel from "@/components/SignupIssuesPanel";
 import PageMeta from "@/components/PageMeta";
 import { Input } from "@/components/ui/input";
@@ -71,7 +72,7 @@ const SignupIssues = () => {
         supabase.from("members").select("id,first_name,last_name,email,location,status,payment_status,crm_tags"),
         supabase
           .from("session_registrations")
-          .select("email,first_name,last_name,location,payment_status,session_label,created_at"),
+          .select("email,first_name,last_name,location,payment_status,session_label,created_at").eq("session_label", CURRENT_SESSION),
       ]);
       if (authRes.error) throw authRes.error;
       setAuthUsers((authRes.data as AuthUserRow[]) || []);
@@ -118,16 +119,16 @@ const SignupIssues = () => {
       const p = ensure(e, u.display_name || e, u.location || "—");
       p.auth = u;
     });
-    return Array.from(map.values());
+    const registeredEmails = new Set(regs.map(r => key(r.email)));
+    return Array.from(map.values()).filter(p => registeredEmails.has(p.email));
   }, [members, regs, authUsers]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
     return people
       .filter((p) => p.name.toLowerCase().includes(q) || p.email.includes(q))
       .sort((a, b) => a.name.localeCompare(b.name))
-      .slice(0, 25);
+      ;
   }, [people, query]);
 
   const act = async (fn: string, body: any, id: string, okMsg: string) => {
@@ -179,7 +180,7 @@ const SignupIssues = () => {
         <UserSearch className="w-6 h-6 text-primary" /> Signup issues &amp; member lookup
       </h1>
       <p className="text-sm text-muted-foreground mb-6">
-        Search anyone by name or email to see their account status, payment and registration — then help them right here.
+        Winter/Spring 2027 registrations only. Early registrations are kept. Search by name or email to help members sign in.
       </p>
 
       <div ref={lookupRef} className="bg-card border border-border rounded-xl p-4 md:p-6 mb-6 scroll-mt-4">
@@ -198,8 +199,6 @@ const SignupIssues = () => {
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-4">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading accounts…
           </div>
-        ) : query.trim().length < 2 ? (
-          <p className="text-sm text-muted-foreground py-2">Type at least 2 letters to search.</p>
         ) : results.length === 0 ? (
           <p className="text-sm text-muted-foreground py-2">No one found matching “{query}”.</p>
         ) : (
@@ -247,7 +246,7 @@ const SignupIssues = () => {
                     <div>
                       Registrations:{" "}
                       {p.regs.length
-                        ? p.regs.map((r) => `${r.session_label} (${r.payment_status})`).join(", ")
+                        ? p.regs.map((r) => `${r.first_name} ${r.last_name}: ${r.session_label} (${r.payment_status})`).join(", ")
                         : "none"}
                     </div>
                   </div>
