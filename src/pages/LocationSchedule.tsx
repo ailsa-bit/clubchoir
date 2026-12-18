@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Music, Calendar, Star, PartyPopper, Clock, MapPin, ArrowLeft, Upload, Info } from "lucide-react";
@@ -8,6 +8,7 @@ import { format, parseISO, isThisWeek, isPast } from "date-fns";
 import AdminScheduleUpload from "@/components/AdminScheduleUpload";
 import { Helmet } from "react-helmet-async";
 import { CURRENT_SESSION, CURRENT_SESSION_NAME, CURRENT_SESSION_RESOURCES_PATH, MONTREAL_SCHEDULE_NOTE, songWeekForTitle } from "@/data/currentSession";
+import { showMontrealClosureBefore } from "@/lib/location-schedule";
 
 interface SessionRow {
   id: string;
@@ -29,7 +30,7 @@ interface LocationMeta {
 }
 
 const locationMeta: Record<string, LocationMeta> = {
-  "Montreal": { dot: "bg-pink", bg: "bg-pink-light border-pink/20", venue: "Kensington Presbyterian Church", day: "Monday", time: "7:00–8:30 PM", address: "6225 Ave. Godfrey, Montréal (rehearsals in Kensington Hall, showcase in Knox Hall)", notice: { en: MONTREAL_SCHEDULE_NOTE, fr: MONTREAL_SCHEDULE_NOTE } },
+  "Montreal": { dot: "bg-pink", bg: "bg-pink-light border-pink/20", venue: "Kensington Presbyterian Church", day: "Monday", time: "7:00–8:30 PM", address: "6225 Ave. Godfrey, Montréal (rehearsals in Kensington Hall, showcase in Knox Hall)", notice: { en: MONTREAL_SCHEDULE_NOTE, fr: "Montréal : la semaine 1 est le lundi 8 février (California Dreamin). Il n’y a pas de répétition le lundi 29 mars (Kensington est fermé le lundi de Pâques), et la semaine 8 est le lundi 5 avril (chanson française). La semaine 14 est le spectacle du lundi 17 mai à Knox Hall." } },
   "Hudson": { dot: "bg-orange", bg: "bg-orange-light border-orange/20", venue: "Hudson Legion", day: "Tuesday", time: "7:00–8:30 PM", address: "56 Beach Road, Hudson" },
   "Saint-Hubert": { dot: "bg-lime", bg: "bg-lime-light border-lime/20", venue: "St-Gabriel Catholic Church", day: "Wednesday", time: "7:00–8:30 PM", address: "5070 Rue Gilbert, Saint-Hubert" },
   "Pointe-Claire": { dot: "bg-purple", bg: "bg-purple-light border-purple/20", venue: "Valois United Church", day: "Thursday", time: "7:00–8:30 PM", address: "70 Av. Belmont, Pointe-Claire" },
@@ -204,6 +205,17 @@ const LocationSchedule = () => {
               const past = isPast(date) && !isCurrentWeek;
 
               return (
+                <Fragment key={s.id}>
+                {showMontrealClosureBefore(s.location, s.session_date) && (
+                  <div role="note" className="rounded-xl border border-orange/30 bg-orange-light p-4 flex items-start gap-3">
+                    <Info className="w-4 h-4 text-orange mt-0.5 shrink-0" />
+                    <p className="text-sm text-foreground">
+                      {language === "fr"
+                        ? "Lundi 29 mars 2027 : lundi de Pâques — fermé. Aucune répétition."
+                        : "Monday, March 29, 2027: Easter Monday — closed. No rehearsal."}
+                    </p>
+                  </div>
+                )}
                 <div
                   key={s.id}
                   className={`rounded-xl border p-4 flex items-start gap-3 transition-all ${
@@ -252,7 +264,9 @@ const LocationSchedule = () => {
                           );
                         })()
                       ) : (
-                        s.activity
+                        s.location === "Montreal" && type === "show"
+                          ? language === "fr" ? "Semaine du spectacle — Knox Hall" : "Showcase week — Knox Hall"
+                          : s.activity
                       )}
                     </p>
                     {s.artist && type !== "off" && (
@@ -268,6 +282,7 @@ const LocationSchedule = () => {
                     {t(getSessionLabelKey(type))}
                   </span>
                 </div>
+                </Fragment>
               );
             })}
           </div>

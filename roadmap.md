@@ -89,3 +89,7 @@
 ## My Choir session heading correction
 - [x] Change the page heading to Winter / Spring 2027 Session, preserving the subtitle and welcome text.
 - [x] Verify the whole page has no YouTube link, publish, and confirm the heading and welcome live in both languages.
+
+## Montreal week numbering
+- [x] Correct Montreal Weeks 1–7 in the stored schedule, preserve Weeks 8–14 and all other choirs, and add the unnumbered March 29 closure note.
+- [ ] Test and verify Montreal's full schedule in both languages, publish, and confirm live.

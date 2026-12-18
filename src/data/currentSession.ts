@@ -37,7 +37,7 @@ export const SESSION_SONGS: { week: number; title: string; artist: string | null
 ];
 
 export const MONTREAL_SCHEDULE_NOTE =
-  "Montreal: California Dreamin is learned at the extra early session on Monday, February 8. There is no rehearsal on Monday, March 29 (Kensington is closed Easter Monday), and the French song is learned on Monday, April 5.";
+  "Montreal: Week 1 is Monday, February 8 (California Dreamin). There is no rehearsal on Monday, March 29 (Kensington is closed Easter Monday), and Week 8 is Monday, April 5 (French song). Week 14 is the showcase on Monday, May 17 at Knox Hall.";
 
 /** Resource week for a song title on the schedule, if it is one of this session's songs. */
 export const songWeekForTitle = (title: string): number | null =>
