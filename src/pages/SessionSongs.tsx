@@ -13,6 +13,7 @@ import SongAudioPlayer from "@/components/SongAudioPlayer";
 import { trackResourceView } from "@/lib/trackResourceView";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { CURRENT_SESSION, MONTREAL_SCHEDULE_NOTE, SESSION_SONGS } from "@/data/currentSession";
+import { melodyGroupForWeek, partsHarmonyGroupForWeek, type HarmonyGroup } from "@/lib/song-harmony";
 
 const SESSION = CURRENT_SESSION;
 const WEEKS = SESSION_SONGS.map((s) => s.week);
@@ -67,6 +68,10 @@ const copy = {
     moveUp: "Move up",
     moveDown: "Move down",
     reorderHint: "Drag a file, or use the arrows, to change the order members see.",
+    partsHarmony: "Parts/harmony",
+    melody: "Melody",
+    blue: "Blue",
+    pink: "Pink",
   },
   fr: {
     title: "Ressources – session hiver/printemps 2027",
@@ -99,6 +104,21 @@ const copy = {
     moveUp: "Monter",
     moveDown: "Descendre",
     reorderHint: "Glissez un fichier ou utilisez les flèches pour changer l'ordre affiché aux membres.",
+    partsHarmony: "Parties/harmonie",
+    melody: "Mélodie",
+    blue: "Bleu",
+    pink: "Rose",
+  },
+};
+
+const groupCardStyles: Record<HarmonyGroup, { card: string; badge: string }> = {
+  blue: {
+    card: "border-powder-blue/70 bg-powder-blue-light hover:border-powder-blue",
+    badge: "bg-powder-blue text-powder-blue-foreground",
+  },
+  pink: {
+    card: "border-pink/50 bg-pink-light hover:border-pink/70",
+    badge: "bg-pink text-pink-foreground",
   },
 };
 
@@ -347,6 +367,15 @@ const SessionSongs = () => {
   const goWeek = (w: number) => setParams({ week: String(w) });
   const goWeeks = () => setParams({});
 
+  const groupName = (group: HarmonyGroup) => c[group];
+  const groupLabelSeparator = language === "fr" ? " : " : ": ";
+  const renderGroupLabels = (week: number) => (
+    <span className="mt-3 block space-y-1 border-t border-foreground/10 pt-2 text-xs font-semibold text-foreground">
+      <span className="block">{c.partsHarmony}{groupLabelSeparator}{groupName(partsHarmonyGroupForWeek(week))}</span>
+      <span className="block">{c.melody}{groupLabelSeparator}{groupName(melodyGroupForWeek(week))}</span>
+    </span>
+  );
+
   const renderBackBar = (onClick: () => void, label: string) => (
     <div className="sticky top-0 z-20 -mx-4 px-4 py-2 bg-background/95 backdrop-blur border-b border-border mb-5">
       <button
@@ -594,20 +623,26 @@ const SessionSongs = () => {
                 <p className="text-muted-foreground py-6 text-center">{c.noResults}</p>
               ) : (
                 <div className="space-y-3">
-                  {searchResults.map((r) => (
-                    <button
-                      key={`${r.week}-${r.name}`}
-                      onClick={() => goWeek(r.week)}
-                      className="w-full text-left rounded-xl border border-border bg-card p-4 flex items-center gap-3"
-                    >
-                      <Music className="w-5 h-5 text-primary shrink-0" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold truncate">{r.name}</span>
-                        <span className="block text-xs text-muted-foreground">{c.week} {r.week}</span>
-                      </span>
-                      <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
-                    </button>
-                  ))}
+                  {searchResults.map((r) => {
+                    const group = partsHarmonyGroupForWeek(r.week);
+                    return (
+                      <button
+                        key={`${r.week}-${r.name}`}
+                        data-testid={`search-song-card-${r.week}`}
+                        data-harmony-group={group}
+                        onClick={() => goWeek(r.week)}
+                        className={`w-full text-left rounded-xl border-2 p-4 flex items-center gap-3 transition ${groupCardStyles[group].card}`}
+                      >
+                        <Music className="w-5 h-5 text-foreground shrink-0" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-semibold truncate">{r.name}</span>
+                          <span className="block text-xs text-muted-foreground">{c.week} {r.week}</span>
+                          {renderGroupLabels(r.week)}
+                        </span>
+                        <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
+                      </button>
+                    );
+                  })}
                 </div>
               )
             ) : (
@@ -616,16 +651,20 @@ const SessionSongs = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {WEEKS.map((w) => {
                     const count = rows.filter((r) => r.week === w).length;
+                    const group = partsHarmonyGroupForWeek(w);
                     return (
                       <div
                         key={w}
-                        className="rounded-xl border border-border bg-card p-4 text-left min-h-[88px] hover:border-primary/50 active:scale-[.98] transition"
+                        data-testid={`song-card-${w}`}
+                        data-harmony-group={group}
+                        className={`rounded-xl border-2 p-4 text-left min-h-[88px] active:scale-[.98] transition ${groupCardStyles[group].card}`}
                       >
                         <button onClick={() => goWeek(w)} className="block w-full text-left">
-                          <span className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.week} {w}</span>
-                          <span className="block text-lg font-heading font-bold leading-tight mt-0.5">{WEEK_TITLES[w]}</span>
+                          <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${groupCardStyles[group].badge}`}>{c.week} {w}</span>
+                          <span className="block text-lg font-heading font-bold leading-tight mt-2">{WEEK_TITLES[w]}</span>
                           {WEEK_ARTISTS[w] && <span className="block text-sm text-muted-foreground">{WEEK_ARTISTS[w]}</span>}
-                          <span className="block text-xs text-muted-foreground mt-1">
+                          {renderGroupLabels(w)}
+                          <span className="block text-xs text-muted-foreground mt-2">
                             {count > 0 ? `${count} ${c.items}` : "—"}
                           </span>
                         </button>
