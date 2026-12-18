@@ -73,7 +73,7 @@ const Register = () => {
 
   const t = {
     title: isFr ? "Inscription — Hiver/Printemps 2027" : "Registration — Winter/Spring 2027",
-    subtitle: "Winter/Spring 2027 registration is open.",
+    subtitle: isFr ? "Les inscriptions pour la session hiver/printemps 2027 sont ouvertes." : "Winter/Spring 2027 registration is open.",
     introTitle: isFr ? "Un endroit accueillant pour chanter" : "A welcoming place to sing",
     intro: isFr ? "Club Choir est une chorale communautaire chaleureuse et sans audition pour les adultes qui aiment chanter. Aucune expérience nécessaire, tout le monde est bienvenu. La session hiver/printemps 2027 dure 14 semaines : consultez votre lieu pour la date de début, 13 répétitions de 19 h à 20 h 30, et un concert durant la semaine du 17 mai 2027 — consultez votre lieu pour connaître votre soirée de concert." : "Club Choir is a warm, no-audition community choir for adults who love to sing. No experience needed, and everyone is welcome. The Winter/Spring 2027 session runs 14 weeks: consult your location for the starting date, 13 rehearsals from 7:00 to 8:30 PM, and a showcase in the week of May 17, 2027 — consult your location for your showcase night.",
     reassurances: isFr ? ["Aucune audition", "Pas besoin de lire la musique", "Venez comme vous êtes"] : ["No audition", "No music reading required", "Come as you are"],
@@ -91,11 +91,11 @@ const Register = () => {
     pickLocation: isFr ? "Veuillez choisir une chorale." : "Please choose a location.",
     errorTitle: isFr ? "Oups" : "Oops",
     errorDesc: isFr ? "Quelque chose s'est mal passé. Veuillez réessayer." : "Something went wrong. Please try again.",
-    successTitleNew: "You're registered!",
+    successTitleNew: isFr ? "Vous êtes inscrit·e !" : "You're registered!",
     successTitleReturning: isFr ? "Nous avons hâte de vous retrouver !" : "We look forward to singing with you again!",
     successDesc: isFr ? "Votre inscription pour la session hiver/printemps 2027 a été reçue. La session commence en février 2027 — consultez votre lieu pour la date de début. Le tarif est de 280 $. Un courriel contenant tous les détails vous sera envoyé après votre inscription." : "Your registration for Winter/Spring 2027 is received. Session starts February 2027 — consult your location for the starting date. The fee is $280. An email with all of the details will be sent once you register.",
     alreadyTitle: isFr ? "Vous êtes déjà inscrit·e" : "You're already registered",
-    alreadyDesc: "We already have a registration for this location under your name. If you think this is a mistake, please get in touch.",
+    alreadyDesc: isFr ? "Nous avons déjà une inscription à votre nom pour ce lieu. Si vous pensez qu'il s'agit d'une erreur, veuillez nous contacter." : "We already have a registration for this location under your name. If you think this is a mistake, please get in touch.",
     contact: isFr ? "Écrire à Ailsa" : "Email Ailsa",
   };
 
