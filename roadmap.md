@@ -96,4 +96,4 @@
 
 ## Session navigation label
 - [x] Rename Ailsa's Weekly Message to Winter / Spring 2027 in English and French, preserving its link.
-- [ ] Verify the menu, publish, and confirm the new label live.
+- [x] Verify the menu, publish, and confirm the new label live.
