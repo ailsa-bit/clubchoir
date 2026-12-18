@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ from: vi.fn(), rpc: vi.fn(), invoke: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: mocks.from, rpc: mocks.rpc, functions: { invoke: mocks.invoke } } }));
-import { isPaid, isRegistered, profileConsentFor, markRegistrationPaid, Registration } from "@/lib/admin-registrations";
+import { isPaid, isRegistered, profileConsentFor, markRegistrationPaid, registrationsForMember, Registration } from "@/lib/admin-registrations";
 describe("registration dashboard rules", () => {
   it("moves paid members out of registered-unpaid", () => {
     expect(isRegistered({ payment_status: "unpaid" })).toBe(true);
@@ -50,5 +50,15 @@ describe("registration dashboard rules", () => {
     await markRegistrationPaid({ payment_status: "paid" } as Registration, null);
     expect(mocks.from).not.toHaveBeenCalled();
     expect(mocks.invoke).not.toHaveBeenCalled();
+  });
+  it("connects a member to their linked registration, or to an unlinked one with the same email and name", () => {
+    const member = { id: "m1", email: "Singer@Example.com", first_name: "Sam", last_name: "Singer" };
+    const regs = [
+      { id: "linked", member_id: "m1", email: "other@example.com", first_name: "S", last_name: "S" },
+      { id: "unlinked", member_id: null, email: "singer@example.com", first_name: "sam", last_name: "singer" },
+      { id: "relative", member_id: null, email: "singer@example.com", first_name: "Alex", last_name: "Singer" },
+      { id: "someone-else", member_id: "m2", email: "singer@example.com", first_name: "Sam", last_name: "Singer" },
+    ] as Registration[];
+    expect(registrationsForMember(member, regs).map(r => r.id)).toEqual(["linked", "unlinked"]);
   });
 });

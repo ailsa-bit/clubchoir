@@ -61,3 +61,14 @@ export async function markRegistrationPaid(reg: Registration, amount: number | n
   if (emailError || !email?.success) throw new Error("Payment saved, but the confirmation email could not be sent. Check the member profile before retrying.");
   if (activationError) throw new Error("Payment saved and email sent, but member access could not be updated.");
 }
+
+type MemberRef = { id: string; email: string | null; first_name: string; last_name: string };
+/** A member's registrations: linked by member id, else by same email and name. */
+export const registrationsForMember = (member: MemberRef, regs: Registration[]) => {
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  return regs.filter(r => r.member_id === member.id || (!r.member_id && !!member.email && same(r.email, member.email) && same(r.first_name, member.first_name) && same(r.last_name, member.last_name)));
+};
+/** Used when a member record is switched to Paid, so the current registration follows. */
+export async function markMemberRegistrationsPaid(member: MemberRef) {
+  for (const reg of registrationsForMember(member, await loadCurrentRegistrations())) await markRegistrationPaid(reg, reg.amount_paid);
+}

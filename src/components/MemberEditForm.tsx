@@ -1,4 +1,4 @@
-import { loadCurrentRegistrations, markRegistrationPaid } from "@/lib/admin-registrations";
+import { markMemberRegistrationsPaid } from "@/lib/admin-registrations";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -94,9 +94,7 @@ export function MemberEditForm({ member, onSaved, canViewNotes = false }: Member
     } else {
       if (isPaid && member.payment_status.toLowerCase() !== "paid") {
         try {
-          const registrations = await loadCurrentRegistrations();
-          const matching = registrations.filter(r => r.member_id === member.id || (r.email.toLowerCase() === (member.email || "").toLowerCase() && r.first_name.toLowerCase() === member.first_name.toLowerCase() && r.last_name.toLowerCase() === member.last_name.toLowerCase()));
-          for (const reg of matching) await markRegistrationPaid(reg, reg.amount_paid);
+          await markMemberRegistrationsPaid(member);
         } catch (e) {
           toast({ title: "Member saved; payment confirmation needs attention", description: (e as Error).message, variant: "destructive" });
           setSaving(false); onSaved(); return;

@@ -120,3 +120,10 @@
 - [x] Verify Winter/Spring 2027 mark-as-paid activates an existing account without emailing during the check.
 - [x] Verify payment-received emails for members without profiles include the create-profile link.
 - [x] Publish and confirm the member wording and both paid cases live.
+
+## Connected payment records
+- [x] Changing a current-session registration back from paid updates the linked member record, and the reverse.
+- [x] Marking a member Paid on the member list also marks the current registration paid and sends the payment-received email.
+- [x] Verify both directions with a temporary record, remove it, publish.
+- [x] Ailsa chose: switching someone back to unpaid also returns their account to Account Pending. Built, verified on the Pepper Test account, published.
+

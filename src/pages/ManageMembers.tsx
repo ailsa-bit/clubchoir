@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/hooks/use-admin";
+import { markMemberRegistrationsPaid } from "@/lib/admin-registrations";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -195,7 +196,17 @@ const ManageMembers = () => {
       if (error) {
         toast({ title: "Error updating member", description: error.message, variant: "destructive" });
       } else {
-        toast({ title: "Member updated" });
+        const before = members.find((m) => m.id === editingId);
+        let synced = true;
+        if (isPaid && before && (before.payment_status || "").trim().toLowerCase() !== "paid") {
+          try {
+            await markMemberRegistrationsPaid({ id: editingId, email: payload.email, first_name: before.first_name, last_name: before.last_name });
+          } catch (e) {
+            synced = false;
+            toast({ title: "Member saved; payment confirmation needs attention", description: (e as Error).message, variant: "destructive" });
+          }
+        }
+        if (synced) toast({ title: "Member updated" });
       }
     } else {
       const { error } = await supabase.from("members").insert(payload);
