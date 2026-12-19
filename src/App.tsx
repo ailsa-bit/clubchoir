@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import AttributionTracker from "./components/AttributionTracker";
 import KeepQueryRedirect from "./components/KeepQueryRedirect";
+import FrenchRedirect from "./components/FrenchRedirect";
 import SessionKeepAlive from "./components/SessionKeepAlive";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Layout from "./components/Layout";
@@ -128,8 +129,8 @@ const App = () => (
             <Route path="/register/*" element={<KeepQueryRedirect to="/register" />} />
             <Route path="/themed-events" element={<Navigate to="/events" replace />} />
             <Route path="/themed-events/*" element={<Navigate to="/events" replace />} />
-            <Route path="/fr" element={<Navigate to="/" replace />} />
-            <Route path="/fr/*" element={<Navigate to="/" replace />} />
+            <Route path="/fr" element={<FrenchRedirect />} />
+            <Route path="/fr/*" element={<FrenchRedirect />} />
             
             <Route path="*" element={<NotFound />} />
           </Routes>

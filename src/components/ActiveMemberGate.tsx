@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAdmin } from "@/hooks/use-admin";
 import { useProfile } from "@/hooks/use-profile";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,10 @@ const ActiveMemberGate = ({ children }: ActiveMemberGateProps) => {
         <Button onClick={() => navigate("/login")}>
           <LogIn className="w-4 h-4 mr-2" /> {t("common.signIn")}
         </Button>
+        <p className="mt-6 text-sm text-muted-foreground">
+          {t("gate.notMemberYet")}{" "}
+          <Link to="/register" className="text-primary font-semibold hover:underline">{t("gate.registerLink")}</Link>
+        </p>
       </div>
     );
   }

@@ -273,11 +273,6 @@ const Events = () => {
                 ? "Nos portes ouvertes ont été un immense succès dans nos quatre lieux. Merci à toutes les personnes venues chanter avec nous — l'énergie dans les salles était incroyable."
                 : "Our open houses were a huge success across all four locations. Thank you to everyone who came out to sing with us — the energy in every room was incredible."}
             </p>
-            <p className="text-muted-foreground leading-relaxed">
-              {language === "fr"
-                ? "Nous avons hâte d'accueillir nos membres cet automne, les nouveaux comme les anciens. On se revoit en septembre !"
-                : "We can't wait to welcome our members back this fall — new faces and familiar ones alike. See you in September!"}
-            </p>
           </CardContent>
         </Card>
 

@@ -80,7 +80,7 @@ const Register = () => {
     feeNote: isFr ? "Début de la session en février 2027 · Consultez votre lieu pour la date de début · 280 $ · Un courriel contenant tous les détails vous sera envoyé après votre inscription." : "Session starts February 2027 · Consult your location for the starting date · $280 · An email with all of the details will be sent once you register.",
     first: isFr ? "Prénom" : "First name",
     last: isFr ? "Nom" : "Last name",
-    email: "Courriel",
+    email: isFr ? "Courriel" : "Email",
     chooseLocation: isFr ? "Choisissez votre lieu préféré" : "Choose your preferred location",
     optionalMessage: isFr ? "Message (facultatif)" : "Message (optional)",
     submit: isFr ? "S'inscrire" : "Register",

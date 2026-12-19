@@ -874,7 +874,7 @@ const translations: Record<string, Record<Language, string>> = {
   "events.popupSoldOut": { en: "SOLD OUT", fr: "COMPLET" },
   "events.popupTickets": { en: "Pop-Up Choir · Tickets on sale", fr: "Chorale Pop-Up · Billets en vente" },
   "events.popupTitle": { en: "Club Choir Pop-Up at Studio 77", fr: "Club Choir Pop-Up au Studio 77" },
-  "events.popupDate": { en: "Sunday, May 31 · 3:00 PM – 5:00 PM", fr: "Dimanche 31 mai · 15 h – 17 h" },
+  "events.popupDate": { en: "Sunday, May 31, 2026 · 3:00 PM – 5:00 PM", fr: "Dimanche 31 mai 2026 · 15 h – 17 h" },
   "events.popupDesc": { en: "A 2-hour pop-up choir experience for anyone who loves to sing — no experience needed. We'll learn a song together and be singing in harmony by the end, accompanied by musician Gary White.", fr: "Une expérience de chorale pop-up de 2 heures pour quiconque aime chanter — aucune expérience requise. Nous apprendrons une chanson ensemble et chanterons en harmonie d'ici la fin, accompagnés par le musicien Gary White." },
   "events.popupPrice": { en: "$15 per person · Spots limited", fr: "15 $ par personne · Places limitées" },
   "events.communityPerf": { en: "Community Performance", fr: "Performance communautaire" },
@@ -952,6 +952,8 @@ const translations: Record<string, Record<Language, string>> = {
   // Members-only gate
   "gate.membersOnly": { en: "Members Only", fr: "Réservé aux membres" },
   "gate.signInToAccess": { en: "Sign in to access this page.", fr: "Connectez-vous pour accéder à cette page." },
+  "gate.notMemberYet": { en: "Not a member yet?", fr: "Pas encore membre ?" },
+  "gate.registerLink": { en: "Register for the Winter/Spring 2027 session", fr: "Inscrivez-vous à la session hiver/printemps 2027" },
   "gate.pendingTitle": { en: "Account Pending", fr: "Compte en attente" },
   "gate.pendingDesc": { en: "Your account will be activated once the $280 membership fee has been received.", fr: "Votre compte sera activé dès réception des frais d’adhésion de 280 $." },
   "gate.pendingContact": { en: "If you believe this is an error, please contact", fr: "Si vous croyez qu'il s'agit d'une erreur, écrivez à" },
