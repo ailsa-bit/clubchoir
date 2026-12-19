@@ -1,8 +1,33 @@
 import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ from: vi.fn(), rpc: vi.fn(), invoke: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: mocks.from, rpc: mocks.rpc, functions: { invoke: mocks.invoke } } }));
-import { isPaid, isRegistered, profileConsentFor, markRegistrationPaid, registrationsForMember, Registration } from "@/lib/admin-registrations";
+import { isPaid, isRegistered, profileConsentFor, markRegistrationPaid, registrationsForMember, loadRegistrationCounts, Registration } from "@/lib/admin-registrations";
 describe("registration dashboard rules", () => {
+  it("splits paid counts using the same new/returning flag, per location and overall", async () => {
+    const rows = [
+      { location: "Montreal", session_label: "winter-spring-2027", is_returning_member: false, payment_status: "paid" },
+      { location: "Montreal", session_label: "winter-spring-2027", is_returning_member: true, payment_status: "paid" },
+      { location: "Hudson", session_label: "winter-spring-2027", is_returning_member: true, payment_status: "paid" },
+      { location: "Montreal", session_label: "winter-spring-2027", is_returning_member: false, payment_status: "unpaid" },
+      { location: "Montreal", session_label: "winter-spring-2027", is_returning_member: true, payment_status: "free" },
+      { location: "Montreal", session_label: "fall-2026", is_returning_member: false, payment_status: "paid" },
+    ];
+    mocks.from.mockImplementation(() => {
+      let matches = [...rows];
+      const chain = {
+        select: vi.fn(() => chain),
+        eq: vi.fn((key: string, value: unknown) => { matches = matches.filter(r => r[key as keyof typeof r] === value); return chain; }),
+        not: vi.fn(() => { matches = matches.filter(r => !["paid", "withdrawn", "refunded"].includes(r.payment_status)); return chain; }),
+        then: (resolve: (value: unknown) => unknown) => Promise.resolve({ count: matches.length, error: null }).then(resolve),
+      };
+      return chain;
+    });
+    const counts = await loadRegistrationCounts();
+    expect(counts.find(c => c.location === "All locations")).toMatchObject({ newMembers: 2, returningMembers: 3, paid: 3, paidNew: 1, paidReturning: 2, registered: 2 });
+    expect(counts.find(c => c.location === "Montreal")).toMatchObject({ newMembers: 2, returningMembers: 2, paid: 2, paidNew: 1, paidReturning: 1, registered: 2 });
+    expect(counts.find(c => c.location === "Hudson")).toMatchObject({ paid: 1, paidNew: 0, paidReturning: 1 });
+    expect(counts.find(c => c.location === "Pointe-Claire")).toMatchObject({ paid: 0, paidNew: 0, paidReturning: 0 });
+  });
   it("moves paid members out of registered-unpaid", () => {
     expect(isRegistered({ payment_status: "unpaid" })).toBe(true);
     expect(isPaid({ payment_status: "unpaid" })).toBe(false);

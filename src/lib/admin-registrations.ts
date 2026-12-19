@@ -31,18 +31,19 @@ export async function loadProfileConsents(): Promise<ProfileConsent[]> {
 }
 export async function loadRegistrationCounts() {
   return Promise.all(["All locations", ...ADMIN_LOCATIONS].map(async location => {
-    const count = async (kind: "new" | "returning" | "paid" | "registered") => {
+    const count = async (kind: "new" | "returning" | "paid" | "paidNew" | "paidReturning" | "registered") => {
       let q = supabase.from("session_registrations").select("id", { count: "exact", head: true }).eq("session_label", CURRENT_SESSION);
       if (location !== "All locations") q = q.eq("location", location);
       if (kind === "new" || kind === "returning") q = q.eq("is_returning_member", kind === "returning");
-      if (kind === "paid") q = q.eq("payment_status", "paid");
+      if (kind === "paidNew" || kind === "paidReturning") q = q.eq("is_returning_member", kind === "paidReturning");
+      if (kind === "paid" || kind === "paidNew" || kind === "paidReturning") q = q.eq("payment_status", "paid");
       if (kind === "registered") q = q.not("payment_status", "in", "(paid,withdrawn,refunded)");
       const { count, error } = await q;
       if (error) throw error;
       return count || 0;
     };
-    const [newMembers, returningMembers, paid, registered] = await Promise.all([count("new"), count("returning"), count("paid"), count("registered")]);
-    return { location, newMembers, returningMembers, paid, registered };
+    const [newMembers, returningMembers, paid, registered, paidNew, paidReturning] = await Promise.all([count("new"), count("returning"), count("paid"), count("registered"), count("paidNew"), count("paidReturning")]);
+    return { location, newMembers, returningMembers, paid, registered, paidNew, paidReturning };
   }));
 }
 
