@@ -831,6 +831,63 @@ export type Database = {
         }
         Relationships: []
       }
+      trial_waitlist_entries: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          email: string
+          first_name: string
+          id: string
+          last_name: string
+          location: string
+          notes: string
+          registration_id: string | null
+          removed_at: string | null
+          removed_by: string | null
+          session_label: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          email: string
+          first_name: string
+          id?: string
+          last_name: string
+          location: string
+          notes?: string
+          registration_id?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          session_label: string
+          source?: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: string
+          last_name?: string
+          location?: string
+          notes?: string
+          registration_id?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          session_label?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trial_waitlist_entries_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "session_registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -897,6 +954,17 @@ export type Database = {
           matched_user_id: string
         }[]
       }
+      add_trial_waitlist_entry: {
+        Args: {
+          _email: string
+          _first_name: string
+          _last_name: string
+          _location: string
+          _notes?: string
+          _registration_id?: string
+        }
+        Returns: string
+      }
       admin_terms_report: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -950,6 +1018,10 @@ export type Database = {
       is_active_member: { Args: { _user_id: string }; Returns: boolean }
       remove_session_registration: {
         Args: { _details?: string; _reason: string; _registration_id: string }
+        Returns: undefined
+      }
+      remove_trial_waitlist_entry: {
+        Args: { _entry_id: string }
         Returns: undefined
       }
       run_scheduled_campaign: {

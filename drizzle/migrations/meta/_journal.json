@@ -64,6 +64,13 @@
       "when": 1797692372486,
       "tag": "0008_add_registration_removal_reasons",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797693201377,
+      "tag": "0009_create_location_trial_waitlist",
+      "breakpoints": true
     }
   ]
 }

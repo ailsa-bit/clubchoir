@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { CURRENT_SESSION } from "@/data/currentSession";
+import TrialWaitlistPanel from "@/components/TrialWaitlistPanel";
 import { ADMIN_LOCATIONS, loadCurrentRegistrations, loadProfileConsents, loadRegistrationCounts, profileConsentFor, isPaid, isRegistered, markRegistrationPaid, removeRegistration, Registration, REMOVAL_REASONS, RemovalReason } from "@/lib/admin-registrations";
 
 const Dashboard = () => {
@@ -40,7 +41,7 @@ const Dashboard = () => {
       setRemoveTarget(null); setRemovalReason(""); setRemovalDetails("");
     },
     onError: (e: Error) => toast.error(e.message),
-    onSettled: () => { cache.invalidateQueries({ queryKey: ["admin-registrations"] }); cache.invalidateQueries({ queryKey: ["admin-registration-counts"] }); },
+    onSettled: () => { cache.invalidateQueries({ queryKey: ["admin-registrations"] }); cache.invalidateQueries({ queryKey: ["admin-registration-counts"] }); cache.invalidateQueries({ queryKey: ["admin-trial-waitlist", CURRENT_SESSION] }); },
   });
   if (adminLoading || !isAdmin) return <p className="p-8">Loading…</p>;
   const error = registrations.error || counts.error || consents.error;
@@ -48,9 +49,10 @@ const Dashboard = () => {
   const rows = activeRegistrations.filter(r => (location === "All locations" || r.location === location) && `${r.first_name} ${r.last_name} ${r.email}`.toLowerCase().includes(search.toLowerCase()));
   return <div className="container mx-auto max-w-6xl px-4 py-8">
     <Helmet><title>Winter/Spring 2027 Registrations | Club Choir Admin</title><meta name="robots" content="noindex" /></Helmet>
-    <div className="flex flex-wrap justify-between gap-4 mb-6"><div><h1 className="font-heading font-bold text-3xl">Winter/Spring 2027 registrations</h1><p className="text-muted-foreground mt-2">New and returning include active registrations. Registered (unpaid) and paid are separate payment stages.</p></div><div className="flex gap-2"><Button variant="outline" onClick={() => { registrations.refetch(); counts.refetch(); consents.refetch(); }}>Refresh</Button><Button asChild variant="outline"><Link to="/reports?report=early-2027">Reports &amp; lists</Link></Button></div></div>
+    <div className="flex flex-wrap justify-between gap-4 mb-6"><div><h1 className="font-heading font-bold text-3xl">Winter/Spring 2027 registrations</h1><p className="text-muted-foreground mt-2">New and returning include active registrations. Registered (unpaid) and paid are separate payment stages.</p></div><div className="flex gap-2"><Button variant="outline" onClick={() => { registrations.refetch(); counts.refetch(); consents.refetch(); cache.invalidateQueries({ queryKey: ["admin-trial-waitlist", CURRENT_SESSION] }); }}>Refresh</Button><Button asChild variant="outline"><Link to="/reports?report=early-2027">Reports &amp; lists</Link></Button></div></div>
     {error ? <p role="alert">Could not load registrations: {error.message}</p> : registrations.isPending || counts.isPending || consents.isPending ? <p>Loading registrations…</p> : <>
       <div className="overflow-x-auto bg-card border border-border rounded-xl mb-6"><table className="w-full text-sm"><caption className="text-left p-4 font-heading font-bold text-lg">Registration breakdown by location</caption><thead><tr className="text-left border-b border-border">{["Location", "New members", "Returning members", "Registered (unpaid)", "Paid", "Paid — New members", "Paid — Returning members"].map(label => <th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{counts.data?.map(c => <tr key={c.location} className={`border-b border-border ${c.location === "All locations" ? "font-bold bg-muted" : ""}`}><th className="p-3 text-left">{c.location}</th><td className="p-3">{c.newMembers}</td><td className="p-3">{c.returningMembers}</td><td className="p-3">{c.registered}</td><td className="p-3">{c.paid}</td><td className="p-3">{c.paidNew}</td><td className="p-3">{c.paidReturning}</td></tr>)}</tbody></table></div>
+      <TrialWaitlistPanel counts={counts.data || []} />
       <div className="grid sm:grid-cols-2 gap-3 mb-6">
         <div className="rounded-xl border border-border bg-card p-4"><h2 className="font-heading font-semibold">Terms accepted</h2><p>{activeRegistrations.filter(r => profileConsentFor(r.email, consents.data || [])?.terms_accepted_at).length} of {activeRegistrations.length} registrations</p></div>
         <div className="rounded-xl border border-border bg-card p-4"><h2 className="font-heading font-semibold">Email permission</h2><p>{activeRegistrations.filter(r => profileConsentFor(r.email, consents.data || [])?.email_consent_at).length} of {activeRegistrations.length} registrations</p></div>

@@ -145,3 +145,8 @@
 - [x] Add an admin Remove action with the five requested reasons and optional details.
 - [x] Preserve removed registrations as withdrawn in Reports, and apply email, prospect, Fall 2027 and trial-waitlist settings.
 - [x] Test every reason with temporary records; verify preview only and do not publish.
+
+## Location goals and trial waitlist
+- [x] Add an administrator-only, first-come trial waitlist for each location, with manual entries and registration-removal integration.
+- [x] Show location goals, active registrations, room remaining and ordered waitlists below Registration breakdown.
+- [x] Test the rules and verify the dashboard in preview only; do not publish.

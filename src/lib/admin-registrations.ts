@@ -17,7 +17,7 @@ export const REMOVAL_REASONS: { value: RemovalReason; label: string; description
   { value: "not_interested", label: "Not interested — remove from email list", description: "They will be removed from all future email lists and marked unsubscribed." },
   { value: "fall_2027", label: "Cannot attend this session — interested in Fall 2027", description: "They will stay on the email list and be kept as a prospect interested in Fall 2027." },
   { value: "session_opt_out", label: "Remove from email list this session — keep as prospect", description: "They will not receive Winter/Spring 2027 registration emails, but will remain a prospect for future sessions." },
-  { value: "trial_waitlist", label: "Add to waitlist for a trial (if there is room in the group)", description: "They will be tagged for the trial waitlist so you can contact them if space is available." },
+  { value: "trial_waitlist", label: "Add to waitlist for a trial (if there is room in the group)", description: "They will join their location’s first-come trial waitlist so you can contact them if space is available." },
   { value: "other", label: "Other", description: "The registration will be withdrawn without changing their email or prospect settings." },
 ];
 export const registrationStatusLabel = (r: Pick<Registration, "payment_status" | "removal_reason" | "removed_at">) => {
