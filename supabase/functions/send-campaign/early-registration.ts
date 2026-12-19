@@ -5,10 +5,12 @@ export const EARLY_CAMPAIGNS = {
   'early-welcome-hudson': 'Hudson',
   'early-welcome-saint-hubert': 'Saint-Hubert',
   'early-welcome-pointe-claire': 'Pointe-Claire',
+  'early-credit-rachel': 'Pointe-Claire',
 } as const;
 export const EARLY_KEYS = Object.fromEntries(Object.keys(EARLY_CAMPAIGNS).map(key => [key, `winter-spring-2027-${key}-v1`])) as Record<keyof typeof EARLY_CAMPAIGNS, string>;
 export function earlyLocation(segment: string): string | undefined { return EARLY_CAMPAIGNS[segment]; }
 const emailKey = (email: string) => String(email || '').trim().toLowerCase();
+export const RACHEL_EMAIL = 'rachelsantini09@gmail.com';
 interface Registration { email: string; first_name: string; last_name: string; location: string; session_label: string; payment_status: string }
 interface Member { email: string; crm_tags?: string[]; archived_at?: string | null }
 export function earlyRecipients(registrations: Registration[], members: Member[], location: string) {
@@ -18,10 +20,35 @@ export function earlyRecipients(registrations: Registration[], members: Member[]
   const unique = new Map<string, Registration>();
   for (const r of current) {
     const email = emailKey(r.email);
-    if (r.location !== location || r.payment_status !== 'unpaid' || paid.has(email) || excluded.has(email) || !email.includes('@') || unique.has(email)) continue;
+    if (r.location !== location || r.payment_status !== 'unpaid' || paid.has(email) || excluded.has(email) || email === RACHEL_EMAIL || !email.includes('@') || unique.has(email)) continue;
     unique.set(email, { ...r, email });
   }
   return [...unique.values()];
+}
+export function creditRecipients(registrations: Registration[]) {
+  const r = registrations.find(r => r.session_label === SESSION_LABEL && r.location === 'Pointe-Claire' && emailKey(r.email) === RACHEL_EMAIL);
+  return r ? [{ ...r, email: RACHEL_EMAIL }] : [];
+}
+export function renderCreditWelcome() {
+  const contact = '<a href="mailto:ailsa@clubchoir.ca">ailsa@clubchoir.ca</a>';
+  const loc = SESSION_LINES['Pointe-Claire'];
+  return {
+    subject: '🎶 Rachel, your full session credit — Winter/Spring 2027 / Votre crédit complet',
+    html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;line-height:1.65;color:#222;background:#fff">
+<section lang="en"><h2>Welcome back, Rachel!</h2>
+<p>I’m so glad to welcome you back for Winter/Spring 2027 in Pointe-Claire! We’re applying your full credit to this session, so there is nothing for you to pay.</p>
+<p><strong>Your session:</strong> ${esc(loc.en)}. A 14-week session, 7:00 to 8:30 PM.</p>
+<p>Please send me an email directly at ${contact} to let me know you’ll be joining us, so I can secure your spot for the new session.</p>
+<p>If you have any questions, please email me — I’d love to hear from you. We’re looking forward to singing with you again!</p>
+<p>Tra-la-la,<br>Ailsa</p></section>
+<hr style="border:0;border-top:1px solid #ddd;margin:28px 0">
+<section lang="fr"><h2>Bon retour, Rachel !</h2>
+<p>Je suis ravie de vous retrouver pour la session hiver/printemps 2027 à Pointe-Claire ! Nous appliquons votre crédit complet à cette session : vous n’avez donc rien à payer.</p>
+<p><strong>Votre session :</strong> ${esc(loc.fr)}. Une session de 14 semaines, de 19 h à 20 h 30.</p>
+<p>Veuillez m’envoyer un courriel directement à ${contact} pour me confirmer que vous serez des nôtres, afin que je puisse réserver votre place pour la nouvelle session.</p>
+<p>Si vous avez des questions, écrivez-moi — cela me ferait plaisir d’avoir de vos nouvelles. Nous avons hâte de chanter à nouveau avec vous !</p>
+<p>Tra-la-la,<br>Ailsa</p></section><p><a href="https://clubchoir.ca">clubchoir.ca</a></p></div>`,
+  };
 }
 const esc = (s: string) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]!));
 export function renderEarlyWelcome(r: { first_name: string; location: string }) {

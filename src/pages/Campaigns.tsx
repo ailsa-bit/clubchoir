@@ -11,7 +11,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 
-type Segment = "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 const SW = ["showcase-week-montreal", "showcase-week-hudson", "showcase-week-saint-hubert", "showcase-week-pointe-claire"] as const;
 
 const LOCATIONS = ["Montreal", "Hudson", "Saint-Hubert", "Pointe-Claire"] as const;
@@ -37,8 +37,8 @@ interface Preflight {
   fingerprint: string;
 }
 
-const EARLY = ["early-welcome-montreal", "early-welcome-hudson", "early-welcome-saint-hubert", "early-welcome-pointe-claire"] as const;
-const EARLY_LOCATION = Object.fromEntries(EARLY.map((key, i) => [key, LOCATIONS[i]]));
+const EARLY = ["early-welcome-montreal", "early-welcome-hudson", "early-welcome-saint-hubert", "early-welcome-pointe-claire", "early-credit-rachel"] as const;
+const EARLY_LOCATION = Object.fromEntries(EARLY.map((key, i) => [key, LOCATIONS[i] || "Pointe-Claire"]));
 
 const EMPTY_COUNTS = {
   ...Object.fromEntries(EARLY.map(k => [k, 0])),
@@ -53,8 +53,8 @@ const EMPTY_COUNTS = {
 const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = Object.fromEntries(EARLY.map(key => [key, `winter-spring-2027-${key}-v1`]));
 
 const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = EARLY.map((key, i) => ({
-  key, title: `${LOCATIONS[i]} — Early-registration welcome`,
-  description: "English + French welcome and e-transfer instructions. Unpaid Winter/Spring 2027 registrations only; paid registrations are excluded.",
+  key, title: key === "early-credit-rachel" ? "Rachel Santini — Full-credit welcome" : `${LOCATIONS[i]} — Early-registration welcome`,
+  description: key === "early-credit-rachel" ? "English + French. Full credit applied; asks Rachel to email Ailsa to secure her spot. No payment request." : "English + French welcome and e-transfer instructions. Unpaid Winter/Spring 2027 registrations only; paid registrations and Rachel’s separate credit welcome are excluded.",
   color: "border-primary/30 bg-primary/5",
 }));
 
@@ -285,7 +285,7 @@ const Campaigns = () => {
         <div className="text-center mb-8">
           <Mail className="w-10 h-10 text-primary mx-auto mb-3" />
           <h1 className="font-heading font-bold text-3xl mb-2">Winter/Spring 2027 Email Campaigns</h1>
-          <p className="text-muted-foreground">Four bilingual early-registration welcome campaigns, one per location. Nothing is sent until you review and confirm.</p>
+          <p className="text-muted-foreground">Four bilingual early-registration welcome campaigns, one per location, plus Rachel’s separate full-credit welcome. Nothing is sent until you review and confirm.</p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => navigate("/deliverability")}>
             View email deliverability
           </Button>
@@ -387,7 +387,7 @@ const Campaigns = () => {
           <div className="flex gap-2">
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <div>
-              Recipients who've already received this campaign are automatically skipped (safe to click Send again). Contacts tagged <strong>no-email</strong> are never included, and paid current-session registrations are excluded from these welcome campaigns. Payment is checked again before each email is sent.
+              Recipients who've already received this campaign are automatically skipped (safe to click Send again). Contacts tagged <strong>no-email</strong> are excluded from the general welcome campaigns, as are paid current-session registrations. Rachel’s separate credit welcome is the authorized exception and contains no payment request. Eligibility is checked again before each email is sent.
             </div>
           </div>
         </div>

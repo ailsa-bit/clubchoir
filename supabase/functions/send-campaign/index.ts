@@ -1,4 +1,4 @@
-import { EARLY_KEYS, earlyLocation, earlyRecipients, renderEarlyWelcome } from "./early-registration.ts";
+import { EARLY_KEYS, earlyLocation, earlyRecipients, creditRecipients, renderCreditWelcome, renderEarlyWelcome } from "./early-registration.ts";
 import { SHOWCASE_SEGMENT, SHOWCASE_CAMPAIGN_KEY, INVITATION_SESSION, invitationsForLocation, type EmailInvitation } from "./showcase-invitations.ts";
 import { emailButton } from "../_shared/email-button.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
@@ -16,7 +16,7 @@ const CONTACT = "ailsa@clubchoir.ca";
 const TEST_RECIPIENT = "ailsa@clubchoir.ca";
 const GARY_WHITE_EMAIL = "garwhite@hotmail.com";
 
-type Segment = "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 
 const CAMPAIGN_KEYS: Record<Segment, string> = {
   ...EARLY_KEYS,
@@ -1105,6 +1105,7 @@ function renderShowcaseWeek(location: string) {
 }
 
 function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = []): { subject: string; html: string } {
+  if (segment === "early-credit-rachel") return renderCreditWelcome();
   if (earlyLocation(segment)) return renderEarlyWelcome(r);
   if (segment === SHOWCASE_SEGMENT) return renderShowcaseInvitations(r, invitations);
   if (segment === "early-reg-showcase") return renderEarlyRegShowcase(r);
@@ -1151,7 +1152,7 @@ async function loadRecipients(supabase: any, segment: Segment): Promise<Recipien
       readAll("session_registrations", "id,email,first_name,last_name,location,payment_status,session_label", true),
       readAll("members", "id,email,crm_tags,archived_at"),
     ]);
-    return earlyRecipients(regs, members, campaignLocation).filter(r => !NEVER_EMAIL.has(r.email));
+    return (segment === "early-credit-rachel" ? creditRecipients(regs) : earlyRecipients(regs, members, campaignLocation)).filter(r => !NEVER_EMAIL.has(r.email));
   }
   const loaded = await loadRecipientsInner(supabase, segment);
   if (segment === SHOWCASE_SEGMENT) {

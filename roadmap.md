@@ -135,3 +135,8 @@
 ## Early-registration welcome campaigns
 - [x] Prepare four bilingual location campaigns for unpaid Winter/Spring registrations only.
 - [x] Verify audiences, paid exclusions and previews without sending emails (Montreal 62, Hudson 6, Saint-Hubert 13, Pointe-Claire 35).
+
+## Credit welcome and restored recipients
+- [x] Restore the five previous-session email exclusions for Winter/Spring 2027.
+- [x] Prepare Rachel’s separate full-credit email with no payment request.
+- [x] Verify updated audiences and previews without sending (Montreal 64; Pointe-Claire 38 plus Rachel separately; Hudson 6; Saint-Hubert 13).
