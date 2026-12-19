@@ -656,6 +656,10 @@ export type Database = {
           payment_link_sent_at: string | null
           payment_status: string
           referrer: string | null
+          removal_details: string | null
+          removal_reason: string | null
+          removed_at: string | null
+          removed_by: string | null
           session_label: string
           terms_accepted_at: string | null
           updated_at: string
@@ -684,6 +688,10 @@ export type Database = {
           payment_link_sent_at?: string | null
           payment_status?: string
           referrer?: string | null
+          removal_details?: string | null
+          removal_reason?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
           session_label: string
           terms_accepted_at?: string | null
           updated_at?: string
@@ -711,6 +719,10 @@ export type Database = {
           payment_link_sent_at?: string | null
           payment_status?: string
           referrer?: string | null
+          removal_details?: string | null
+          removal_reason?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
           session_label?: string
           terms_accepted_at?: string | null
           updated_at?: string
@@ -936,6 +948,10 @@ export type Database = {
         Returns: boolean
       }
       is_active_member: { Args: { _user_id: string }; Returns: boolean }
+      remove_session_registration: {
+        Args: { _details?: string; _reason: string; _registration_id: string }
+        Returns: undefined
+      }
       run_scheduled_campaign: {
         Args: { _campaign_key: string; _location: string; _segment: string }
         Returns: undefined

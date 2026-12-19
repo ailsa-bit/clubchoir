@@ -57,6 +57,13 @@
       "when": 1797563956381,
       "tag": "0007_unpaid_returns_account_to_pending",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797692372486,
+      "tag": "0008_add_registration_removal_reasons",
+      "breakpoints": true
     }
   ]
 }

@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, Download, Printer, FileText, RefreshCw } from "lucide-react";
 import { AttendanceSheet } from "@/components/AttendanceSheet";
 import { CURRENT_SESSION } from "@/data/currentSession";
-import { loadCurrentRegistrations, profileConsentFor } from "@/lib/admin-registrations";
+import { loadCurrentRegistrations, profileConsentFor, registrationStatusLabel } from "@/lib/admin-registrations";
 
 const LOCATIONS = ["Montreal", "Saint-Hubert", "Pointe-Claire", "Hudson"];
 const SESSION = CURRENT_SESSION;
@@ -118,7 +118,7 @@ const Reports = () => {
         name: fullName(r.first_name, r.last_name),
         email: (r.email || "").trim(),
         location: r.location || "—",
-        status: r.payment_status === "paid" ? "Paid" : r.payment_status === "free" ? "Free" : "Unpaid",
+        status: registrationStatusLabel(r),
         created_at: r.created_at,
         tags: tagsFor(r.email || ""),
       }));

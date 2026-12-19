@@ -140,3 +140,8 @@
 - [x] Restore the five previous-session email exclusions for Winter/Spring 2027.
 - [x] Prepare Rachel’s separate full-credit email with no payment request.
 - [x] Verify updated audiences and previews without sending (Montreal 64; Pointe-Claire 38 plus Rachel separately; Hudson 6; Saint-Hubert 13).
+
+## Registration removal
+- [x] Add an admin Remove action with the five requested reasons and optional details.
+- [x] Preserve removed registrations as withdrawn in Reports, and apply email, prospect, Fall 2027 and trial-waitlist settings.
+- [x] Test every reason with temporary records; verify preview only and do not publish.
