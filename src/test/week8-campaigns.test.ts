@@ -9,8 +9,4 @@ describe("Winter/Spring 2027 campaigns page reset", () => {
     expect(pageSource).not.toContain("Fall 2026");
   });
 
-  it("starts the new session with an empty campaign list", () => {
-    expect(pageSource).toMatch(/const SEGMENTS:[^=]*= \[\];/);
-    expect(pageSource).toContain("Winter/Spring 2027 Email Campaigns");
-  });
 });

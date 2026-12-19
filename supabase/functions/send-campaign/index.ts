@@ -1,3 +1,4 @@
+import { EARLY_KEYS, earlyLocation, earlyRecipients, renderEarlyWelcome } from "./early-registration.ts";
 import { SHOWCASE_SEGMENT, SHOWCASE_CAMPAIGN_KEY, INVITATION_SESSION, invitationsForLocation, type EmailInvitation } from "./showcase-invitations.ts";
 import { emailButton } from "../_shared/email-button.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
@@ -15,9 +16,10 @@ const CONTACT = "ailsa@clubchoir.ca";
 const TEST_RECIPIENT = "ailsa@clubchoir.ca";
 const GARY_WHITE_EMAIL = "garwhite@hotmail.com";
 
-type Segment = "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 
 const CAMPAIGN_KEYS: Record<Segment, string> = {
+  ...EARLY_KEYS,
   "showcase-invitations": SHOWCASE_CAMPAIGN_KEY,
   "fall-paid": "fall-2026-confirmed-v1",
   "fall-unpaid": "fall-2026-payment-outstanding-v1",
@@ -1103,6 +1105,7 @@ function renderShowcaseWeek(location: string) {
 }
 
 function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = []): { subject: string; html: string } {
+  if (earlyLocation(segment)) return renderEarlyWelcome(r);
   if (segment === SHOWCASE_SEGMENT) return renderShowcaseInvitations(r, invitations);
   if (segment === "early-reg-showcase") return renderEarlyRegShowcase(r);
   if (SHOWCASE_WEEK_LOCATION[segment]) return renderShowcaseWeek(SHOWCASE_WEEK_LOCATION[segment]!);
@@ -1130,6 +1133,26 @@ function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitatio
 const NEVER_EMAIL = new Set<string>(["testmember@clubchoir.ca"]);
 
 async function loadRecipients(supabase: any, segment: Segment): Promise<Recipient[]> {
+  const campaignLocation = earlyLocation(segment);
+  if (campaignLocation) {
+    // Page through both tables; never silently truncate the paid exclusion set.
+    const readAll = async (table: string, columns: string, session = false) => {
+      const rows: any[] = [];
+      for (;;) {
+        let query = supabase.from(table).select(columns).order("id").range(rows.length, rows.length + 499);
+        if (session) query = query.eq("session_label", "winter-spring-2027");
+        const { data, error } = await query;
+        if (error) throw error;
+        if (!data?.length) return rows;
+        rows.push(...data);
+      }
+    };
+    const [regs, members] = await Promise.all([
+      readAll("session_registrations", "id,email,first_name,last_name,location,payment_status,session_label", true),
+      readAll("members", "id,email,crm_tags,archived_at"),
+    ]);
+    return earlyRecipients(regs, members, campaignLocation).filter(r => !NEVER_EMAIL.has(r.email));
+  }
   const loaded = await loadRecipientsInner(supabase, segment);
   if (segment === SHOWCASE_SEGMENT) {
     const { data, error } = await supabase.from("members").select("email, status, archived_at");
@@ -1490,7 +1513,7 @@ serve(async (req) => {
     const previewOnly: boolean = !!body.previewOnly;
     const countOnly: boolean = !!body.countOnly;
     const preflightOnly: boolean = !!body.preflightOnly;
-    const location: string = typeof body.location === "string" ? body.location : "all";
+    const location: string = earlyLocation(segment) || (typeof body.location === "string" ? body.location : "all");
 
     if (!Object.keys(CAMPAIGN_KEYS).includes(segment)) throw new Error("Invalid segment");
     if (location !== "all" && location !== "unknown" && !LOCATION_KEYS.includes(location)) {
@@ -1512,7 +1535,7 @@ serve(async (req) => {
       : location === "unknown" ? all.filter((r) => !r.location)
       : all.filter((r) => r.location === location);
     // Gary White (accompanist, home location Hudson) must be on every Saint-Hubert mailing
-    if ((location === "Saint-Hubert" || segment === "showcase-week-saint-hubert") && !recipients.some((r) => r.email.toLowerCase() === GARY_WHITE_EMAIL)) {
+    if (!earlyLocation(segment) && (location === "Saint-Hubert" || segment === "showcase-week-saint-hubert") && !recipients.some((r) => r.email.toLowerCase() === GARY_WHITE_EMAIL)) {
       const { data: gary } = await supabase
         .from("members")
         .select("email, first_name, last_name, crm_tags")
@@ -1695,6 +1718,11 @@ serve(async (req) => {
       const batch = toSend.slice(i, i + batchSize);
       await Promise.all(batch.map(async (r) => {
         try {
+          if (earlyLocation(segment)) {
+            // Payments can arrive while a long send is in progress; recheck before delivery.
+            const fresh = await loadRecipients(supabase, segment);
+            if (!fresh.some(person => person.email === r.email)) { results.skipped++; return; }
+          }
           const { subject, html: baseHtml } = renderEmail(segment, r, showcaseFiles[r.location]);
           const html = apologyNote
             ? baseHtml.replace("<p style=", `${APOLOGY_HTML}<p style=`)

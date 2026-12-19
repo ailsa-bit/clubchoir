@@ -11,7 +11,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 
-type Segment = "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 const SW = ["showcase-week-montreal", "showcase-week-hudson", "showcase-week-saint-hubert", "showcase-week-pointe-claire"] as const;
 
 const LOCATIONS = ["Montreal", "Hudson", "Saint-Hubert", "Pointe-Claire"] as const;
@@ -37,7 +37,11 @@ interface Preflight {
   fingerprint: string;
 }
 
+const EARLY = ["early-welcome-montreal", "early-welcome-hudson", "early-welcome-saint-hubert", "early-welcome-pointe-claire"] as const;
+const EARLY_LOCATION = Object.fromEntries(EARLY.map((key, i) => [key, LOCATIONS[i]]));
+
 const EMPTY_COUNTS = {
+  ...Object.fromEntries(EARLY.map(k => [k, 0])),
   "showcase-invitations": 0,
   "early-reg-showcase": 0,
   "choir-tonight": 0,
@@ -45,11 +49,14 @@ const EMPTY_COUNTS = {
   ...Object.fromEntries(SW.map((k) => [k, 0])),
 } as Record<Segment, number>;
 
-// Winter/Spring 2027 starts with no campaigns. Past sends stay stored in the
-// send history; add each new campaign here with its own campaign key.
-const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = {};
+// Each location has its own tracking key. Past send history stays stored.
+const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = Object.fromEntries(EARLY.map(key => [key, `winter-spring-2027-${key}-v1`]));
 
-const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [];
+const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = EARLY.map((key, i) => ({
+  key, title: `${LOCATIONS[i]} — Early-registration welcome`,
+  description: "English + French welcome and e-transfer instructions. Unpaid Winter/Spring 2027 registrations only; paid registrations are excluded.",
+  color: "border-primary/30 bg-primary/5",
+}));
 
 const Campaigns = () => {
   const { isAdmin, loading: adminLoading } = useAdmin();
@@ -64,6 +71,7 @@ const Campaigns = () => {
     ...Object.fromEntries(SW.map((k) => [k, {}])),
   } as any);
   const [locFilter, setLocFilter] = useState<Record<Segment, LocationFilter>>({
+    ...Object.fromEntries(EARLY.map(key => [key, EARLY_LOCATION[key]])),
     "showcase-invitations": "all",
     "early-reg-showcase": "all",
     "choir-tonight": "all",
@@ -277,7 +285,7 @@ const Campaigns = () => {
         <div className="text-center mb-8">
           <Mail className="w-10 h-10 text-primary mx-auto mb-3" />
           <h1 className="font-heading font-bold text-3xl mb-2">Winter/Spring 2027 Email Campaigns</h1>
-          <p className="text-muted-foreground">Bilingual email campaigns — send to everyone or one location at a time.</p>
+          <p className="text-muted-foreground">Four bilingual early-registration welcome campaigns, one per location. Nothing is sent until you review and confirm.</p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => navigate("/deliverability")}>
             View email deliverability
           </Button>
@@ -327,7 +335,7 @@ const Campaigns = () => {
 
 
                 <div className="flex flex-wrap gap-1.5 mt-4">
-                  {(["all", ...LOCATIONS, "unknown"] as LocationFilter[]).map((loc) => {
+                  {((EARLY_LOCATION[s.key] ? [EARLY_LOCATION[s.key]] : ["all", ...LOCATIONS, "unknown"]) as LocationFilter[]).map((loc) => {
                     const n = loc === "all" ? (total ?? 0) : (buckets[loc] ?? 0);
                     if (loc === "unknown" && n === 0) return null;
                     const active = filter === loc;
@@ -379,7 +387,7 @@ const Campaigns = () => {
           <div className="flex gap-2">
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <div>
-              Recipients who've already received this campaign are automatically skipped (safe to click Send again). Contacts tagged <strong>no-email</strong> are never included, and each person appears in only one segment.
+              Recipients who've already received this campaign are automatically skipped (safe to click Send again). Contacts tagged <strong>no-email</strong> are never included, and paid current-session registrations are excluded from these welcome campaigns. Payment is checked again before each email is sent.
             </div>
           </div>
         </div>

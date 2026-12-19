@@ -131,3 +131,7 @@
 - [x] Verify both directions with a temporary record, remove it, publish.
 - [x] Ailsa chose: switching someone back to unpaid also returns their account to Account Pending. Built, verified on the Pepper Test account, published.
 
+
+## Early-registration welcome campaigns
+- [x] Prepare four bilingual location campaigns for unpaid Winter/Spring registrations only.
+- [x] Verify audiences, paid exclusions and previews without sending emails (Montreal 62, Hudson 6, Saint-Hubert 13, Pointe-Claire 35).
