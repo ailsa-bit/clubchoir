@@ -10,9 +10,19 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
+import { UsersRound } from "lucide-react";
 import { CURRENT_SESSION } from "@/data/currentSession";
 import TrialWaitlistPanel from "@/components/TrialWaitlistPanel";
 import { ADMIN_LOCATIONS, loadCurrentRegistrations, loadProfileConsents, loadRegistrationCounts, profileConsentFor, isPaid, isRegistered, markRegistrationPaid, removeRegistration, Registration, REMOVAL_REASONS, RemovalReason } from "@/lib/admin-registrations";
+
+const LOCATION_ACCENTS: Record<string, string> = {
+  Montreal: "bg-pink",
+  Hudson: "bg-orange",
+  "Saint-Hubert": "bg-lime",
+  "Pointe-Claire": "bg-purple",
+};
+
+const BREAKDOWN_HEADINGS = ["Location", "New", "Returning", "Unpaid", "Paid", "Paid — New", "Paid — Returning"];
 
 const Dashboard = () => {
   const { isAdmin, loading: adminLoading } = useAdmin();
@@ -51,7 +61,39 @@ const Dashboard = () => {
     <Helmet><title>Winter/Spring 2027 Registrations | Club Choir Admin</title><meta name="robots" content="noindex" /></Helmet>
     <div className="flex flex-wrap justify-between gap-4 mb-6"><div><h1 className="font-heading font-bold text-3xl">Winter/Spring 2027 registrations</h1><p className="text-muted-foreground mt-2">New and returning include active registrations. Registered (unpaid) and paid are separate payment stages.</p></div><div className="flex gap-2"><Button variant="outline" onClick={() => { registrations.refetch(); counts.refetch(); consents.refetch(); cache.invalidateQueries({ queryKey: ["admin-trial-waitlist", CURRENT_SESSION] }); }}>Refresh</Button><Button asChild variant="outline"><Link to="/reports?report=early-2027">Reports &amp; lists</Link></Button></div></div>
     {error ? <p role="alert">Could not load registrations: {error.message}</p> : registrations.isPending || counts.isPending || consents.isPending ? <p>Loading registrations…</p> : <>
-      <div className="overflow-x-auto bg-card border border-border rounded-xl mb-6"><table className="w-full text-sm"><caption className="text-left p-4 font-heading font-bold text-lg">Registration breakdown by location</caption><thead><tr className="text-left border-b border-border">{["Location", "New members", "Returning members", "Registered (unpaid)", "Paid", "Paid — New members", "Paid — Returning members"].map(label => <th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{counts.data?.map(c => <tr key={c.location} className={`border-b border-border ${c.location === "All locations" ? "font-bold bg-muted" : ""}`}><th className="p-3 text-left">{c.location}</th><td className="p-3">{c.newMembers}</td><td className="p-3">{c.returningMembers}</td><td className="p-3">{c.registered}</td><td className="p-3">{c.paid}</td><td className="p-3">{c.paidNew}</td><td className="p-3">{c.paidReturning}</td></tr>)}</tbody></table></div>
+      <section aria-labelledby="registration-breakdown-heading" className="overflow-hidden bg-card border border-border rounded-2xl shadow-sm mb-6">
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-border bg-muted/30">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><UsersRound className="h-5 w-5" /></span>
+          <div>
+            <h2 id="registration-breakdown-heading" className="font-heading font-bold text-lg">Registration breakdown</h2>
+            <p className="text-xs text-muted-foreground mt-0.5">Active registrations and payment stages by location</p>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-sm">
+            <caption className="sr-only">Registration breakdown by location</caption>
+            <thead>
+              <tr className="border-b border-border bg-muted/50">
+                {BREAKDOWN_HEADINGS.map((label, index) => <th key={label} scope="col" className={`px-4 py-3 text-xs font-bold uppercase tracking-wide whitespace-nowrap ${index === 0 ? "text-left" : "text-center"} ${index === 3 ? "bg-orange-light/60" : index >= 4 ? "bg-lime-light/60" : ""}`}>{label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {counts.data?.map(c => {
+                const isTotal = c.location === "All locations";
+                return <tr key={c.location} className={`border-b border-border/70 last:border-0 transition-colors hover:bg-muted/30 ${isTotal ? "font-bold bg-primary/5" : ""}`}>
+                  <th scope="row" className="px-5 py-4 text-left whitespace-nowrap">
+                    <span className="flex items-center gap-2.5">
+                      {LOCATION_ACCENTS[c.location] ? <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${LOCATION_ACCENTS[c.location]}`} /> : <UsersRound aria-hidden="true" className="h-4 w-4 text-primary" />}
+                      {c.location}
+                    </span>
+                  </th>
+                  {[c.newMembers, c.returningMembers, c.registered, c.paid, c.paidNew, c.paidReturning].map((value, index) => <td key={BREAKDOWN_HEADINGS[index + 1]} className={`px-4 py-4 text-center font-semibold ${index === 2 ? "bg-orange-light/20" : index >= 3 ? "bg-lime-light/20" : ""}`}>{value}</td>)}
+                </tr>;
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
       <TrialWaitlistPanel counts={counts.data || []} />
       <div className="grid sm:grid-cols-2 gap-3 mb-6">
         <div className="rounded-xl border border-border bg-card p-4"><h2 className="font-heading font-semibold">Terms accepted</h2><p>{activeRegistrations.filter(r => profileConsentFor(r.email, consents.data || [])?.terms_accepted_at).length} of {activeRegistrations.length} registrations</p></div>
