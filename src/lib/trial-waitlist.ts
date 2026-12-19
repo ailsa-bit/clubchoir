@@ -27,7 +27,8 @@ export interface NewTrialWaitlistEntry {
   notes: string;
 }
 
-export const roomBeforeGoal = (activeRegistrations: number, goal: number) => Math.max(0, goal - activeRegistrations);
+export const paidTowardGoal = (count?: { paid: number }) => count?.paid ?? 0;
+export const roomBeforeGoal = (paidMembers: number, goal: number) => Math.max(0, goal - paidMembers);
 
 export const waitlistForLocation = (entries: TrialWaitlistEntry[], location: SessionLocation) =>
   entries

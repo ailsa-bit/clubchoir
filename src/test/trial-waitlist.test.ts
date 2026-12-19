@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc: mocks.rpc } }));
 
-import { addTrialWaitlistEntry, LOCATION_GOALS, roomBeforeGoal, TrialWaitlistEntry, waitlistForLocation } from "@/lib/trial-waitlist";
+import { addTrialWaitlistEntry, LOCATION_GOALS, paidTowardGoal, roomBeforeGoal, TrialWaitlistEntry, waitlistForLocation } from "@/lib/trial-waitlist";
 
 const entry = (id: string, location: TrialWaitlistEntry["location"], created_at: string): TrialWaitlistEntry => ({
   id, location, created_at, first_name: id, last_name: "Singer", email: `${id}@example.com`, source: "manual", notes: "",
@@ -12,6 +12,12 @@ const entry = (id: string, location: TrialWaitlistEntry["location"], created_at:
 describe("location trial waitlist rules", () => {
   it("uses Ailsa's desired registration number for each location", () => {
     expect(LOCATION_GOALS).toEqual({ Montreal: 100, Hudson: 50, "Saint-Hubert": 50, "Pointe-Claire": 100 });
+  });
+
+  it("counts only paid members toward the goal, not unpaid registrations", () => {
+    const count = { paid: 7, newMembers: 30, returningMembers: 34, registered: 57 };
+    expect(paidTowardGoal(count)).toBe(7);
+    expect(paidTowardGoal(undefined)).toBe(0);
   });
 
   it("shows room below the goal and never a negative number above it", () => {

@@ -7,6 +7,7 @@ import {
   addTrialWaitlistEntry,
   LOCATION_GOALS,
   loadTrialWaitlist,
+  paidTowardGoal,
   removeTrialWaitlistEntry,
   roomBeforeGoal,
   TrialWaitlistEntry,
@@ -20,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
 
-type LocationCount = { location: string; newMembers: number; returningMembers: number };
+type LocationCount = { location: string; paid: number };
 
 const LOCATION_STYLES: Record<SessionLocation, { card: string; badge: string }> = {
   Montreal: { card: "border-pink/40 bg-pink-light/30", badge: "bg-pink text-pink-foreground" },
@@ -75,16 +76,16 @@ const TrialWaitlistPanel = ({ counts }: { counts: LocationCount[] }) => {
     <section aria-labelledby="trial-waitlist-heading" className="mb-6">
       <div className="mb-4">
         <h2 id="trial-waitlist-heading" className="font-heading font-bold text-xl">Location goals &amp; trial waitlist</h2>
-        <p className="text-sm text-muted-foreground mt-1">Active registrations are compared with each desired choir size. If a location is below its goal, offer trial-night places from the top of its list. Changes here never send an email.</p>
+        <p className="text-sm text-muted-foreground mt-1">Paid members are compared with each desired choir size; unpaid registrations do not count toward these goals. If a location is below its goal, offer trial-night places from the top of its list. Changes here never send an email.</p>
       </div>
       {waitlist.error && <p role="alert" className="mb-4 text-sm text-destructive">Could not load the trial waitlist: {waitlist.error.message}</p>}
       <div className="grid md:grid-cols-2 gap-4">
         {ADMIN_LOCATIONS.map(location => {
           const choirLocation = location as SessionLocation;
           const count = counts.find(item => item.location === location);
-          const active = (count?.newMembers || 0) + (count?.returningMembers || 0);
+          const paid = paidTowardGoal(count);
           const goal = LOCATION_GOALS[choirLocation];
-          const remaining = roomBeforeGoal(active, goal);
+          const remaining = roomBeforeGoal(paid, goal);
           const entries = waitlistForLocation(waitlist.data || [], choirLocation);
           const styles = LOCATION_STYLES[choirLocation];
           return (
@@ -92,15 +93,15 @@ const TrialWaitlistPanel = ({ counts }: { counts: LocationCount[] }) => {
               <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <div>
                   <h3 className="font-heading font-bold text-lg">{location}</h3>
-                  <p className="text-sm mt-1"><strong>{active}</strong> active registrations <span className="text-muted-foreground">/ {goal} goal</span></p>
+                  <p className="text-sm mt-1"><strong>{paid}</strong> paid member{paid === 1 ? "" : "s"} <span className="text-muted-foreground">/ {goal} goal</span></p>
                 </div>
                 <Button size="sm" variant="outline" className="bg-card" onClick={() => openAdd(choirLocation)}>
                   <Plus className="h-4 w-4 mr-1" /> Add person
                 </Button>
               </div>
-              <Progress value={Math.min(100, active / goal * 100)} aria-label={`${location} registration goal progress`} className="h-2.5 bg-card" />
+              <Progress value={Math.min(100, paid / goal * 100)} aria-label={`${location} paid member goal progress`} className="h-2.5 bg-card" />
               <div className="flex flex-wrap justify-between gap-2 mt-2 text-sm">
-                <span>{remaining > 0 ? `Room for ${remaining} more before the goal` : "Registration goal reached"}</span>
+                <span>{remaining > 0 ? `Room for ${remaining} more paid members before the goal` : "Paid member goal reached"}</span>
                 <span className="font-semibold">{entries.length} waiting</span>
               </div>
               <div className="mt-4 border-t border-border/70 pt-3">

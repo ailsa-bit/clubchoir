@@ -148,5 +148,5 @@
 
 ## Location goals and trial waitlist
 - [x] Add an administrator-only, first-come trial waitlist for each location, with manual entries and registration-removal integration.
-- [x] Show location goals, active registrations, room remaining and ordered waitlists below Registration breakdown.
+- [x] Show location goals, paid members only, paid room remaining and ordered waitlists below Registration breakdown.
 - [x] Test the rules and verify the dashboard in preview only; do not publish.
