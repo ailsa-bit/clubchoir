@@ -153,4 +153,4 @@
 
 ## Fall 2026 showcase video campaign
 - [x] Prepare and verify four location-specific bilingual drafts and confirmed Fall audiences without sending (Montreal 80, Hudson 30, Saint-Hubert 34, Pointe-Claire 97).
-- [ ] Await Ailsa’s approval before enabling campaign sending; do not deploy or publish. Audience confirmed: paid/free and confirmed cash/cheque Fall members only.
+- [x] Ailsa approved enabling campaign sending: deploy and verify previews and recipient-confirmation dialogs for all four locations without sending; keep the website unpublished. Audience confirmed: paid/free and confirmed cash/cheque Fall members only.

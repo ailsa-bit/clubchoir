@@ -7,12 +7,12 @@ import { invokeCampaign, SessionExpiredError } from "@/lib/campaignInvoke";
 import { useAdmin } from "@/hooks/use-admin";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import FallShowcaseCampaigns from "@/components/FallShowcaseCampaigns";
+import { FALL_VIDEO_KEYS, FALL_VIDEO_LOCATION, type FallVideoSegment } from "@/lib/fall-showcase-campaign";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 
-type Segment = "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 const SW = ["showcase-week-montreal", "showcase-week-hudson", "showcase-week-saint-hubert", "showcase-week-pointe-claire"] as const;
 
 const LOCATIONS = ["Montreal", "Hudson", "Saint-Hubert", "Pointe-Claire"] as const;
@@ -42,6 +42,7 @@ const EARLY = ["early-welcome-montreal", "early-welcome-hudson", "early-welcome-
 const EARLY_LOCATION = Object.fromEntries(EARLY.map((key, i) => [key, LOCATIONS[i] || "Pointe-Claire"]));
 
 const EMPTY_COUNTS = {
+  ...Object.fromEntries(Object.keys(FALL_VIDEO_KEYS).map(key => [key, 0])),
   ...Object.fromEntries(EARLY.map(k => [k, 0])),
   "showcase-invitations": 0,
   "early-reg-showcase": 0,
@@ -51,13 +52,17 @@ const EMPTY_COUNTS = {
 } as Record<Segment, number>;
 
 // Each location has its own tracking key. Past send history stays stored.
-const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = Object.fromEntries(EARLY.map(key => [key, `winter-spring-2027-${key}-v1`]));
+const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = { ...FALL_VIDEO_KEYS, ...Object.fromEntries(EARLY.map(key => [key, `winter-spring-2027-${key}-v1`])) };
 
-const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = EARLY.map((key, i) => ({
+const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [...Object.entries(FALL_VIDEO_LOCATION).map(([key, location]) => ({
+  key: key as FallVideoSegment, title: `${location} — Showcase video`,
+  description: "Fall 2026 congratulations, your location’s showcase playlist, and Winter/Spring 2027 registration. English + French. Confirmed Fall members only, excluding mailing opt-outs.",
+  color: "border-primary/30 bg-primary/5",
+})), ...EARLY.map((key, i) => ({
   key, title: key === "early-credit-rachel" ? "Rachel Santini — Full-credit welcome" : `${LOCATIONS[i]} — Early-registration welcome`,
   description: key === "early-credit-rachel" ? "English + French. Full credit applied; asks Rachel to email Ailsa to secure her spot. No payment request." : "English + French welcome and e-transfer instructions. Unpaid Winter/Spring 2027 registrations only; paid registrations and Rachel’s separate credit welcome are excluded.",
   color: "border-primary/30 bg-primary/5",
-}));
+}))];
 
 const Campaigns = () => {
   const { isAdmin, loading: adminLoading } = useAdmin();
@@ -72,6 +77,7 @@ const Campaigns = () => {
     ...Object.fromEntries(SW.map((k) => [k, {}])),
   } as any);
   const [locFilter, setLocFilter] = useState<Record<Segment, LocationFilter>>({
+    ...FALL_VIDEO_LOCATION,
     ...Object.fromEntries(EARLY.map(key => [key, EARLY_LOCATION[key]])),
     "showcase-invitations": "all",
     "early-reg-showcase": "all",
@@ -285,14 +291,12 @@ const Campaigns = () => {
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-8">
           <Mail className="w-10 h-10 text-primary mx-auto mb-3" />
-          <h1 className="font-heading font-bold text-3xl mb-2">Winter/Spring 2027 Email Campaigns</h1>
-          <p className="text-muted-foreground">Four bilingual early-registration welcome campaigns, one per location, plus Rachel’s separate full-credit welcome. Nothing is sent until you review and confirm.</p>
+          <h1 className="font-heading font-bold text-3xl mb-2">Club Choir Email Campaigns</h1>
+          <p className="text-muted-foreground">Fall showcase video campaigns and Winter/Spring 2027 welcome emails. Nothing is sent until you review and confirm.</p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => navigate("/deliverability")}>
             View email deliverability
           </Button>
         </div>
-
-        <FallShowcaseCampaigns />
 
         {SEGMENTS.length === 0 && (
           <div className="rounded-2xl border border-border bg-card p-8 text-center">
@@ -338,7 +342,7 @@ const Campaigns = () => {
 
 
                 <div className="flex flex-wrap gap-1.5 mt-4">
-                  {((EARLY_LOCATION[s.key] ? [EARLY_LOCATION[s.key]] : ["all", ...LOCATIONS, "unknown"]) as LocationFilter[]).map((loc) => {
+                  {(((FALL_VIDEO_LOCATION[s.key as FallVideoSegment] || EARLY_LOCATION[s.key]) ? [FALL_VIDEO_LOCATION[s.key as FallVideoSegment] || EARLY_LOCATION[s.key]] : ["all", ...LOCATIONS, "unknown"]) as LocationFilter[]).map((loc) => {
                     const n = loc === "all" ? (total ?? 0) : (buckets[loc] ?? 0);
                     if (loc === "unknown" && n === 0) return null;
                     const active = filter === loc;
@@ -416,7 +420,7 @@ const Campaigns = () => {
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
             This verified list contains <strong>{preflight?.count ?? 0}</strong> people in the "{SEGMENTS.find((s) => s.key === confirmSegment)?.title}" segment
-            {confirmSegment && locFilter[confirmSegment] !== "all" ? <> — <strong>{locFilter[confirmSegment]}</strong> only</> : " — all locations"}. Everyone who already received this campaign (or another first-night email) is skipped automatically.
+            {confirmSegment && locFilter[confirmSegment] !== "all" ? <> — <strong>{locFilter[confirmSegment]}</strong> only</> : " — all locations"}. Everyone who already received this campaign is skipped automatically.
             {excludedEmails.length > 0 && (
               <> <strong className="text-foreground">{excludedEmails.length} removed by you.</strong></>
             )}
