@@ -150,3 +150,7 @@
 - [x] Add an administrator-only, first-come trial waitlist for each location, with manual entries and registration-removal integration.
 - [x] Show location goals, paid members only, paid room remaining and ordered waitlists below Registration breakdown.
 - [x] Test the rules and verify the dashboard in preview only; do not publish.
+
+## Fall 2026 showcase video campaign
+- [x] Prepare and verify four location-specific bilingual drafts and confirmed Fall audiences without sending (Montreal 80, Hudson 30, Saint-Hubert 34, Pointe-Claire 97).
+- [ ] Await Ailsa’s approval before enabling campaign sending; do not deploy or publish. Audience confirmed: paid/free and confirmed cash/cheque Fall members only.

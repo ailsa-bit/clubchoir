@@ -7,6 +7,7 @@ import { invokeCampaign, SessionExpiredError } from "@/lib/campaignInvoke";
 import { useAdmin } from "@/hooks/use-admin";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import FallShowcaseCampaigns from "@/components/FallShowcaseCampaigns";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
@@ -290,6 +291,8 @@ const Campaigns = () => {
             View email deliverability
           </Button>
         </div>
+
+        <FallShowcaseCampaigns />
 
         {SEGMENTS.length === 0 && (
           <div className="rounded-2xl border border-border bg-card p-8 text-center">
