@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
+  BellRing,
   BookOpen,
   Clock3,
   FolderOpen,
+  Mail,
   Music2,
   Palette,
   Plus,
@@ -72,6 +74,11 @@ const copy = {
         answer: "All resources are provided on the Friday before the week we learn a particular song. Listen to the recordings or watch the videos if you have time (this is not necessary but it will help), consult the binder lyrics and the slides just to get familiar with the material. More importantly, the resources are there so you can practice after you have learned the song, with all of the instructions attached, and you can sing along with me or the opposite colour to start training your ear. Everything is optional, not necessary.",
       },
     ],
+    weeklyEmailsTitle: "Each week you will receive 2 emails from Club Choir:",
+    weeklyEmails: [
+      "Friday by 12pm: in this email you will get an update or reminders for the following week in Ailsa’s weekly message and announcements, a description of the new song, links to the video we recorded together, and a link to the resource page with the new resources, including binder lyrics, slides, audio and video recordings.",
+      "On the day of choir, you will receive an email in the morning with general reminders that choir is tonight, and if there are any special messages, you will get them the morning of choir.",
+    ],
     resources: "Open Song Resources",
   },
   fr: {
@@ -128,6 +135,11 @@ const copy = {
         question: "Comment devrais-je utiliser les ressources ?",
         answer: "Toutes les ressources sont fournies le vendredi précédant la semaine où nous apprenons une chanson. Écoutez les enregistrements ou regardez les vidéos si vous en avez le temps (ce n’est pas nécessaire, mais cela vous aidera), et consultez les paroles du classeur et les diapositives simplement pour vous familiariser avec le matériel. Surtout, les ressources sont là pour vous permettre de pratiquer après avoir appris la chanson, avec toutes les indications, et de chanter avec moi ou avec la couleur opposée pour commencer à développer votre oreille. Tout est facultatif, rien n’est obligatoire.",
       },
+    ],
+    weeklyEmailsTitle: "Chaque semaine, vous recevrez 2 courriels de Club Choir :",
+    weeklyEmails: [
+      "Vendredi avant 12 h : dans ce courriel, vous recevrez une mise à jour ou des rappels pour la semaine suivante dans le message hebdomadaire et les annonces d’Ailsa, une description de la nouvelle chanson, des liens vers la vidéo que nous avons enregistrée ensemble, et un lien vers la page de ressources contenant les nouvelles ressources, dont les paroles du classeur, les diapositives et les enregistrements audio et vidéo.",
+      "Le jour de la chorale, vous recevrez un courriel le matin avec des rappels généraux vous indiquant que la chorale a lieu ce soir; s’il y a des messages spéciaux, vous les recevrez le matin de la chorale.",
     ],
     resources: "Ouvrir les ressources chansons",
   },
@@ -312,6 +324,34 @@ const HowWeLearn = () => {
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-light text-primary">
+                  <Mail className="h-5 w-5" />
+                </span>
+                <h3 className="pt-1 font-heading text-lg font-bold leading-snug text-foreground sm:text-xl">
+                  {c.weeklyEmailsTitle}
+                </h3>
+              </div>
+              <ul className="mt-5 grid gap-4">
+                {c.weeklyEmails.map((email, index) => {
+                  const Icon = index === 0 ? Mail : BellRing;
+                  return (
+                    <li
+                      key={email}
+                      className={`flex items-start gap-4 rounded-2xl border p-5 ${
+                        index === 0 ? "border-powder-blue/60 bg-powder-blue-light" : "border-pink/25 bg-pink-light"
+                      }`}
+                    >
+                      <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${index === 0 ? "bg-powder-blue" : "bg-pink text-pink-foreground"}`}>
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <p className="leading-relaxed text-foreground">{email}</p>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
             <div className="mt-7 text-center">
               <Link
