@@ -39,8 +39,8 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
   // Consolidated "My Choir" dropdown for member-only day-to-day items
   const myChoirChildren = [
     { label: t("nav.weeklyMessage"), path: "/this-week" },
-    { label: t("nav.songs.fall2026"), path: "/resources" },
     { label: t("nav.howWeLearn"), path: "/how-we-learn" },
+    { label: t("nav.songs.fall2026"), path: "/resources" },
     { label: "Montreal", path: "/schedule/montreal" },
     { label: "Hudson", path: "/schedule/hudson" },
     { label: "Saint-Hubert", path: "/schedule/saint-hubert" },
