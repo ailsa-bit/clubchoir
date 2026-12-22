@@ -56,6 +56,7 @@ const copy = {
       { term: "Warm-up", definition: "a few gentle voice and body exercises that help us get ready to sing with more ease." },
     ],
     coloursTitle: "THE CLUB CHOIR COLOURS",
+    coloursIntro: "During our first 10 weeks, we learn our songs from slides on a screen at the front of the room so we can keep our heads up instead of looking down at our binders — and you’ll still have lyric sheets handy for making notes.",
     groupColours: "Blue and Pink are your group colours. They are not defined by range. You’re not Blue because you sing high or Pink because you sing low. Every arrangement can be sung by every voice, male and female.",
     yellow: "Yellow: everyone sings together in unison, same notes, same words.",
     orange: "Orange: one colour sings the melody, the other side sings the harmony.",
@@ -126,6 +127,7 @@ const copy = {
       { term: "Échauffement", definition: "quelques exercices doux pour la voix et le corps qui nous aident à nous préparer à chanter avec plus d’aisance." },
     ],
     coloursTitle: "LES COULEURS DE CLUB CHOIR",
+    coloursIntro: "Pendant nos 10 premières semaines, nous apprenons nos chansons à l’aide de diapositives affichées sur un écran à l’avant de la salle afin de garder la tête haute au lieu de regarder nos classeurs — et vous aurez toujours des feuilles de paroles à portée de main pour prendre des notes.",
     groupColours: "Bleu et Rose sont les couleurs de vos groupes. Elles ne sont pas définies par la tessiture. Vous n’êtes pas Bleu parce que vous chantez aigu ni Rose parce que vous chantez grave. Chaque arrangement peut être chanté par toutes les voix, masculines et féminines.",
     yellow: "Jaune : tout le monde chante ensemble à l’unisson, mêmes notes, mêmes paroles.",
     orange: "Orange : une couleur chante la mélodie, l’autre côté chante l’harmonie.",
@@ -307,6 +309,9 @@ const HowWeLearn = () => {
             <div id="four-colours" className="scroll-mt-24">
               <SectionHeading number="03" title={c.coloursTitle} icon={<Palette className="h-5 w-5" />} />
             </div>
+            <p className="-mt-2 mb-5 leading-relaxed text-muted-foreground">
+              {c.coloursIntro}
+            </p>
             <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
               <div className="grid grid-cols-2">
                 <div className="bg-powder-blue-light px-5 py-5 text-center sm:px-8">
