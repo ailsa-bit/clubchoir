@@ -45,8 +45,20 @@ describe("Tra-la-la blog", () => {
     localStorage.removeItem("clubchoir-lang");
   });
 
-  it("loads no posts before the reviewed drafts are approved", () => {
-    expect(blogPosts).toHaveLength(0);
+  it("loads Ailsa's first approved post exactly in its original language", () => {
+    expect(blogPosts).toHaveLength(1);
+    expect(blogPosts[0].question.en).toBe("Why do I remember lyrics from songs I learned 40 years ago but not where I put my keys?");
+    expect(blogPosts[0].question.fr).toBe(blogPosts[0].question.en);
+    expect(blogPosts[0].inShort.en).toBe("because a song gives your brain a tune, a rhythm, a rhyme and a feeling to hang the words on, and you sang it a hundred times. Your keys got none of that. It isn’t a faulty memory. It’s a memory doing exactly what it was built to do.");
+    expect(blogPosts[0].openingParagraphs?.[0].en).toBe("It happens to me all the time. I can be driving along and a song from forty years ago comes on the radio, and every word is just there, waiting. Verse, chorus, the little bridge in the middle. And then I walk into the kitchen and stand there wondering what I came in for. If that sounds familiar, you are in very good company. There is a reason for it, and the reason is rather lovely.");
+    expect(blogPosts[0].sources).toHaveLength(5);
+  });
+
+  it("does not add a Sources section to a post without sources", () => {
+    renderTemplate({ ...fixture, sources: [] });
+
+    expect(screen.queryByRole("heading", { name: "Sources" })).not.toBeInTheDocument();
+    expect(document.querySelector("article footer")?.textContent?.trim()).toBe("Tra-la-la");
   });
 
   it("sorts post listings newest first without changing the source collection", () => {

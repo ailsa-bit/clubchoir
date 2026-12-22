@@ -182,3 +182,5 @@
 - [x] Replace the homepage welcome photo with a cropped DSC1164 concert image; verify English/French and phone layout in preview only.
 
 - [x] Redo the blog introduction as a short bilingual editorial note; remove sales wording and callout boxes, and verify desktop/phone in preview only.
+- [x] Load approved Post 1 exactly, including all five Sources and the “Tra-la-la” sign-off; support posts without a Sources section and verify in preview only.
+- [ ] Waiting on Ailsa: the exact texts for Posts 2 and 3 were not included; load them in order when supplied, with no Sources section on Post 2 and Sources retained on Post 3.

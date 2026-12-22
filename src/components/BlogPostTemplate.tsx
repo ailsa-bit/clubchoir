@@ -91,6 +91,14 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
             <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.inShort[language]}</p>
           </section>
 
+          {post.openingParagraphs && (
+            <div className="mb-10 max-w-prose space-y-5 text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">
+              {post.openingParagraphs.map((paragraph) => (
+                <p key={paragraph.en}>{paragraph[language]}</p>
+              ))}
+            </div>
+          )}
+
           <div className="space-y-10">
             {post.sections.map((section, index) => (
               <section key={section.heading.en} aria-labelledby={`post-section-${index}`}>
@@ -114,27 +122,37 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
             <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.tryThis[language]}</p>
           </section>
 
-          <section className="border-t border-border pt-8" aria-labelledby="post-sources">
-            <div className="mb-4 flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h2 id="post-sources" className="font-heading text-xl font-bold text-foreground">{text.sources}</h2>
-            </div>
-            <ul className="space-y-3">
-              {post.sources.map((source) => (
-                <li key={source.url}>
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-start gap-2 font-medium text-primary hover:underline"
-                  >
-                    <span>{source.title[language]}</span>
-                    <ExternalLink className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {post.sources.length > 0 && (
+            <section className="border-t border-border pt-8" aria-labelledby="post-sources">
+              <div className="mb-4 flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
+                <h2 id="post-sources" className="font-heading text-xl font-bold text-foreground">{text.sources}</h2>
+              </div>
+              <ul className="space-y-5">
+                {post.sources.map((source) => (
+                  <li key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-start gap-2 font-medium text-primary hover:underline"
+                    >
+                      <span>{source.title[language]}</span>
+                      <ExternalLink className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 block break-all text-sm leading-6 text-muted-foreground hover:underline"
+                    >
+                      {source.url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <footer className="mt-10 rounded-3xl bg-pink-light/45 px-6 py-8 text-center">
             <Music2 className="mx-auto mb-3 h-6 w-6 text-primary" aria-hidden="true" />
