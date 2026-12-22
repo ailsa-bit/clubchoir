@@ -46,7 +46,7 @@ describe("Tra-la-la blog", () => {
   });
 
   it("loads Ailsa's approved posts exactly in their original language", () => {
-    expect(blogPosts).toHaveLength(2);
+    expect(blogPosts).toHaveLength(3);
     expect(blogPosts[0].question.en).toBe("Why do I remember lyrics from songs I learned 40 years ago but not where I put my keys?");
     expect(blogPosts[0].question.fr).toBe(blogPosts[0].question.en);
     expect(blogPosts[0].inShort?.en).toBe("because a song gives your brain a tune, a rhythm, a rhyme and a feeling to hang the words on, and you sang it a hundred times. Your keys got none of that. It isn’t a faulty memory. It’s a memory doing exactly what it was built to do.");
@@ -57,6 +57,11 @@ describe("Tra-la-la blog", () => {
     expect(blogPosts[1].inShort).toBeUndefined();
     expect(blogPosts[1].tryThis).toBeUndefined();
     expect(blogPosts[1].sources).toHaveLength(0);
+    expect(blogPosts[2].question.en).toBe("The songs that remember for us");
+    expect(blogPosts[2].question.fr).toBe("The songs that remember for us");
+    expect(blogPosts[2].openingParagraphs?.[1].en).toBe("I am Māori, and in my culture, that idea is very old. Long before anything was written down, our history travelled in song. The songs carried the names, the places, the love stories and the losses. If you wanted to know where you came from, you listened, and then you sang it back.");
+    expect(blogPosts[2].sections.at(-1)?.paragraphs).toHaveLength(2);
+    expect(blogPosts[2].sources).toHaveLength(5);
   });
 
   it("does not add research sections to a personal essay", () => {

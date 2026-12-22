@@ -158,6 +158,80 @@ export const blogPosts: BlogPost[] = [
     ],
     sources: [],
   },
+  {
+    slug: "the-songs-that-remember-for-us",
+    publishedAt: "2026-12-22",
+    theme: { en: "Culture", fr: "Culture" },
+    question: original("The songs that remember for us"),
+    summary: original("A song is a way of remembering, and remembering together is what makes a choir a community."),
+    metaDescription: original("A song is a way of remembering, and remembering together is what makes a choir a community."),
+    openingParagraphs: [
+      original("Every choir I have ever stood in front of has taught me the same thing: a song is never just a song. It is a memory with a tune attached. The moment we sing something together, it stops belonging to the page and starts belonging to us."),
+      original("I am Māori, and in my culture, that idea is very old. Long before anything was written down, our history travelled in song. The songs carried the names, the places, the love stories and the losses. If you wanted to know where you came from, you listened, and then you sang it back."),
+    ],
+    sections: [
+      {
+        heading: original("A song is a library"),
+        paragraphs: [
+          original("In te reo Māori, a song is a waiata. And waiata have always done far more than entertain. Te Ara, the Encyclopedia of New Zealand, puts it plainly: waiata have always played a vital part in Māori life, recording the deeds of ancestors, lamenting losses, calling to a lover, or marking the birth of an important child."),
+          original("A waiata could mark a birth or a death, support a formal speech, urge people to take up a cause, or mourn a loss. Waiata recorded a tribe’s past by naming ancestors, events and places, and they were even used to settle historical debates. If two people disagreed about what happened, the song was the record."),
+          original("That is a different way of thinking about a song. Not something you perform and put away, but something you keep, the way you would keep a family photo album or a box of letters."),
+        ],
+      },
+      {
+        heading: original("Whakapapa, sung"),
+        paragraphs: [
+          original("At the heart of all of this is whakapapa, genealogy, the lines of descent that link people to their ancestors, to each other, and to the land. Whakapapa is how you know who you are and where you stand. And for a long time, the way children learned it was through song."),
+          original("There is a kind of waiata called oriori, lullabies composed for children, which were used as part of their early education. Imagine that: your family tree, sung to you before you could read, so that by the time you were old enough to join in, the names were already in your mouth."),
+          original("People trained to hold this knowledge could carry an astonishing amount of it. Te Ara tells of one person who dictated 341 waiata and prayers from memory, and of Tamarau Waiari, who recited 1,400 names in a dense genealogy before a Native Land Court hearing in the 1890s. No notebooks. Just memory, and a song to hold it in."),
+        ],
+      },
+      {
+        heading: original("Still being sung"),
+        paragraphs: [
+          original("These are not museum pieces. Traditional waiata are still sung on marae and at gatherings today, and new waiata are still being written about the concerns of today."),
+          original("In the early twentieth century, Sir Āpirana Ngata spent forty years collecting and recording hundreds of songs and chants from iwi across Aotearoa. They became Ngā Mōteatea, four volumes that Auckland University Press calls the largest and most comprehensive collection of Māori waiata. A national treasure, and a rescue: many of those songs would have been lost with the elders who carried them."),
+          original("And at Te Papa, the Taikura Kapa Haka festival gathers hundreds of kaumātua, elders, to sing waiata, some of them more than 120 years old, passed from voice to voice. As the kaumātua there remind us, culture is not inherited; it is practised, lived, and shared."),
+        ],
+      },
+      {
+        heading: original("What that means in our choir room"),
+        paragraphs: [
+          original("I think about that every week when I stand in front of our choir. We are not trying to be perfect. We are doing what people have always done with songs: learning them together, getting them a little wrong, then a little righter, until one evening they belong to all of us."),
+          original("Every song we learn becomes a small piece of our shared history. Weeks from now, somebody will hum it in the car and be straight back in that room. That is the whole point. A song is a way of remembering, and remembering together is what makes a choir a community."),
+        ],
+      },
+      {
+        heading: original("Try this at home"),
+        paragraphs: [
+          original("Think of a song somebody sang to you when you were small. Sing one line of it out loud, even if it is wobbly. Then, if you can, ask someone older in your family for a song from their childhood. Write down one line of it, just the way they sang it. That is how a song survives: one person remembering, and one person listening."),
+          original("We do not sing to be impressive. We sing so that the good things, and the people we love, stay with us a little longer. The songs remember, and when we sing them, so do we."),
+        ],
+      },
+    ],
+    sources: [
+      {
+        title: original("Rawinia Higgins and Arini Loader, “Traditional Māori songs – waiata tawhito,” Te Ara – the Encyclopedia of New Zealand, published 8 June 2017."),
+        url: "https://teara.govt.nz/en/traditional-maori-songs-waiata-tawhito",
+      },
+      {
+        title: original("“Whakapapa – genealogy,” Te Ara – the Encyclopedia of New Zealand."),
+        url: "https://teara.govt.nz/en/whakapapa-genealogy/print",
+      },
+      {
+        title: original("“Māori Oral Tradition,” introduction, Auckland University Press."),
+        url: "https://aucklanduniversitypress.co.nz/content/9781869408619.pdf",
+      },
+      {
+        title: original("“Ngā Mōteatea: The Songs – Complete Set,” Auckland University Press."),
+        url: "https://aucklanduniversitypress.co.nz/nga-moteatea-the-songs-complete-set/",
+      },
+      {
+        title: original("“Te Papa celebrates Matariki and 20 years of Taikura Kapa Haka,” Museum of New Zealand Te Papa Tongarewa."),
+        url: "https://www.tepapa.govt.nz/about/press-and-media/press-releases/2026-media-releases/te-papa-celebrates-matariki-and-20-years-of-taikura-kapa-haka",
+      },
+    ],
+  },
 ];
 
 export function getBlogPostsNewestFirst(posts: readonly BlogPost[] = blogPosts): BlogPost[] {
