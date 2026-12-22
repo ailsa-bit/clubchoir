@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { format, parseISO, isThisWeek, isPast } from "date-fns";
 import AdminScheduleUpload from "@/components/AdminScheduleUpload";
 import { Helmet } from "react-helmet-async";
-import { CURRENT_SESSION, CURRENT_SESSION_NAME, CURRENT_SESSION_RESOURCES_PATH, MONTREAL_SCHEDULE_NOTE, songWeekForTitle } from "@/data/currentSession";
+import { CURRENT_SESSION, CURRENT_SESSION_NAME, CURRENT_SESSION_RESOURCES_PATH, MONTREAL_SCHEDULE_NOTE, sessionSongForTitle } from "@/data/currentSession";
 import { showMontrealClosureBefore } from "@/lib/location-schedule";
 
 interface SessionRow {
@@ -30,7 +30,7 @@ interface LocationMeta {
 }
 
 const locationMeta: Record<string, LocationMeta> = {
-  "Montreal": { dot: "bg-pink", bg: "bg-pink-light border-pink/20", venue: "Kensington Presbyterian Church", day: "Monday", time: "7:00–8:30 PM", address: "6225 Ave. Godfrey, Montréal (rehearsals in Kensington Hall, showcase in Knox Hall)", notice: { en: MONTREAL_SCHEDULE_NOTE, fr: "Montréal : la semaine 1 est le lundi 8 février (California Dreamin). Il n’y a pas de répétition le lundi 29 mars (Kensington est fermé le lundi de Pâques), et la semaine 8 est le lundi 5 avril (chanson française). La semaine 14 est le spectacle du lundi 17 mai à Knox Hall." } },
+  "Montreal": { dot: "bg-pink", bg: "bg-pink-light border-pink/20", venue: "Kensington Presbyterian Church", day: "Monday", time: "7:00–8:30 PM", address: "6225 Ave. Godfrey, Montréal (rehearsals in Kensington Hall, showcase in Knox Hall)", notice: { en: MONTREAL_SCHEDULE_NOTE, fr: "Montréal : la semaine 1 est le lundi 8 février (California Dreamin). Il n’y a pas de répétition le lundi 29 mars (Kensington est fermé le lundi de Pâques). La semaine 8 est le lundi 5 avril : Pour un instant (Harmonium). La semaine 14 est le spectacle du lundi 17 mai à Knox Hall." } },
   "Hudson": { dot: "bg-orange", bg: "bg-orange-light border-orange/20", venue: "Hudson Legion", day: "Tuesday", time: "7:00–8:30 PM", address: "56 Beach Road, Hudson" },
   "Saint-Hubert": { dot: "bg-lime", bg: "bg-lime-light border-lime/20", venue: "St-Gabriel Catholic Church", day: "Wednesday", time: "7:00–8:30 PM", address: "5070 Rue Gilbert, Saint-Hubert" },
   "Pointe-Claire": { dot: "bg-purple", bg: "bg-purple-light border-purple/20", venue: "Valois United Church", day: "Thursday", time: "7:00–8:30 PM", address: "70 Av. Belmont, Pointe-Claire" },
@@ -203,6 +203,9 @@ const LocationSchedule = () => {
               const date = parseISO(s.session_date);
               const isCurrentWeek = isThisWeek(date, { weekStartsOn: 1 });
               const past = isPast(date) && !isCurrentWeek;
+              const cleanTitle = s.activity.replace(/^\d+-/, "").trim();
+              const sessionSong = type === "song" ? sessionSongForTitle(cleanTitle) : null;
+              const displayArtist = s.artist ?? sessionSong?.artist;
 
               return (
                 <Fragment key={s.id}>
@@ -249,28 +252,23 @@ const LocationSchedule = () => {
                     </div>
                     <p className="font-heading font-bold text-foreground text-sm mt-0.5">
                       {type === "song" ? (
-                        (() => {
-                          const cleanTitle = s.activity.replace(/^\d+-/, "").trim();
-                          const songWeek = songWeekForTitle(cleanTitle);
-                          if (!songWeek) return cleanTitle;
-                          return (
-                            <Link
-                              to={`${CURRENT_SESSION_RESOURCES_PATH}?week=${songWeek}`}
-                              className="hover:underline text-primary"
-                            >
-                              {cleanTitle}
-                              <Music className="w-3 h-3 inline ml-1 opacity-60" />
-                            </Link>
-                          );
-                        })()
+                        sessionSong ? (
+                          <Link
+                            to={`${CURRENT_SESSION_RESOURCES_PATH}?week=${sessionSong.week}`}
+                            className="hover:underline text-primary"
+                          >
+                            {sessionSong.title}
+                            <Music className="w-3 h-3 inline ml-1 opacity-60" />
+                          </Link>
+                        ) : cleanTitle
                       ) : (
                         s.location === "Montreal" && type === "show"
                           ? language === "fr" ? "Semaine du spectacle — Knox Hall" : "Showcase week — Knox Hall"
                           : s.activity
                       )}
                     </p>
-                    {s.artist && type !== "off" && (
-                      <p className="text-xs text-muted-foreground mt-0.5">{s.artist}</p>
+                    {displayArtist && type !== "off" && (
+                      <p className="text-xs text-muted-foreground mt-0.5">{displayArtist}</p>
                     )}
                   </div>
                   <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full whitespace-nowrap ${

@@ -158,3 +158,9 @@
 ## How we learn member page
 - [x] Add the supplied bilingual rehearsal guide to the signed-in My Choir navigation only, with Blue and Pink group styling.
 - [x] Verify the full page and the Members Only gate for signed-out direct visits in preview; do not publish.
+
+## Winter/Spring French song
+- [x] Show Pour un instant (Harmonium) in the member schedule, song list and resources without changing shared live schedule rows before approval.
+- [x] Keep Pour un instant seventh in learning order (Week 7; Montreal Week 8) and leave the separate showcase running order unchanged.
+- [x] Search all site content and verify all four choir schedules and resources in preview; do not publish or deploy.
+- [ ] Waiting on Ailsa’s approval: replace the four stored schedule placeholders and remove the temporary preview mapping before publishing.

@@ -30,15 +30,24 @@ export const SESSION_SONGS: { week: number; title: string; artist: string | null
   { week: 4, title: "Through Glass", artist: "Stone Sour" },
   { week: 5, title: "The Door", artist: "Teddy Swims" },
   { week: 6, title: "Love Is a Battlefield", artist: "Pat Benatar" },
-  { week: 7, title: "French song (to be determined)", artist: null },
+  { week: 7, title: "Pour un instant", artist: "Harmonium" },
   { week: 8, title: "California Dreamin", artist: "The Mamas and The Papas" },
   { week: 9, title: "High and Dry", artist: "Radiohead" },
   { week: 10, title: "Jolene", artist: "Dolly Parton" },
 ];
 
 export const MONTREAL_SCHEDULE_NOTE =
-  "Montreal: Week 1 is Monday, February 8 (California Dreamin). There is no rehearsal on Monday, March 29 (Kensington is closed Easter Monday), and Week 8 is Monday, April 5 (French song). Week 14 is the showcase on Monday, May 17 at Knox Hall.";
+  "Montreal: Week 1 is Monday, February 8 (California Dreamin). There is no rehearsal on Monday, March 29 (Kensington is closed Easter Monday). Week 8 is Monday, April 5: Pour un instant (Harmonium). Week 14 is the showcase on Monday, May 17 at Knox Hall.";
+
+/** Match the stored placeholder too, so preview can show the chosen song before the shared live rows change. */
+export const sessionSongForTitle = (title: string) => {
+  const normalized = title.trim().toLowerCase();
+  if (normalized === "french song (to be determined)" || normalized === "french song (to be decided)") {
+    return SESSION_SONGS.find((song) => song.week === 7) ?? null;
+  }
+  return SESSION_SONGS.find((song) => song.title.toLowerCase() === normalized) ?? null;
+};
 
 /** Resource week for a song title on the schedule, if it is one of this session's songs. */
 export const songWeekForTitle = (title: string): number | null =>
-  SESSION_SONGS.find((s) => s.title.toLowerCase() === title.trim().toLowerCase())?.week ?? null;
+  sessionSongForTitle(title)?.week ?? null;
