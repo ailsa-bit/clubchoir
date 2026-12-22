@@ -25,7 +25,7 @@ const copy = {
     emptyBody: "Ailsa’s first weekly note will appear here soon.",
     readPost: "Read post",
     photoEssay: "Singing, together",
-    concertCaption: "Club Choir Pointe-Claire singing in concert at Valois United Church.",
+    concertCaption: "Club Choir singing together in concert, led by Ailsa with piano accompaniment.",
   },
   fr: {
     metaTitle: "Tra-la-la | Le blogue hebdomadaire d’Ailsa — Club Choir",
@@ -46,11 +46,11 @@ const copy = {
     emptyBody: "Le premier mot hebdomadaire d’Ailsa paraîtra ici bientôt.",
     readPost: "Lire l’article",
     photoEssay: "Chanter ensemble",
-    concertCaption: "Club Choir Pointe-Claire chantant en concert à l’église Valois United.",
+    concertCaption: "Club Choir chantant ensemble en concert, dirigé par Ailsa avec accompagnement au piano.",
   },
 };
 
-const concertPhoto = choirPhotos.find((photo) => photo.id === "ptc-formation");
+const concertPhoto = choirPhotos.find((photo) => photo.id === "concert-full-choir");
 
 const BlogHome = () => {
   const { language } = useLanguage();
@@ -131,7 +131,7 @@ const BlogHome = () => {
                 src={concertPhoto.wide}
                 alt={concertPhoto.alt[language]}
                 width={1600}
-                height={942}
+                height={833}
                 loading="lazy"
                 className="h-auto w-full rounded-md"
               />

@@ -30,6 +30,18 @@ import ptc2Wide from "./ptc2-concert-wide.webp";
 import ptc2Tile from "./ptc2-concert-tile.webp";
 import ptc3Wide from "./ptc3-concert-wide.webp";
 import ptc3Tile from "./ptc3-concert-tile.webp";
+import concertAilsaCloseupWide from "./concert-ailsa-closeup-wide.webp.asset.json";
+import concertAilsaCloseupTile from "./concert-ailsa-closeup-tile.webp.asset.json";
+import concertAudienceViewWide from "./concert-audience-view-wide.webp.asset.json";
+import concertAudienceViewTile from "./concert-audience-view-tile.webp.asset.json";
+import concertSingersCloseWide from "./concert-singers-close-wide.webp.asset.json";
+import concertSingersCloseTile from "./concert-singers-close-tile.webp.asset.json";
+import concertAilsaConductingWide from "./concert-ailsa-conducting-wide.webp.asset.json";
+import concertAilsaConductingTile from "./concert-ailsa-conducting-tile.webp.asset.json";
+import concertOrganViewWide from "./concert-organ-view-wide.webp.asset.json";
+import concertOrganViewTile from "./concert-organ-view-tile.webp.asset.json";
+import concertFullChoirWide from "./concert-full-choir-wide.webp.asset.json";
+import concertFullChoirTile from "./concert-full-choir-tile.webp.asset.json";
 
 export interface ChoirPhoto {
   id: string;
@@ -41,6 +53,66 @@ export interface ChoirPhoto {
 }
 
 export const choirPhotos: ChoirPhoto[] = [
+  {
+    id: "concert-ailsa-closeup",
+    wide: concertAilsaCloseupWide.url,
+    tile: concertAilsaCloseupTile.url,
+    alt: {
+      en: "Ailsa conducting Club Choir during a concert",
+      fr: "Ailsa dirigeant Club Choir pendant un concert",
+    },
+    tags: ["performance", "atmosphere"],
+  },
+  {
+    id: "concert-audience-view",
+    wide: concertAudienceViewWide.url,
+    tile: concertAudienceViewTile.url,
+    alt: {
+      en: "Club Choir singing in a church concert, viewed from the audience with Ailsa conducting",
+      fr: "Club Choir chantant pendant un concert à l’église, vu depuis le public avec Ailsa qui dirige",
+    },
+    tags: ["performance", "group", "atmosphere"],
+  },
+  {
+    id: "concert-singers-close",
+    wide: concertSingersCloseWide.url,
+    tile: concertSingersCloseTile.url,
+    alt: {
+      en: "Club Choir singers holding their songbooks during a concert",
+      fr: "Choristes de Club Choir tenant leurs cahiers de chansons pendant un concert",
+    },
+    tags: ["performance", "group"],
+  },
+  {
+    id: "concert-ailsa-conducting",
+    wide: concertAilsaConductingWide.url,
+    tile: concertAilsaConductingTile.url,
+    alt: {
+      en: "Ailsa conducting with Club Choir singers behind her during a concert",
+      fr: "Ailsa dirigeant avec les choristes de Club Choir derrière elle pendant un concert",
+    },
+    tags: ["performance", "atmosphere"],
+  },
+  {
+    id: "concert-organ-view",
+    wide: concertOrganViewWide.url,
+    tile: concertOrganViewTile.url,
+    alt: {
+      en: "Club Choir singers facing Ailsa beneath the church organ pipes during a concert",
+      fr: "Choristes de Club Choir face à Ailsa sous les tuyaux d’orgue de l’église pendant un concert",
+    },
+    tags: ["performance", "group", "atmosphere"],
+  },
+  {
+    id: "concert-full-choir",
+    wide: concertFullChoirWide.url,
+    tile: concertFullChoirTile.url,
+    alt: {
+      en: "Club Choir performing together with Ailsa conducting and a pianist accompanying the choir",
+      fr: "Club Choir chantant ensemble avec Ailsa qui dirige et un pianiste accompagnant la chorale",
+    },
+    tags: ["performance", "group"],
+  },
   {
     id: "pub-conducting",
     wide: p1Wide,
