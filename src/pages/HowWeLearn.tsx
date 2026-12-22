@@ -24,7 +24,7 @@ const copy = {
     description: "A members-only guide to weekly rehearsals, choir vocabulary, group colours and practice resources.",
     back: "Back to My Choir",
     weeklyTitle: "HOW DOES EACH WEEK WORK?",
-    weeklyHours: "We start each week at 7pm. Unless there are extenuating circumstances, we start on time each week. We end at 8:30.",
+    weeklyHours: "We sing from 7:00 to 8:30 PM each week, and unless something unexpected comes up, we start right on time.",
     weekly: [
       "Warm up, 5 minutes",
       "Review the song from the week before, 10 minutes",
@@ -87,7 +87,7 @@ const copy = {
     description: "Un guide réservé aux membres sur les répétitions, le vocabulaire de chorale, les couleurs des groupes et les ressources de pratique.",
     back: "Retour à Ma chorale",
     weeklyTitle: "COMMENT FONCTIONNE CHAQUE SEMAINE ?",
-    weeklyHours: "Nous commençons chaque semaine à 19 h. Sauf circonstances exceptionnelles, nous commençons à l’heure chaque semaine. Nous terminons à 20 h 30.",
+    weeklyHours: "Nous chantons de 19 h à 20 h 30 chaque semaine et, sauf imprévu, nous commençons pile à l’heure.",
     weekly: [
       "Échauffement, 5 minutes",
       "Révision de la chanson de la semaine précédente, 10 minutes",
@@ -219,7 +219,7 @@ const HowWeLearn = () => {
             <div id="weekly-routine">
               <SectionHeading number="01" title={c.weeklyTitle} icon={<Clock3 className="h-5 w-5" />} />
             </div>
-            <p className="mb-4 rounded-2xl border border-border bg-card p-4 font-semibold leading-relaxed text-foreground shadow-sm sm:p-5">
+            <p className="-mt-2 mb-5 leading-relaxed text-muted-foreground">
               {c.weeklyHours}
             </p>
             <ul className="grid gap-3">
