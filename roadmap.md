@@ -169,3 +169,5 @@
 - [x] Build the bilingual public blog home, Ailsa's introduction and public navigation, with no posts loaded.
 - [x] Add the newest-first post list and reusable question-led, research-sourced article template.
 - [x] Verify public access, English/French, mobile layout and metadata in preview only; do not publish until Ailsa approves.
+- [x] Refine reading comfort with short introduction sections, spacious type and light music icons.
+- [x] Close every future post with exactly “Tra-la-la”; verified English/French and phone layouts in preview only.

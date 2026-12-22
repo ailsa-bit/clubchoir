@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CalendarDays, Music2, NotebookPen } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Guitar, Mic2, Music2, NotebookPen } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -80,9 +80,20 @@ const BlogHome = () => {
             <h1 className="font-heading text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
               Tra-la-la
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl md:leading-9">
               {text.subtitle}
             </p>
+            <div className="mt-6 flex items-center justify-center gap-3" aria-hidden="true">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aqua-light">
+                <Guitar className="h-5 w-5 text-secondary" />
+              </span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pink-light">
+                <Music2 className="h-5 w-5 text-primary" />
+              </span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lime-light">
+                <Mic2 className="h-5 w-5 text-foreground" />
+              </span>
+            </div>
             <Link
               to="/tra-la-la/about"
               className="mt-7 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 sm:text-base"
@@ -107,7 +118,7 @@ const BlogHome = () => {
                 <NotebookPen className="h-7 w-7 text-primary" aria-hidden="true" />
               </div>
               <h3 className="font-heading text-2xl font-bold text-foreground">{text.emptyTitle}</h3>
-              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-muted-foreground">{text.emptyBody}</p>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-8 text-muted-foreground md:text-lg md:leading-8">{text.emptyBody}</p>
               <Link
                 to="/tra-la-la/about"
                 className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
@@ -134,7 +145,7 @@ const BlogHome = () => {
                       {post.question[language]}
                     </Link>
                   </h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{post.summary[language]}</p>
+                  <p className="mt-4 max-w-prose text-base leading-8 text-foreground/80 md:text-lg md:leading-8">{post.summary[language]}</p>
                   <Link to={`/tra-la-la/${post.slug}`} className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
                     {text.readPost}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

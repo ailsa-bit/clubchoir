@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CalendarDays, ExternalLink, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CalendarDays, ExternalLink, Guitar, Lightbulb, Music2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -11,7 +11,7 @@ const labels = {
     inShort: "In short",
     tryThis: "Try this",
     sources: "Sources",
-    signOff: "Keep singing :)",
+    signOff: "Tra-la-la",
   },
   fr: {
     back: "Retour à Tra-la-la",
@@ -19,7 +19,7 @@ const labels = {
     inShort: "En bref",
     tryThis: "À essayer",
     sources: "Sources",
-    signOff: "Continuez de chanter :)",
+    signOff: "Tra-la-la",
   },
 };
 
@@ -60,6 +60,14 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
 
         <article>
           <header className="mb-9">
+            <div className="mb-6 flex items-center gap-3" aria-hidden="true">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pink-light">
+                <Music2 className="h-5 w-5 text-primary" />
+              </span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aqua-light">
+                <Guitar className="h-5 w-5 text-secondary" />
+              </span>
+            </div>
             <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="rounded-full bg-aqua-light px-3 py-1 text-xs font-bold uppercase tracking-wide text-foreground">
                 {post.theme[language]}
@@ -80,7 +88,7 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
               <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />
               <h2 id="in-short" className="font-heading text-xl font-bold text-foreground">{text.inShort}</h2>
             </div>
-            <p className="text-lg leading-relaxed text-foreground/85">{post.inShort[language]}</p>
+            <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.inShort[language]}</p>
           </section>
 
           <div className="space-y-10">
@@ -89,7 +97,7 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
                 <h2 id={`post-section-${index}`} className="mb-4 font-heading text-2xl font-bold leading-snug text-foreground md:text-3xl">
                   {section.heading[language]}
                 </h2>
-                <div className="space-y-4 text-lg leading-relaxed text-foreground/85">
+                <div className="max-w-prose space-y-5 text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph.en}>{paragraph[language]}</p>
                   ))}
@@ -103,7 +111,7 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
               <Lightbulb className="h-5 w-5 text-secondary" aria-hidden="true" />
               <h2 id="try-this" className="font-heading text-xl font-bold text-foreground">{text.tryThis}</h2>
             </div>
-            <p className="text-lg leading-relaxed text-foreground/85">{post.tryThis[language]}</p>
+            <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.tryThis[language]}</p>
           </section>
 
           <section className="border-t border-border pt-8" aria-labelledby="post-sources">
@@ -128,9 +136,9 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
             </ul>
           </section>
 
-          <footer className="mt-10 rounded-3xl bg-muted px-6 py-8 text-center">
+          <footer className="mt-10 rounded-3xl bg-pink-light/45 px-6 py-8 text-center">
+            <Music2 className="mx-auto mb-3 h-6 w-6 text-primary" aria-hidden="true" />
             <p className="font-heading text-2xl font-bold text-foreground">{text.signOff}</p>
-            <p className="mt-2 font-heading text-lg font-semibold text-primary">Tra-la-la, Ailsa</p>
           </footer>
         </article>
       </div>

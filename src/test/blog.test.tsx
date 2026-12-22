@@ -40,7 +40,10 @@ const fixture: BlogPost = {
 };
 
 describe("Tra-la-la blog", () => {
-  beforeEach(() => pageMetaMock.mockClear());
+  beforeEach(() => {
+    pageMetaMock.mockClear();
+    localStorage.removeItem("clubchoir-lang");
+  });
 
   it("loads no posts before the reviewed drafts are approved", () => {
     expect(blogPosts).toHaveLength(0);
@@ -64,7 +67,16 @@ describe("Tra-la-la blog", () => {
     expect(screen.getByRole("heading", { name: "Try this" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Sources" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Research study" })).toHaveAttribute("href", "https://example.com/study");
-    expect(screen.getByText("Keep singing :)")).toBeInTheDocument();
+    expect(document.querySelector("article footer")?.textContent?.trim()).toBe("Tra-la-la");
+    expect(screen.queryByText(/Keep singing|Continuez de chanter/)).not.toBeInTheDocument();
+  });
+
+  it("uses the exact same Tra-la-la closing line in French", () => {
+    localStorage.setItem("clubchoir-lang", "fr");
+    renderTemplate(fixture);
+
+    expect(screen.getByRole("heading", { name: "En bref" })).toBeInTheDocument();
+    expect(document.querySelector("article footer")?.textContent?.trim()).toBe("Tra-la-la");
   });
 
   it("gives each article its own search description and public address", () => {
