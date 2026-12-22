@@ -102,6 +102,30 @@ const BlogHome = () => {
           </div>
         </header>
 
+        {concertPhoto && (
+          <section className="mt-10 md:mt-14" aria-labelledby="singing-together">
+            <div className="mb-6 flex items-center gap-4">
+              <Guitar className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.25} aria-hidden="true" />
+              <h2 id="singing-together" className="font-heading text-xl font-semibold text-foreground md:text-2xl">{text.photoEssay}</h2>
+              <span className="h-px flex-1 bg-border" aria-hidden="true" />
+            </div>
+
+            <figure>
+              <img
+                src={concertPhoto.wide}
+                alt={concertPhoto.alt[language]}
+                width={1600}
+                height={833}
+                loading="eager"
+                className="h-auto w-full rounded-md"
+              />
+              <figcaption className="mt-3 text-sm font-medium text-muted-foreground">
+                {text.concertCaption}
+              </figcaption>
+            </figure>
+          </section>
+        )}
+
         <article className="max-w-3xl border-b border-border py-10 sm:py-12 md:py-16" aria-label={text.introductionLabel}>
           <p className="font-heading text-2xl font-medium leading-relaxed text-foreground sm:text-3xl sm:leading-relaxed">
             {text.opening}
@@ -117,30 +141,6 @@ const BlogHome = () => {
             <Guitar className="h-14 w-14 shrink-0 text-muted-foreground sm:h-16 sm:w-16" strokeWidth={1} aria-hidden="true" />
           </footer>
         </article>
-
-        {concertPhoto && (
-          <section className="mt-14 md:mt-20" aria-labelledby="singing-together">
-            <div className="mb-6 flex items-center gap-4">
-              <Guitar className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.25} aria-hidden="true" />
-              <h2 id="singing-together" className="font-heading text-xl font-semibold text-foreground md:text-2xl">{text.photoEssay}</h2>
-              <span className="h-px flex-1 bg-border" aria-hidden="true" />
-            </div>
-
-            <figure>
-              <img
-                src={concertPhoto.wide}
-                alt={concertPhoto.alt[language]}
-                width={1600}
-                height={833}
-                loading="lazy"
-                className="h-auto w-full rounded-md"
-              />
-              <figcaption className="mt-3 text-sm font-medium text-muted-foreground">
-                {text.concertCaption}
-              </figcaption>
-            </figure>
-          </section>
-        )}
 
         <section className="mt-16 md:mt-24" aria-labelledby="latest-posts">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-5">
