@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BellRing,
   BookOpen,
+  CalendarDays,
   Clock3,
   FolderOpen,
   Mail,
@@ -26,10 +27,11 @@ const copy = {
     jumpLabel: "Jump to a section",
     jumpLinks: [
       { id: "weekly-routine", number: "01", label: "How does each week work?" },
-      { id: "rehearsal-words", number: "02", label: "Words you will hear in rehearsal" },
-      { id: "four-colours", number: "03", label: "The Club Choir colours" },
-      { id: "binder-marks", number: "04", label: "Binder Marks" },
-      { id: "practice-resources", number: "05", label: "Practice, binders and resources" },
+      { id: "session-overview", number: "02", label: "How does a 14-week session work?" },
+      { id: "rehearsal-words", number: "03", label: "Words you will hear in rehearsal" },
+      { id: "four-colours", number: "04", label: "The Club Choir colours" },
+      { id: "binder-marks", number: "05", label: "Binder Marks" },
+      { id: "practice-resources", number: "06", label: "Practice, binders and resources" },
     ],
     weeklyTitle: "HOW DOES EACH WEEK WORK?",
     weeklyHours: "We sing from 7:00 to 8:30 PM each week, and unless something unexpected comes up, we start right on time.",
@@ -40,6 +42,14 @@ const copy = {
       "Record ourselves singing, 10 minutes",
       "If we have extra time, we will review a song from a previous week, a song we might need to work on further.",
       "As the weeks go by we get better at learning our parts.",
+    ],
+    sessionTitle: "HOW DOES A 14-WEEK SESSION WORK?",
+    sessionWeeks: [
+      { label: "Weeks 1 to 10", description: "We learn a different song each week." },
+      { label: "Week 11 (review week 1)", description: "We review songs 1 to 5." },
+      { label: "Week 12 (review week 2)", description: "We review songs 6 to 10." },
+      { label: "Week 13 (review week 3)", description: "A full rehearsal of all songs." },
+      { label: "Week 14", description: "Dress rehearsal from 5:30 to 6:00 PM, then the Showcase at your location starting at 7pm for about an hour." },
     ],
     wordsTitle: "WORDS YOU WILL HEAR IN REHEARSAL",
     words: [
@@ -107,10 +117,11 @@ const copy = {
     jumpLabel: "Aller à une section",
     jumpLinks: [
       { id: "weekly-routine", number: "01", label: "Comment fonctionne chaque semaine ?" },
-      { id: "rehearsal-words", number: "02", label: "Les mots que vous entendrez aux répétitions" },
-      { id: "four-colours", number: "03", label: "Les couleurs de Club Choir" },
-      { id: "binder-marks", number: "04", label: "Repères dans le classeur" },
-      { id: "practice-resources", number: "05", label: "Pratique, classeurs et ressources" },
+      { id: "session-overview", number: "02", label: "Comment fonctionne une session de 14 semaines ?" },
+      { id: "rehearsal-words", number: "03", label: "Les mots que vous entendrez aux répétitions" },
+      { id: "four-colours", number: "04", label: "Les couleurs de Club Choir" },
+      { id: "binder-marks", number: "05", label: "Repères dans le classeur" },
+      { id: "practice-resources", number: "06", label: "Pratique, classeurs et ressources" },
     ],
     weeklyTitle: "COMMENT FONCTIONNE CHAQUE SEMAINE ?",
     weeklyHours: "Nous chantons de 19 h à 20 h 30 chaque semaine et, sauf imprévu, nous commençons pile à l’heure.",
@@ -121,6 +132,14 @@ const copy = {
       "Enregistrement de notre chant, 10 minutes",
       "Si nous avons du temps supplémentaire, nous réviserons une chanson d’une semaine précédente, une chanson que nous devrons peut-être travailler davantage.",
       "Au fil des semaines, nous apprenons de mieux en mieux nos parties.",
+    ],
+    sessionTitle: "COMMENT FONCTIONNE UNE SESSION DE 14 SEMAINES ?",
+    sessionWeeks: [
+      { label: "Semaines 1 à 10", description: "Nous apprenons une chanson différente chaque semaine." },
+      { label: "Semaine 11 (semaine de révision 1)", description: "Nous révisons les chansons 1 à 5." },
+      { label: "Semaine 12 (semaine de révision 2)", description: "Nous révisons les chansons 6 à 10." },
+      { label: "Semaine 13 (semaine de révision 3)", description: "Une répétition complète de toutes les chansons." },
+      { label: "Semaine 14", description: "Répétition générale de 17 h 30 à 18 h, puis le spectacle à votre lieu de chorale, à partir de 19 h, pendant environ une heure." },
     ],
     wordsTitle: "LES MOTS QUE VOUS ENTENDREZ AUX RÉPÉTITIONS",
     words: [
@@ -306,9 +325,23 @@ const HowWeLearn = () => {
             </ul>
           </section>
 
+          <section aria-labelledby="session-overview">
+            <div id="session-overview" className="scroll-mt-24">
+              <SectionHeading number="02" title={c.sessionTitle} icon={<CalendarDays className="h-5 w-5" />} />
+            </div>
+            <ol className="grid gap-3">
+              {c.sessionWeeks.map(({ label, description }, index) => (
+                <li key={label} className={`rounded-2xl border p-5 sm:p-6 ${index % 2 === 0 ? "border-powder-blue/60 bg-powder-blue-light" : "border-pink/25 bg-pink-light"}`}>
+                  <h3 className="mb-2 font-heading text-lg font-bold text-foreground">{label}</h3>
+                  <p className="leading-relaxed text-foreground">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           <section aria-labelledby="rehearsal-words">
             <div id="rehearsal-words" className="scroll-mt-24">
-              <SectionHeading number="02" title={c.wordsTitle} icon={<BookOpen className="h-5 w-5" />} />
+              <SectionHeading number="03" title={c.wordsTitle} icon={<BookOpen className="h-5 w-5" />} />
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {c.words.map(({ term, definition }, index) => (
@@ -327,7 +360,7 @@ const HowWeLearn = () => {
 
           <section aria-labelledby="four-colours">
             <div id="four-colours" className="scroll-mt-24">
-              <SectionHeading number="03" title={c.coloursTitle} icon={<Palette className="h-5 w-5" />} />
+              <SectionHeading number="04" title={c.coloursTitle} icon={<Palette className="h-5 w-5" />} />
             </div>
             <p className="-mt-2 mb-5 leading-relaxed text-muted-foreground">
               {c.coloursIntro}
@@ -381,7 +414,7 @@ const HowWeLearn = () => {
 
           <section aria-labelledby="binder-marks-heading">
             <div id="binder-marks" className="mb-5 scroll-mt-24">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-muted-foreground">04</p>
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-muted-foreground">05</p>
               <h2 id="binder-marks-heading" className="font-heading text-xl font-bold leading-tight text-foreground sm:text-2xl">
                 {c.binderMarksTitle}
               </h2>
@@ -403,7 +436,7 @@ const HowWeLearn = () => {
 
           <section aria-labelledby="practice-resources">
             <div id="practice-resources" className="scroll-mt-24">
-              <SectionHeading number="05" title={c.practiceTitle} icon={<FolderOpen className="h-5 w-5" />} />
+              <SectionHeading number="06" title={c.practiceTitle} icon={<FolderOpen className="h-5 w-5" />} />
             </div>
             <div className="space-y-4">
               {c.practice.map(({ question, answer }, index) => (
