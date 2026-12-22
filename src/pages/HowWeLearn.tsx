@@ -21,7 +21,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const copy = {
   en: {
-    title: "Club Choir: Your map to 10 songs in 10 weeks, and how we get to the showcase on week 14",
+    title: "Club Choir: Your map to the showcase on week 14, and the 10 songs in 10 weeks that get us there",
     description: "A members-only guide to weekly rehearsals, choir vocabulary, group colours and practice resources.",
     back: "Back to My Choir",
     jumpLabel: "Jump to a section",
@@ -111,7 +111,7 @@ const copy = {
     resources: "Open Song Resources",
   },
   fr: {
-    title: "Club Choir : votre parcours pour apprendre 10 chansons en 10 semaines, et comment nous nous préparons au spectacle de la semaine 14",
+    title: "Club Choir : votre parcours vers le spectacle de la semaine 14, et les 10 chansons en 10 semaines qui nous y mènent",
     description: "Un guide réservé aux membres sur les répétitions, le vocabulaire de chorale, les couleurs des groupes et les ressources de pratique.",
     back: "Retour à Ma chorale",
     jumpLabel: "Aller à une section",
