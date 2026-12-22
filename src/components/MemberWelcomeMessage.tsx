@@ -1,5 +1,6 @@
 import { MONTREAL_SCHEDULE_NOTE, SESSION_SONGS } from "@/data/currentSession";
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAdmin } from "@/hooks/use-admin";
@@ -12,6 +13,10 @@ import type { Database } from "@/integrations/supabase/types";
 type Announcement = Database["public"]["Tables"]["weekly_announcements"]["Row"];
 
 const DEFAULT_TITLE = { en: "This Session at Choir", fr: "Cette session au chœur" };
+const HOW_WE_LEARN_LINE = {
+  en: "Here's how choir works, and what to expect this session.",
+  fr: "Voici comment fonctionne la chorale et ce à quoi vous attendre cette session.",
+};
 
 const REVIEW_URL = "https://g.page/r/CU1hiLJTYmtXEAE/review";
 
@@ -270,7 +275,19 @@ export function MemberWelcomeMessage({ belowSong }: { belowSong?: ReactNode } = 
         ) : (
           <>
             <div className="text-base md:text-lg text-foreground/90 whitespace-pre-line leading-relaxed">
-              {ailsaBody}
+              {ailsaBody.split("\n").map((line, index, lines) => (
+                <Fragment key={`${index}-${line}`}>
+                  {line.trim() === HOW_WE_LEARN_LINE[language] ? (
+                    <Link
+                      to="/how-we-learn"
+                      className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary/80"
+                    >
+                      {line.trim()}
+                    </Link>
+                  ) : line}
+                  {index < lines.length - 1 ? "\n" : null}
+                </Fragment>
+              ))}
             </div>
           </>
         )}
