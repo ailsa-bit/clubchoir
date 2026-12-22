@@ -23,6 +23,13 @@ const copy = {
     title: "Club Choir: How we learn 10 songs in 10 weeks",
     description: "A members-only guide to weekly rehearsals, choir vocabulary, group colours and practice resources.",
     back: "Back to My Choir",
+    jumpLabel: "Jump to a section",
+    jumpLinks: [
+      { id: "weekly-routine", number: "01", label: "How does each week work?" },
+      { id: "rehearsal-words", number: "02", label: "Words you will hear in rehearsal" },
+      { id: "four-colours", number: "03", label: "The four colours" },
+      { id: "practice-resources", number: "04", label: "Practice, binders and resources" },
+    ],
     weeklyTitle: "HOW DOES EACH WEEK WORK?",
     weeklyHours: "We sing from 7:00 to 8:30 PM each week, and unless something unexpected comes up, we start right on time.",
     weekly: [
@@ -86,6 +93,13 @@ const copy = {
     title: "Club Choir : comment apprendre 10 chansons en 10 semaines",
     description: "Un guide réservé aux membres sur les répétitions, le vocabulaire de chorale, les couleurs des groupes et les ressources de pratique.",
     back: "Retour à Ma chorale",
+    jumpLabel: "Aller à une section",
+    jumpLinks: [
+      { id: "weekly-routine", number: "01", label: "Comment fonctionne chaque semaine ?" },
+      { id: "rehearsal-words", number: "02", label: "Les mots que vous entendrez aux répétitions" },
+      { id: "four-colours", number: "03", label: "Les quatre couleurs" },
+      { id: "practice-resources", number: "04", label: "Pratique, classeurs et ressources" },
+    ],
     weeklyTitle: "COMMENT FONCTIONNE CHAQUE SEMAINE ?",
     weeklyHours: "Nous chantons de 19 h à 20 h 30 chaque semaine et, sauf imprévu, nous commençons pile à l’heure.",
     weekly: [
@@ -214,9 +228,36 @@ const HowWeLearn = () => {
           </h1>
         </header>
 
+        <nav aria-label={c.jumpLabel} className="mb-10">
+          <p className="mb-3 text-center text-xs font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+            {c.jumpLabel}
+          </p>
+          <ol className="grid gap-2.5 sm:grid-cols-2">
+            {c.jumpLinks.map((item, index) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={`flex min-h-[48px] items-center gap-3 rounded-2xl border bg-card px-4 py-3 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-muted/50 ${
+                    index % 2 === 0 ? "border-powder-blue/70" : "border-pink/35"
+                  }`}
+                >
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
+                      index % 2 === 0 ? "bg-powder-blue-light text-foreground" : "bg-pink-light text-primary"
+                    }`}
+                  >
+                    {item.number}
+                  </span>
+                  <span className="leading-snug">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         <div className="space-y-12 sm:space-y-16">
           <section aria-labelledby="weekly-routine">
-            <div id="weekly-routine">
+            <div id="weekly-routine" className="scroll-mt-24">
               <SectionHeading number="01" title={c.weeklyTitle} icon={<Clock3 className="h-5 w-5" />} />
             </div>
             <p className="-mt-2 mb-5 leading-relaxed text-muted-foreground">
@@ -244,7 +285,7 @@ const HowWeLearn = () => {
           </section>
 
           <section aria-labelledby="rehearsal-words">
-            <div id="rehearsal-words">
+            <div id="rehearsal-words" className="scroll-mt-24">
               <SectionHeading number="02" title={c.wordsTitle} icon={<BookOpen className="h-5 w-5" />} />
             </div>
             <div className="grid gap-4 md:grid-cols-2">
@@ -263,7 +304,7 @@ const HowWeLearn = () => {
           </section>
 
           <section aria-labelledby="four-colours">
-            <div id="four-colours">
+            <div id="four-colours" className="scroll-mt-24">
               <SectionHeading number="03" title={c.coloursTitle} icon={<Palette className="h-5 w-5" />} />
             </div>
             <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
@@ -314,7 +355,7 @@ const HowWeLearn = () => {
           </section>
 
           <section aria-labelledby="practice-resources">
-            <div id="practice-resources">
+            <div id="practice-resources" className="scroll-mt-24">
               <SectionHeading number="04" title={c.practiceTitle} icon={<FolderOpen className="h-5 w-5" />} />
             </div>
             <div className="space-y-4">
