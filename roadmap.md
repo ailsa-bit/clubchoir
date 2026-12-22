@@ -176,5 +176,6 @@
 - [x] Keep the Tra-la-la front-page title on one line, show the full approved introduction directly on the page, and remove the VocalEssence photo and introduction links; verify in preview only.
 - [x] Reuse an existing Club Choir concert photo on the blog front page, remove outside choir stock imagery, and verify in preview only.
 - [x] Add six newly supplied Club Choir concert photos to the shared gallery, feature a new full-choir photo on the blog, and verify both pages in preview only.
+- [x] Refresh four homepage gallery photos with newly supplied concert images while preserving the blog’s full-choir photo; verify in preview only.
 
 - [x] Redo the blog introduction as a short bilingual editorial note; remove sales wording and callout boxes, and verify desktop/phone in preview only.

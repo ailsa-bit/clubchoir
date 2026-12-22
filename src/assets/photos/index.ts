@@ -30,14 +30,14 @@ import ptc2Wide from "./ptc2-concert-wide.webp";
 import ptc2Tile from "./ptc2-concert-tile.webp";
 import ptc3Wide from "./ptc3-concert-wide.webp";
 import ptc3Tile from "./ptc3-concert-tile.webp";
-import concertAilsaCloseupWide from "./concert-ailsa-closeup-wide.webp.asset.json";
-import concertAilsaCloseupTile from "./concert-ailsa-closeup-tile.webp.asset.json";
-import concertAudienceViewWide from "./concert-audience-view-wide.webp.asset.json";
-import concertAudienceViewTile from "./concert-audience-view-tile.webp.asset.json";
-import concertSingersCloseWide from "./concert-singers-close-wide.webp.asset.json";
-import concertSingersCloseTile from "./concert-singers-close-tile.webp.asset.json";
-import concertAilsaConductingWide from "./concert-ailsa-conducting-wide.webp.asset.json";
-import concertAilsaConductingTile from "./concert-ailsa-conducting-tile.webp.asset.json";
+import concertAilsaSmileWide from "./concert-ailsa-smile-wide.webp.asset.json";
+import concertAilsaSmileTile from "./concert-ailsa-smile-tile.webp.asset.json";
+import concertAudienceApplauseWide from "./concert-audience-applause-wide.webp.asset.json";
+import concertAudienceApplauseTile from "./concert-audience-applause-tile.webp.asset.json";
+import concertSingerSmileWide from "./concert-singer-smile-wide.webp.asset.json";
+import concertSingerSmileTile from "./concert-singer-smile-tile.webp.asset.json";
+import concertAilsaWaveWide from "./concert-ailsa-wave-wide.webp.asset.json";
+import concertAilsaWaveTile from "./concert-ailsa-wave-tile.webp.asset.json";
 import concertOrganViewWide from "./concert-organ-view-wide.webp.asset.json";
 import concertOrganViewTile from "./concert-organ-view-tile.webp.asset.json";
 import concertFullChoirWide from "./concert-full-choir-wide.webp.asset.json";
@@ -54,42 +54,42 @@ export interface ChoirPhoto {
 
 export const choirPhotos: ChoirPhoto[] = [
   {
-    id: "concert-ailsa-closeup",
-    wide: concertAilsaCloseupWide.url,
-    tile: concertAilsaCloseupTile.url,
+    id: "concert-ailsa-smile",
+    wide: concertAilsaSmileWide.url,
+    tile: concertAilsaSmileTile.url,
     alt: {
-      en: "Ailsa conducting Club Choir during a concert",
-      fr: "Ailsa dirigeant Club Choir pendant un concert",
+      en: "Ailsa smiling as she conducts Club Choir during a concert",
+      fr: "Ailsa souriant en dirigeant Club Choir pendant un concert",
     },
     tags: ["performance", "atmosphere"],
   },
   {
-    id: "concert-audience-view",
-    wide: concertAudienceViewWide.url,
-    tile: concertAudienceViewTile.url,
+    id: "concert-audience-applause",
+    wide: concertAudienceApplauseWide.url,
+    tile: concertAudienceApplauseTile.url,
     alt: {
-      en: "Club Choir singing in a church concert, viewed from the audience with Ailsa conducting",
-      fr: "Club Choir chantant pendant un concert à l’église, vu depuis le public avec Ailsa qui dirige",
+      en: "The audience smiling and applauding at a Club Choir concert",
+      fr: "Le public souriant et applaudissant lors d’un concert de Club Choir",
     },
-    tags: ["performance", "group", "atmosphere"],
+    tags: ["performance", "atmosphere"],
   },
   {
-    id: "concert-singers-close",
-    wide: concertSingersCloseWide.url,
-    tile: concertSingersCloseTile.url,
+    id: "concert-singer-smile",
+    wide: concertSingerSmileWide.url,
+    tile: concertSingerSmileTile.url,
     alt: {
-      en: "Club Choir singers holding their songbooks during a concert",
-      fr: "Choristes de Club Choir tenant leurs cahiers de chansons pendant un concert",
+      en: "A smiling Club Choir singer holding a microphone among fellow choir members",
+      fr: "Une choriste souriante de Club Choir tenant un micro parmi les autres choristes",
     },
     tags: ["performance", "group"],
   },
   {
-    id: "concert-ailsa-conducting",
-    wide: concertAilsaConductingWide.url,
-    tile: concertAilsaConductingTile.url,
+    id: "concert-ailsa-wave",
+    wide: concertAilsaWaveWide.url,
+    tile: concertAilsaWaveTile.url,
     alt: {
-      en: "Ailsa conducting with Club Choir singers behind her during a concert",
-      fr: "Ailsa dirigeant avec les choristes de Club Choir derrière elle pendant un concert",
+      en: "Ailsa smiling and waving with a microphone at a Club Choir concert",
+      fr: "Ailsa souriant et levant la main avec un micro lors d’un concert de Club Choir",
     },
     tags: ["performance", "atmosphere"],
   },
