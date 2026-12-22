@@ -914,7 +914,7 @@ const translations: Record<string, Record<Language, string>> = {
   "events.herdLink": { en: "Learn more about A Horse Tale Rescue", fr: "En savoir plus sur A Horse Tale Rescue" },
 
   // Image descriptions (screen readers)
-  "alt.porchfest": { en: "Club Choir members singing outdoors at NDG Porchfest", fr: "Des membres de Club Choir chantant en plein air au Porchfest de NDG" },
+  "alt.homeHero": { en: "Club Choir members singing together in concert", fr: "Des membres de Club Choir chantant ensemble en concert" },
   "alt.ailsa": { en: "Ailsa, founder of Club Choir", fr: "Ailsa, fondatrice de Club Choir" },
   "alt.ailsaConducting": { en: "Ailsa, founder of Club Choir, conducting the choir in concert", fr: "Ailsa, fondatrice de Club Choir, dirigeant la chorale en concert" },
   "alt.celebrating": { en: "Club Choir members celebrating together", fr: "Des membres de Club Choir célébrant ensemble" },

@@ -8,7 +8,7 @@ import PhotoGallery from "@/components/PhotoGallery";
 import { choirPhotos } from "@/assets/photos";
 import clubChoirWordmark from "@/assets/club-choir-wordmark.webp";
 import founderPhoto from "@/assets/founder-ailsa.webp";
-import heroStage from "@/assets/photos/hero-choir.webp";
+import heroStage from "@/assets/photos/home-hero-choir.webp.asset.json";
 import whyComeBackPhoto from "@/assets/why-members-come-back.webp";
 import whatWeSingPhoto from "@/assets/photos/what-we-sing.webp";
 
@@ -121,13 +121,13 @@ const Index = () => {
                 <div className="absolute -top-4 -left-4 w-full h-full border-2 border-orange rounded-[2.5rem] -z-10" />
                 <div className="rounded-[2.5rem] overflow-hidden shadow-2xl bg-muted">
                   <img
-                    src={heroStage}
-                    alt={t("alt.porchfest")}
+                    src={heroStage.url}
+                    alt={t("alt.homeHero")}
                     className="w-full aspect-[4/5] object-cover"
                     loading="eager"
                     fetchPriority="high"
-                    width={1600}
-                    height={2000}
+                    width={1200}
+                    height={1500}
                   />
                 </div>
 

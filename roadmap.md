@@ -179,5 +179,6 @@
 - [x] Refresh four homepage gallery photos with newly supplied concert images while preserving the blog’s full-choir photo; verify in preview only.
 - [x] Replace Ailsa’s Our Story photo with DSC1153 and verify English/French and phone layouts in preview only.
 - [x] Move the Tra-la-la choir photo below the title and above the introduction; verify both languages and phone layout in preview only.
+- [x] Replace the homepage welcome photo with a cropped DSC1164 concert image; verify English/French and phone layout in preview only.
 
 - [x] Redo the blog introduction as a short bilingual editorial note; remove sales wording and callout boxes, and verify desktop/phone in preview only.
