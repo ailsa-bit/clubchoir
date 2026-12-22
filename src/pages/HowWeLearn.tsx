@@ -28,7 +28,8 @@ const copy = {
       { id: "weekly-routine", number: "01", label: "How does each week work?" },
       { id: "rehearsal-words", number: "02", label: "Words you will hear in rehearsal" },
       { id: "four-colours", number: "03", label: "The Club Choir colours" },
-      { id: "practice-resources", number: "04", label: "Practice, binders and resources" },
+      { id: "binder-marks", number: "04", label: "Binder Marks" },
+      { id: "practice-resources", number: "05", label: "Practice, binders and resources" },
     ],
     weeklyTitle: "HOW DOES EACH WEEK WORK?",
     weeklyHours: "We sing from 7:00 to 8:30 PM each week, and unless something unexpected comes up, we start right on time.",
@@ -64,6 +65,15 @@ const copy = {
     switchAnswer: "No. If a song is coming up and you prefer to sing the melody or harmony on that song, you can switch for the week. When it comes time for the showcase you will need to stand in the middle so you can go between each group without physically moving.",
     partQuestion: "How do I know which part I am singing?",
     partAnswer: "Each week we alternate: one week the Blue group sings the melody while the Pink group sings the harmony or rhythmic parts, and the next week it is reversed, so the Pink group sings the melody while the Blue group sings the harmony or rhythmic parts. We alternate every week, so both groups get their turn at everything. It will also be written on your binder sheet and explained on the day you are learning the song. As the weeks go by you will know the rhythm.",
+    binderMarksTitle: "BINDER MARKS",
+    binderMarksIntro: "Five quick marks you can draw on your lyric sheet with a pen. No colours needed — Ailsa writes the colours on your binder herself as a reference.",
+    binderMarks: [
+      { symbol: "↗ ↘", label: "Diagonal arrow at the end of a line", meaning: "the tune goes up or drops down into the next line." },
+      { symbol: "+ −", label: "+ and -", meaning: "get or start louder, get or start softer." },
+      { symbol: "/", label: "/", meaning: "breathe here." },
+      { symbol: "~", label: "~", meaning: "hold that note longer." },
+      { symbol: "○", label: "Circle", meaning: "tricky bits to practise at home with the Friday recording." },
+    ],
     practiceTitle: "PRACTICE, BINDERS AND RESOURCES",
     practice: [
       {
@@ -99,7 +109,8 @@ const copy = {
       { id: "weekly-routine", number: "01", label: "Comment fonctionne chaque semaine ?" },
       { id: "rehearsal-words", number: "02", label: "Les mots que vous entendrez aux répétitions" },
       { id: "four-colours", number: "03", label: "Les couleurs de Club Choir" },
-      { id: "practice-resources", number: "04", label: "Pratique, classeurs et ressources" },
+      { id: "binder-marks", number: "04", label: "Repères dans le classeur" },
+      { id: "practice-resources", number: "05", label: "Pratique, classeurs et ressources" },
     ],
     weeklyTitle: "COMMENT FONCTIONNE CHAQUE SEMAINE ?",
     weeklyHours: "Nous chantons de 19 h à 20 h 30 chaque semaine et, sauf imprévu, nous commençons pile à l’heure.",
@@ -135,6 +146,15 @@ const copy = {
     switchAnswer: "Non. Si une chanson approche et que vous préférez chanter la mélodie ou l’harmonie sur cette chanson, vous pouvez changer pour la semaine. Au moment du spectacle, vous devrez vous placer au milieu pour passer d’un groupe à l’autre sans vous déplacer physiquement.",
     partQuestion: "Comment savoir quelle partie je chante ?",
     partAnswer: "Nous alternons chaque semaine : une semaine, le groupe Bleu chante la mélodie pendant que le groupe Rose chante l’harmonie ou les parties rythmiques; la semaine suivante, c’est l’inverse, donc le groupe Rose chante la mélodie pendant que le groupe Bleu chante l’harmonie ou les parties rythmiques. Nous alternons chaque semaine pour que les deux groupes aient leur tour à tout. Ce sera aussi indiqué sur la feuille de votre classeur et expliqué le jour où vous apprendrez la chanson. Au fil des semaines, vous connaîtrez le rythme.",
+    binderMarksTitle: "REPÈRES DANS LE CLASSEUR",
+    binderMarksIntro: "Cinq petits repères à dessiner au stylo sur votre feuille de paroles. Pas besoin de couleurs — Ailsa inscrit elle-même les couleurs dans votre classeur comme référence.",
+    binderMarks: [
+      { symbol: "↗ ↘", label: "Flèche diagonale à la fin d’une ligne", meaning: "la mélodie monte ou descend vers la ligne suivante." },
+      { symbol: "+ −", label: "+ et -", meaning: "chantez ou commencez plus fort, chantez ou commencez plus doucement." },
+      { symbol: "/", label: "/", meaning: "respirez ici." },
+      { symbol: "~", label: "~", meaning: "tenez cette note plus longtemps." },
+      { symbol: "○", label: "Cercle", meaning: "les passages difficiles à pratiquer à la maison avec l’enregistrement du vendredi." },
+    ],
     practiceTitle: "PRATIQUE, CLASSEURS ET RESSOURCES",
     practice: [
       {
@@ -359,9 +379,31 @@ const HowWeLearn = () => {
             </div>
           </section>
 
+          <section aria-labelledby="binder-marks-heading">
+            <div id="binder-marks" className="mb-5 scroll-mt-24">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-muted-foreground">04</p>
+              <h2 id="binder-marks-heading" className="font-heading text-xl font-bold leading-tight text-foreground sm:text-2xl">
+                {c.binderMarksTitle}
+              </h2>
+            </div>
+            <p className="mb-5 leading-relaxed text-muted-foreground">{c.binderMarksIntro}</p>
+            <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+              {c.binderMarks.map(({ symbol, label, meaning }) => (
+                <li key={label} className="flex items-center gap-4 p-5 sm:gap-6 sm:p-6">
+                  <span aria-hidden="true" className="w-20 shrink-0 text-center font-mono text-3xl font-semibold text-foreground">
+                    {symbol}
+                  </span>
+                  <p className="leading-relaxed text-foreground">
+                    <span className="font-bold">{label}:</span> {meaning}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section aria-labelledby="practice-resources">
             <div id="practice-resources" className="scroll-mt-24">
-              <SectionHeading number="04" title={c.practiceTitle} icon={<FolderOpen className="h-5 w-5" />} />
+              <SectionHeading number="05" title={c.practiceTitle} icon={<FolderOpen className="h-5 w-5" />} />
             </div>
             <div className="space-y-4">
               {c.practice.map(({ question, answer }, index) => (
