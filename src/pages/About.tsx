@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Sparkles, Calendar, Users, Heart } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
-import founderPhoto from "@/assets/founder-ailsa-conducting.webp.asset.json";
+import founderPhoto from "@/assets/founder-ailsa-conducting-black-shirt.webp.asset.json";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 
