@@ -45,18 +45,25 @@ describe("Tra-la-la blog", () => {
     localStorage.removeItem("clubchoir-lang");
   });
 
-  it("loads Ailsa's first approved post exactly in its original language", () => {
-    expect(blogPosts).toHaveLength(1);
+  it("loads Ailsa's approved posts exactly in their original language", () => {
+    expect(blogPosts).toHaveLength(2);
     expect(blogPosts[0].question.en).toBe("Why do I remember lyrics from songs I learned 40 years ago but not where I put my keys?");
     expect(blogPosts[0].question.fr).toBe(blogPosts[0].question.en);
-    expect(blogPosts[0].inShort.en).toBe("because a song gives your brain a tune, a rhythm, a rhyme and a feeling to hang the words on, and you sang it a hundred times. Your keys got none of that. It isn’t a faulty memory. It’s a memory doing exactly what it was built to do.");
+    expect(blogPosts[0].inShort?.en).toBe("because a song gives your brain a tune, a rhythm, a rhyme and a feeling to hang the words on, and you sang it a hundred times. Your keys got none of that. It isn’t a faulty memory. It’s a memory doing exactly what it was built to do.");
     expect(blogPosts[0].openingParagraphs?.[0].en).toBe("It happens to me all the time. I can be driving along and a song from forty years ago comes on the radio, and every word is just there, waiting. Verse, chorus, the little bridge in the middle. And then I walk into the kitchen and stand there wondering what I came in for. If that sounds familiar, you are in very good company. There is a reason for it, and the reason is rather lovely.");
     expect(blogPosts[0].sources).toHaveLength(5);
+    expect(blogPosts[1].question.en).toBe("Guitar After Dinner");
+    expect(blogPosts[1].question.fr).toBe("Guitar After Dinner");
+    expect(blogPosts[1].inShort).toBeUndefined();
+    expect(blogPosts[1].tryThis).toBeUndefined();
+    expect(blogPosts[1].sources).toHaveLength(0);
   });
 
-  it("does not add a Sources section to a post without sources", () => {
-    renderTemplate({ ...fixture, sources: [] });
+  it("does not add research sections to a personal essay", () => {
+    renderTemplate({ ...fixture, inShort: undefined, tryThis: undefined, sources: [] });
 
+    expect(screen.queryByRole("heading", { name: "In short" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Try this" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Sources" })).not.toBeInTheDocument();
     expect(document.querySelector("article footer")?.textContent?.trim()).toBe("Tra-la-la");
   });
@@ -68,6 +75,10 @@ describe("Tra-la-la blog", () => {
 
     expect(getBlogPostsNewestFirst(posts).map((post) => post.slug)).toEqual(["newer", "older"]);
     expect(posts.map((post) => post.slug)).toEqual(["older", "newer"]);
+
+    const first = { ...fixture, slug: "first", publishedAt: "2027-01-01" };
+    const second = { ...fixture, slug: "second", publishedAt: "2027-01-01" };
+    expect(getBlogPostsNewestFirst([first, second]).map((post) => post.slug)).toEqual(["first", "second"]);
   });
 
   it("renders the question-led article structure with a practical activity and linked sources", () => {

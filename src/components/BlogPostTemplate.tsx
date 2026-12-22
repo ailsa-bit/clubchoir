@@ -83,13 +83,15 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
             <p className="mt-4 font-medium text-muted-foreground">{text.byline}</p>
           </header>
 
-          <section className="mb-10 rounded-3xl border border-primary/25 bg-pink-light/45 p-6 md:p-8" aria-labelledby="in-short">
-            <div className="mb-3 flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h2 id="in-short" className="font-heading text-xl font-bold text-foreground">{text.inShort}</h2>
-            </div>
-            <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.inShort[language]}</p>
-          </section>
+          {post.inShort && (
+            <section className="mb-10 rounded-3xl border border-primary/25 bg-pink-light/45 p-6 md:p-8" aria-labelledby="in-short">
+              <div className="mb-3 flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />
+                <h2 id="in-short" className="font-heading text-xl font-bold text-foreground">{text.inShort}</h2>
+              </div>
+              <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.inShort[language]}</p>
+            </section>
+          )}
 
           {post.openingParagraphs && (
             <div className="mb-10 max-w-prose space-y-5 text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">
@@ -114,13 +116,15 @@ const BlogPostTemplate = ({ post }: { post: BlogPost }) => {
             ))}
           </div>
 
-          <section className="my-10 rounded-3xl border border-secondary/25 bg-aqua-light/55 p-6 md:p-8" aria-labelledby="try-this">
-            <div className="mb-3 flex items-center gap-2">
-              <Lightbulb className="h-5 w-5 text-secondary" aria-hidden="true" />
-              <h2 id="try-this" className="font-heading text-xl font-bold text-foreground">{text.tryThis}</h2>
-            </div>
-            <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.tryThis[language]}</p>
-          </section>
+          {post.tryThis && (
+            <section className="my-10 rounded-3xl border border-secondary/25 bg-aqua-light/55 p-6 md:p-8" aria-labelledby="try-this">
+              <div className="mb-3 flex items-center gap-2">
+                <Lightbulb className="h-5 w-5 text-secondary" aria-hidden="true" />
+                <h2 id="try-this" className="font-heading text-xl font-bold text-foreground">{text.tryThis}</h2>
+              </div>
+              <p className="max-w-prose text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">{post.tryThis[language]}</p>
+            </section>
+          )}
 
           {post.sources.length > 0 && (
             <section className="border-t border-border pt-8" aria-labelledby="post-sources">

@@ -20,17 +20,17 @@ export interface BlogPost {
   /** ISO calendar date: YYYY-MM-DD. */
   publishedAt: string;
   theme: LocalizedBlogText;
-  /** The visible article title, always written as a question. */
+  /** The visible article title, in Ailsa's original wording. */
   question: LocalizedBlogText;
-  /** One-sentence summary for the blog home. */
+  /** A summary for the blog home, drawn from the approved text. */
   summary: LocalizedBlogText;
   /** Unique search description for this article. */
   metaDescription: LocalizedBlogText;
-  inShort: LocalizedBlogText;
-  /** Unheaded paragraphs between “In short” and the first section, when supplied. */
+  inShort?: LocalizedBlogText;
+  /** Unheaded opening paragraphs before the first section, when supplied. */
   openingParagraphs?: LocalizedBlogText[];
   sections: BlogPostSection[];
-  tryThis: LocalizedBlogText;
+  tryThis?: LocalizedBlogText;
   sources: BlogSource[];
 }
 
@@ -114,12 +114,54 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "guitar-after-dinner",
+    publishedAt: "2026-12-22",
+    theme: { en: "Family", fr: "Famille" },
+    question: original("Guitar After Dinner"),
+    summary: original("Music was ordinary. And because it was ordinary, it never scared me."),
+    metaDescription: original("Music was ordinary. And because it was ordinary, it never scared me."),
+    openingParagraphs: [
+      original("I don’t remember a time when music wasn’t there. It wasn’t something we went out to find, and it wasn’t something we dressed up for. It was just in the house, the way the kettle was in the house, the way the light came through the windows in the late afternoon. Somebody was always humming, or singing along to something, or picking up a guitar. Nobody announced it. Nobody made a fuss. It just happened, the way dinner happened."),
+      original("That is the whole of it, really. Music was ordinary. And because it was ordinary, it never scared me."),
+    ],
+    sections: [
+      {
+        heading: original("It wasn’t a lesson"),
+        paragraphs: [
+          original("Nobody sat me down and said, now we are going to learn music. There were no rules about it, no right way to sit, no voice that said you are doing it wrong. You sang if you felt like singing. You joined in if you knew the words, and you hummed along if you didn’t. My mother and my aunties would sing while they worked, harmonizing without even thinking about it, while the men carried the melody. That was just the sound of the house."),
+          original("I think that is why I never learned to be afraid of singing. Fear needs a moment to take hold, a moment when someone tells you that you are not good enough, or that you should leave it to the people who can really do it. In my house that moment never came. Singing was not a talent you either had or you didn’t. It was a thing people did, like talking, like laughing. Some people did it more, some less, and nobody kept score."),
+        ],
+      },
+      {
+        heading: original("After dinner"),
+        paragraphs: [
+          original("The part I remember best is after dinner. The plates were cleared, and out came the guitar. Mostly it was my father playing. Sometimes it was my uncle, it depended on whose house we were having dinner at."),
+          original("That is the sound I carry with me still: a guitar in a room full of people who are not in a hurry, and voices joining in because that is what you do. Nobody was performing. There was no audience, because everybody was in it. You sang the chorus if you knew it. You made up a harmony if you felt brave. You laughed when it went wrong, and then you sang it again."),
+          original("I didn’t know then that this was teaching me something. I know now. It taught me that music belongs to everybody in the room, not just to the best voice in it. It taught me that the best part of a song is not how it sounds, it is how it feels to sing it together."),
+        ],
+      },
+      {
+        heading: original("What it gave me"),
+        paragraphs: [
+          original("Years later, when I started a choir, I didn’t set out to build anything grand. I just wanted a room that felt like that room after dinner. A place where you could walk in, sit down, and sing, without anyone asking what you could do first. No auditions. No experience needed. Everyone welcome. That is not a policy I wrote down one day. It is just how I grew up thinking music worked."),
+          original("My mother used to make up lyrics when she didn’t know the words, and I never knew. I sang her version for years, quite sure of myself, until I learned the song for myself later and realised the words had been hers all along. Nobody ever corrected me. That tells you everything about that house."),
+          original("People sometimes tell me they would love to sing but they are not singers. I always think of that guitar after dinner. Nobody in that room would have called themselves a singer either. They were just people, singing. That is all a singer is."),
+        ],
+      },
+      {
+        heading: original("Try this at home"),
+        paragraphs: [
+          original("You don’t need a guitar, and you don’t need a good voice. After dinner this week, put on one song you love, and sing along to it. Just the chorus, if you like. Nobody is listening, and nobody is judging, and if the words go wrong, that is fine too. Do it once, and then do it again tomorrow. That is how a house gets music in it. That is how it started in mine."),
+        ],
+      },
+    ],
+    sources: [],
+  },
 ];
 
 export function getBlogPostsNewestFirst(posts: readonly BlogPost[] = blogPosts): BlogPost[] {
-  return [...posts].sort(
-    (a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug),
-  );
+  return [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export function findBlogPost(slug: string | undefined): BlogPost | undefined {
