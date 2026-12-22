@@ -26,8 +26,8 @@ const copy = {
     back: "Back to My Choir",
     jumpLabel: "Jump to a section",
     jumpLinks: [
-      { id: "weekly-routine", number: "01", label: "How does each week work?" },
-      { id: "session-overview", number: "02", label: "How does a 14-week session work?" },
+      { id: "session-overview", number: "01", label: "How does a 14-week session work?" },
+      { id: "weekly-routine", number: "02", label: "How does each week work?" },
       { id: "rehearsal-words", number: "03", label: "Words you will hear in rehearsal" },
       { id: "four-colours", number: "04", label: "The Club Choir colours" },
       { id: "binder-marks", number: "05", label: "Binder Marks" },
@@ -116,8 +116,8 @@ const copy = {
     back: "Retour à Ma chorale",
     jumpLabel: "Aller à une section",
     jumpLinks: [
-      { id: "weekly-routine", number: "01", label: "Comment fonctionne chaque semaine ?" },
-      { id: "session-overview", number: "02", label: "Comment fonctionne une session de 14 semaines ?" },
+      { id: "session-overview", number: "01", label: "Comment fonctionne une session de 14 semaines ?" },
+      { id: "weekly-routine", number: "02", label: "Comment fonctionne chaque semaine ?" },
       { id: "rehearsal-words", number: "03", label: "Les mots que vous entendrez aux répétitions" },
       { id: "four-colours", number: "04", label: "Les couleurs de Club Choir" },
       { id: "binder-marks", number: "05", label: "Repères dans le classeur" },
@@ -297,9 +297,23 @@ const HowWeLearn = () => {
         </nav>
 
         <div className="space-y-12 sm:space-y-16">
+          <section aria-labelledby="session-overview">
+            <div id="session-overview" className="scroll-mt-24">
+              <SectionHeading number="01" title={c.sessionTitle} icon={<CalendarDays className="h-5 w-5" />} />
+            </div>
+            <ol className="grid gap-3">
+              {c.sessionWeeks.map(({ label, description }, index) => (
+                <li key={label} className={`rounded-2xl border p-5 sm:p-6 ${index % 2 === 0 ? "border-powder-blue/60 bg-powder-blue-light" : "border-pink/25 bg-pink-light"}`}>
+                  <h3 className="mb-2 font-heading text-lg font-bold text-foreground">{label}</h3>
+                  <p className="leading-relaxed text-foreground">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           <section aria-labelledby="weekly-routine">
             <div id="weekly-routine" className="scroll-mt-24">
-              <SectionHeading number="01" title={c.weeklyTitle} icon={<Clock3 className="h-5 w-5" />} />
+              <SectionHeading number="02" title={c.weeklyTitle} icon={<Clock3 className="h-5 w-5" />} />
             </div>
             <p className="-mt-2 mb-5 leading-relaxed text-muted-foreground">
               {c.weeklyHours}
@@ -323,20 +337,6 @@ const HowWeLearn = () => {
                 );
               })}
             </ul>
-          </section>
-
-          <section aria-labelledby="session-overview">
-            <div id="session-overview" className="scroll-mt-24">
-              <SectionHeading number="02" title={c.sessionTitle} icon={<CalendarDays className="h-5 w-5" />} />
-            </div>
-            <ol className="grid gap-3">
-              {c.sessionWeeks.map(({ label, description }, index) => (
-                <li key={label} className={`rounded-2xl border p-5 sm:p-6 ${index % 2 === 0 ? "border-powder-blue/60 bg-powder-blue-light" : "border-pink/25 bg-pink-light"}`}>
-                  <h3 className="mb-2 font-heading text-lg font-bold text-foreground">{label}</h3>
-                  <p className="leading-relaxed text-foreground">{description}</p>
-                </li>
-              ))}
-            </ol>
           </section>
 
           <section aria-labelledby="rehearsal-words">
