@@ -13,6 +13,7 @@ import Layout from "./components/Layout";
 import ActiveMemberGate from "./components/ActiveMemberGate";
 import Index from "./pages/Index";
 import ThisWeek from "./pages/ThisWeek";
+import HowWeLearn from "./pages/HowWeLearn";
 
 import Events from "./pages/Events";
 import Corporate from "./pages/Corporate";
@@ -71,6 +72,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/this-week" element={<ActiveMemberGate><ThisWeek /></ActiveMemberGate>} />
+            <Route path="/how-we-learn" element={<ActiveMemberGate><HowWeLearn /></ActiveMemberGate>} />
             <Route path="/schedule/:locationSlug" element={<ActiveMemberGate><LocationSchedule /></ActiveMemberGate>} />
             
             <Route path="/events" element={<Events />} />

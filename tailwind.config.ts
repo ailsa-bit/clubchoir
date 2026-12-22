@@ -76,6 +76,11 @@ export default {
           foreground: "hsl(var(--powder-blue-foreground))",
           light: "hsl(var(--powder-blue-light))",
         },
+        yellow: {
+          DEFAULT: "hsl(var(--yellow))",
+          foreground: "hsl(var(--yellow-foreground))",
+          light: "hsl(var(--yellow-light))",
+        },
         orange: {
           DEFAULT: "hsl(var(--orange))",
           foreground: "hsl(var(--orange-foreground))",

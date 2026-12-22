@@ -39,6 +39,11 @@
     --powder-blue-foreground: 240 10% 16%;
     --powder-blue-light: 197 55% 95%;
 
+    /* Learning guide — Yellow */
+    --yellow: 48 95% 55%;
+    --yellow-foreground: 45 80% 12%;
+    --yellow-light: 48 95% 92%;
+
     --background: 40 30% 98%;
     --foreground: 240 10% 16%;
 
@@ -100,6 +105,9 @@
     --powder-blue: 197 55% 66%;
     --powder-blue-foreground: 240 10% 16%;
     --powder-blue-light: 197 45% 16%;
+    --yellow: 48 90% 60%;
+    --yellow-foreground: 45 80% 12%;
+    --yellow-light: 48 45% 16%;
     --input: 240 10% 20%;
     --ring: 340 75% 60%;
     --sidebar-background: 240 5.9% 10%;

@@ -40,6 +40,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
   const myChoirChildren = [
     { label: t("nav.weeklyMessage"), path: "/this-week" },
     { label: t("nav.songs.fall2026"), path: "/resources" },
+    { label: t("nav.howWeLearn"), path: "/how-we-learn" },
     { label: "Montreal", path: "/schedule/montreal" },
     { label: "Hudson", path: "/schedule/hudson" },
     { label: "Saint-Hubert", path: "/schedule/saint-hubert" },

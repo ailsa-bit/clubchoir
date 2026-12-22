@@ -154,3 +154,7 @@
 ## Fall 2026 showcase video campaign
 - [x] Prepare and verify four location-specific bilingual drafts and confirmed Fall audiences without sending (Montreal 80, Hudson 30, Saint-Hubert 34, Pointe-Claire 97).
 - [x] Ailsa approved enabling campaign sending: deploy and verify previews and recipient-confirmation dialogs for all four locations without sending; keep the website unpublished. Audience confirmed: paid/free and confirmed cash/cheque Fall members only.
+
+## How we learn member page
+- [x] Add the supplied bilingual rehearsal guide to the signed-in My Choir navigation only, with Blue and Pink group styling.
+- [x] Verify the full page and the Members Only gate for signed-out direct visits in preview; do not publish.
