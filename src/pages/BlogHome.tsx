@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { formatBlogDate, getBlogPostsNewestFirst } from "@/data/blog";
-import rehearsalPhoto from "@/assets/tra-la-la-rehearsal.webp.asset.json";
 import voiceLessonPhoto from "@/assets/tra-la-la-voice-lesson.webp.asset.json";
 import communitySingalongPhoto from "@/assets/tra-la-la-community-singalong.webp.asset.json";
 
@@ -13,15 +12,20 @@ const copy = {
     metaDescription: "Tra-la-la is Ailsa’s weekly Club Choir blog about singing, community, confidence, memory and the joy music brings. No singing experience needed.",
     eyebrow: "A weekly blog by Ailsa",
     subtitle: "Singing, community, and everything singing brings with it.",
+    introductionLabel: "A note from Ailsa",
+    opening: "You know the song you haven’t heard in forty years, and you still know every word? That’s what this place is about.",
+    paragraphs: [
+      "This is for the people who hum in the car and catch themselves. For the ones who were told once, a long time ago, that they couldn’t sing, and believed it. For the ones who didn’t grow up with music in the house, or never learned it at school, and always wondered if they’d missed their chance.",
+      "You haven’t. Music was never only for the people who studied it. It belongs to anyone who wants a part of it, wherever you are, whatever your level, however far along you are.",
+      "We sing together, learn together, laugh together. That’s what this place is. Each week, one small thing: a song, a story, a bit of science, something to try.",
+      "If you love music, especially singing, and you want to share that with other people, you have a place here. Especially if you never felt like you belonged anywhere musical before.",
+    ],
     latest: "Latest posts",
     newest: "Newest first",
     emptyTitle: "The first post is coming soon.",
-    emptyBody: "Ailsa’s first weekly note will appear here soon. Until then, read what Tra-la-la is all about.",
-    readIntroduction: "Read the introduction",
+    emptyBody: "Ailsa’s first weekly note will appear here soon.",
     readPost: "Read post",
     photoEssay: "Singing, together",
-    featureCaption: "A room full of voices, mid-rehearsal.",
-    featureAlt: "Choir singers standing together during a rehearsal in a wood-floored studio.",
     lessonCaption: "A voice lesson in Panjim, Goa.",
     lessonAlt: "Two women during a voice lesson, one seated at a keyboard and the other standing nearby.",
     singalongCaption: "A community singalong in Hannover.",
@@ -33,15 +37,20 @@ const copy = {
     metaDescription: "Tra-la-la est le blogue hebdomadaire d’Ailsa sur le chant, la communauté, la confiance, la mémoire et la joie que la musique apporte.",
     eyebrow: "Le blogue hebdomadaire d’Ailsa",
     subtitle: "Le chant, la communauté et tout ce que le chant apporte.",
+    introductionLabel: "Un mot d’Ailsa",
+    opening: "Vous connaissez cette chanson que vous n’avez pas entendue depuis quarante ans, mais dont vous savez encore toutes les paroles ? C’est de ça qu’il est question ici.",
+    paragraphs: [
+      "Ici, c’est pour celles et ceux qui fredonnent en voiture et se surprennent à le faire. Pour celles et ceux à qui on a dit un jour, il y a longtemps, qu’ils ne pouvaient pas chanter, et qui l’ont cru. Pour celles et ceux qui n’ont pas grandi avec la musique à la maison, ou ne l’ont jamais apprise à l’école, et qui se sont toujours demandé s’ils avaient manqué leur chance.",
+      "Vous ne l’avez pas manquée. La musique n’a jamais été réservée à ceux qui l’ont étudiée. Elle appartient à quiconque veut y prendre part, où que vous soyez, quel que soit votre niveau, à n’importe quelle étape de votre parcours.",
+      "Nous chantons ensemble, apprenons ensemble, rions ensemble. C’est ça, cet endroit. Chaque semaine, une petite chose : une chanson, une histoire, un peu de science, quelque chose à essayer.",
+      "Si vous aimez la musique, surtout le chant, et que vous voulez partager cela avec d’autres, vous avez votre place ici. Surtout si vous n’avez jamais senti que vous aviez votre place dans le monde de la musique.",
+    ],
     latest: "Derniers articles",
     newest: "Du plus récent au plus ancien",
     emptyTitle: "Le premier article sera bientôt publié.",
-    emptyBody: "Le premier mot hebdomadaire d’Ailsa paraîtra ici bientôt. D’ici là, découvrez l’esprit de Tra-la-la.",
-    readIntroduction: "Lire la présentation",
+    emptyBody: "Le premier mot hebdomadaire d’Ailsa paraîtra ici bientôt.",
     readPost: "Lire l’article",
     photoEssay: "Chanter ensemble",
-    featureCaption: "Une salle pleine de voix, en pleine répétition.",
-    featureAlt: "Des choristes répètent ensemble dans un studio au plancher de bois.",
     lessonCaption: "Un cours de chant à Panjim, à Goa.",
     lessonAlt: "Deux femmes pendant un cours de chant, l’une assise au clavier et l’autre debout à proximité.",
     singalongCaption: "Un chant collectif à Hanovre.",
@@ -105,56 +114,39 @@ const BlogHome = () => {
       />
 
       <div className="container mx-auto max-w-6xl">
-        <header className="grid items-center gap-10 border-b border-border pb-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-14 md:pb-14">
-          <div>
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              <span className="h-px w-10 bg-primary" aria-hidden="true" />
-              {text.eyebrow}
-            </p>
-            <h1 className="mt-5 font-heading text-6xl font-bold leading-none tracking-tight text-foreground sm:text-7xl md:text-8xl">
-              Tra-la-la
-            </h1>
-            <p className="mt-6 max-w-md text-xl leading-8 text-foreground md:text-2xl md:leading-9">
-              {text.subtitle}
-            </p>
-            <Link
-              to="/tra-la-la/about"
-              className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-primary pb-1 font-semibold text-primary transition-colors hover:text-foreground"
-            >
-              {text.readIntroduction}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <div className="mt-9 flex items-center gap-4 text-muted-foreground" aria-hidden="true">
-              <Music2 className="h-6 w-6" strokeWidth={1.25} />
-              <span className="h-px w-16 bg-border" />
-              <Mic2 className="h-6 w-6" strokeWidth={1.25} />
-            </div>
+        <header className="border-b border-border pb-10 md:pb-14">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="h-px w-10 bg-primary" aria-hidden="true" />
+            {text.eyebrow}
+          </p>
+          <h1 className="mt-5 whitespace-nowrap hyphens-none font-heading text-[clamp(2.25rem,11vw,6rem)] font-bold leading-none tracking-tight text-foreground">
+            Tra-la-la
+          </h1>
+          <p className="mt-6 max-w-2xl text-xl leading-8 text-foreground md:text-2xl md:leading-9">
+            {text.subtitle}
+          </p>
+          <div className="mt-8 flex items-center gap-4 text-muted-foreground" aria-hidden="true">
+            <Music2 className="h-6 w-6" strokeWidth={1.25} />
+            <span className="h-px w-16 bg-border" />
+            <Mic2 className="h-6 w-6" strokeWidth={1.25} />
           </div>
-
-          <figure>
-            <div className="aspect-[4/3] overflow-hidden rounded-md bg-muted">
-              <img
-                src={rehearsalPhoto.url}
-                alt={text.featureAlt}
-                width={1200}
-                height={803}
-                loading="eager"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <figcaption className="mt-3">
-              <p className="text-sm font-medium text-foreground">{text.featureCaption}</p>
-              <PhotoCredit
-                author="VocalEssence Ensemble Singers"
-                sourceUrl="https://commons.wikimedia.org/wiki/File:BBC_Singers_at_Maida_Vale.jpg"
-                license="CC BY-SA 2.0"
-                licenseUrl="https://creativecommons.org/licenses/by-sa/2.0"
-                language={language}
-                cropped={text.cropped}
-              />
-            </figcaption>
-          </figure>
         </header>
+
+        <article className="max-w-3xl border-b border-border py-10 sm:py-12 md:py-16" aria-label={text.introductionLabel}>
+          <p className="font-heading text-2xl font-medium leading-relaxed text-foreground sm:text-3xl sm:leading-relaxed">
+            {text.opening}
+          </p>
+          <div className="mt-8 space-y-6 text-lg leading-8 text-foreground sm:mt-10 sm:text-xl sm:leading-9">
+            {text.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <footer className="mt-10 flex items-center justify-between gap-6 sm:mt-12">
+            <div>
+              <p className="font-heading text-2xl font-semibold text-foreground">Tra-la-la,</p>
+              <p className="mt-1 text-lg text-foreground">Ailsa</p>
+            </div>
+            <Guitar className="h-14 w-14 shrink-0 text-muted-foreground sm:h-16 sm:w-16" strokeWidth={1} aria-hidden="true" />
+          </footer>
+        </article>
 
         <section className="mt-14 md:mt-20" aria-labelledby="singing-together">
           <div className="mb-6 flex items-center gap-4">
@@ -227,13 +219,6 @@ const BlogHome = () => {
               <NotebookPen className="h-8 w-8 text-primary" strokeWidth={1.25} aria-hidden="true" />
               <h3 className="mt-5 font-heading text-2xl font-bold text-foreground md:text-3xl">{text.emptyTitle}</h3>
               <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">{text.emptyBody}</p>
-              <Link
-                to="/tra-la-la/about"
-                className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
-              >
-                {text.readIntroduction}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
             </div>
           ) : (
             <div className="mt-8 grid gap-x-12 gap-y-12 md:grid-cols-2">

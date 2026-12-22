@@ -173,5 +173,6 @@
 - [x] Close every future post with exactly “Tra-la-la”; verified English/French and phone layouts in preview only.
 - [x] Replace the introduction with Ailsa’s final approved bilingual text and save the inclusive blog mission; verify desktop/phone in preview only.
 - [x] Redesign the blog home as a bilingual editorial magazine page with a featured area, credited openly licensed singing photos and clean post cards; verify desktop/phone and unchanged introduction in preview only.
+- [x] Keep the Tra-la-la front-page title on one line, show the full approved introduction directly on the page, and remove the VocalEssence photo and introduction links; verify in preview only.
 
 - [x] Redo the blog introduction as a short bilingual editorial note; remove sales wording and callout boxes, and verify desktop/phone in preview only.
