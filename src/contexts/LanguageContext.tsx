@@ -14,6 +14,7 @@ const translations: Record<string, Record<Language, string>> = {
   "nav.home": { en: "Home", fr: "Accueil" },
   "nav.thisWeek": { en: "This Week at Choir", fr: "Cette semaine au chœur" },
   "nav.events": { en: "Club Choir Events", fr: "Événements Club Choir" },
+  "nav.blog": { en: "Tra-la-la", fr: "Tra-la-la" },
   "nav.corporate": { en: "Corporate Events", fr: "Événements corporatifs" },
   
   "nav.chat": { en: "Chat", fr: "Clavardage" },

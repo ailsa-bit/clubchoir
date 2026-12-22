@@ -14,6 +14,9 @@ import ActiveMemberGate from "./components/ActiveMemberGate";
 import Index from "./pages/Index";
 import ThisWeek from "./pages/ThisWeek";
 import HowWeLearn from "./pages/HowWeLearn";
+import BlogHome from "./pages/BlogHome";
+import BlogAbout from "./pages/BlogAbout";
+import BlogPost from "./pages/BlogPost";
 
 import Events from "./pages/Events";
 import Corporate from "./pages/Corporate";
@@ -76,6 +79,9 @@ const App = () => (
             <Route path="/schedule/:locationSlug" element={<ActiveMemberGate><LocationSchedule /></ActiveMemberGate>} />
             
             <Route path="/events" element={<Events />} />
+            <Route path="/tra-la-la" element={<BlogHome />} />
+            <Route path="/tra-la-la/about" element={<BlogAbout />} />
+            <Route path="/tra-la-la/:slug" element={<BlogPost />} />
             <Route path="/register" element={<Register />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/resources" element={<ActiveMemberGate><KeepQueryRedirect to={CURRENT_SESSION_RESOURCES_PATH} /></ActiveMemberGate>} />

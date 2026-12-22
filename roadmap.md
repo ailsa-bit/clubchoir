@@ -164,3 +164,8 @@
 - [x] Keep Pour un instant seventh in learning order (Week 7; Montreal Week 8) and leave the separate showcase running order unchanged.
 - [x] Search all site content and verify all four choir schedules and resources in preview; do not publish or deploy.
 - [ ] Waiting on Ailsa’s approval: replace the four stored schedule placeholders and remove the temporary preview mapping before publishing.
+
+## Tra-la-la public blog
+- [x] Build the bilingual public blog home, Ailsa's introduction and public navigation, with no posts loaded.
+- [x] Add the newest-first post list and reusable question-led, research-sourced article template.
+- [x] Verify public access, English/French, mobile layout and metadata in preview only; do not publish until Ailsa approves.

@@ -24,6 +24,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
   const publicNavItems = [
     { label: t("nav.home"), path: "/" },
     { label: t("nav.about"), path: "/about" },
+    { label: t("nav.blog"), path: "/tra-la-la" },
     { label: t("nav.events"), path: "/events" },
     { label: t("nav.corporate"), path: "/corporate" },
   ];
@@ -32,6 +33,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
   const loggedInPublicItems = [
     { label: t("nav.home"), path: "/" },
     { label: t("nav.about"), path: "/about" },
+    { label: t("nav.blog"), path: "/tra-la-la" },
     { label: t("nav.events"), path: "/events" },
     { label: t("nav.corporate"), path: "/corporate" },
   ];
@@ -313,6 +315,7 @@ const Layout = ({ children }: {children: React.ReactNode;}) => {
           <nav aria-label={t("nav.footer")} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-4 text-sm">
             <Link to="/" className="hover:text-foreground transition-colors">{t("footer.nav.home")}</Link>
             <Link to="/about" className="hover:text-foreground transition-colors">{t("footer.nav.about")}</Link>
+            <Link to="/tra-la-la" className="hover:text-foreground transition-colors">{t("nav.blog")}</Link>
             <Link to="/register" className="hover:text-foreground transition-colors">{t("footer.nav.register")}</Link>
             <Link to="/events" className="hover:text-foreground transition-colors">{t("footer.nav.events")}</Link>
             <Link to="/bring-a-friend" className="hover:text-foreground transition-colors">{t("footer.nav.bringFriend")}</Link>
