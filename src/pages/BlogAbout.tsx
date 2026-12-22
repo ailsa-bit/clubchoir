@@ -11,9 +11,10 @@ const copy = {
     back: "Back to Tra-la-la",
     opening: "You know the song you haven’t heard in forty years, and you still know every word? That’s what this place is about.",
     paragraphs: [
-      "Each week, I’ll follow a song, a story, or a little piece of the science behind why music stays with us.",
-      "There’ll be family favourites, voices coming together, and the people we meet along the way. Songs passed down, sung in the car, or shared across a room.",
-      "A bit of memory, a bit of discovery, and plenty to sing about. See you here next week.",
+      "This is for the people who hum in the car and catch themselves. For the ones who were told once, a long time ago, that they couldn’t sing, and believed it. For the ones who didn’t grow up with music in the house, or never learned it at school, and always wondered if they’d missed their chance.",
+      "You haven’t. Music was never only for the people who studied it. It belongs to anyone who wants a part of it, wherever you are, whatever your level, however far along you are.",
+      "We sing together, learn together, laugh together. That’s what this place is. Each week, one small thing: a song, a story, a bit of science, something to try.",
+      "If you love music, especially singing, and you want to share that with other people, you have a place here. Especially if you never felt like you belonged anywhere musical before.",
     ],
   },
   fr: {
@@ -23,9 +24,10 @@ const copy = {
     back: "Retour à Tra-la-la",
     opening: "Vous connaissez cette chanson que vous n’avez pas entendue depuis quarante ans, mais dont vous savez encore toutes les paroles ? C’est de ça qu’il est question ici.",
     paragraphs: [
-      "Chaque semaine, je suivrai une chanson, une histoire ou un petit bout de la science qui explique pourquoi la musique reste avec nous.",
-      "Il y aura les chansons préférées de la famille, des voix qui se retrouvent et les gens qu’on rencontre en chemin. Des chansons transmises, chantées en voiture ou partagées dans une salle.",
-      "Un peu de mémoire, un peu de découverte et de quoi chanter. On se retrouve ici la semaine prochaine.",
+      "Ici, c’est pour celles et ceux qui fredonnent en voiture et se surprennent à le faire. Pour celles et ceux à qui on a dit un jour, il y a longtemps, qu’ils ne pouvaient pas chanter, et qui l’ont cru. Pour celles et ceux qui n’ont pas grandi avec la musique à la maison, ou ne l’ont jamais apprise à l’école, et qui se sont toujours demandé s’ils avaient manqué leur chance.",
+      "Vous ne l’avez pas manquée. La musique n’a jamais été réservée à ceux qui l’ont étudiée. Elle appartient à quiconque veut y prendre part, où que vous soyez, quel que soit votre niveau, à n’importe quelle étape de votre parcours.",
+      "Nous chantons ensemble, apprenons ensemble, rions ensemble. C’est ça, cet endroit. Chaque semaine, une petite chose : une chanson, une histoire, un peu de science, quelque chose à essayer.",
+      "Si vous aimez la musique, surtout le chant, et que vous voulez partager cela avec d’autres, vous avez votre place ici. Surtout si vous n’avez jamais senti que vous aviez votre place dans le monde de la musique.",
     ],
   },
 };

@@ -171,5 +171,6 @@
 - [x] Verify public access, English/French, mobile layout and metadata in preview only; do not publish until Ailsa approves.
 - [x] Refine reading comfort with short introduction sections, spacious type and light music icons.
 - [x] Close every future post with exactly “Tra-la-la”; verified English/French and phone layouts in preview only.
+- [x] Replace the introduction with Ailsa’s final approved bilingual text and save the inclusive blog mission; verify desktop/phone in preview only.
 
 - [x] Redo the blog introduction as a short bilingual editorial note; remove sales wording and callout boxes, and verify desktop/phone in preview only.
