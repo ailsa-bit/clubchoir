@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { formatBlogDate, getBlogPostsNewestFirst } from "@/data/blog";
-import voiceLessonPhoto from "@/assets/tra-la-la-voice-lesson.webp.asset.json";
-import communitySingalongPhoto from "@/assets/tra-la-la-community-singalong.webp.asset.json";
+import { choirPhotos } from "@/assets/photos";
 
 const copy = {
   en: {
@@ -26,11 +25,7 @@ const copy = {
     emptyBody: "Ailsa’s first weekly note will appear here soon.",
     readPost: "Read post",
     photoEssay: "Singing, together",
-    lessonCaption: "A voice lesson in Panjim, Goa.",
-    lessonAlt: "Two women during a voice lesson, one seated at a keyboard and the other standing nearby.",
-    singalongCaption: "A community singalong in Hannover.",
-    singalongAlt: "A large group singing together in a church hall.",
-    cropped: "Cropped for layout",
+    concertCaption: "Club Choir Pointe-Claire singing in concert at Valois United Church.",
   },
   fr: {
     metaTitle: "Tra-la-la | Le blogue hebdomadaire d’Ailsa — Club Choir",
@@ -51,36 +46,11 @@ const copy = {
     emptyBody: "Le premier mot hebdomadaire d’Ailsa paraîtra ici bientôt.",
     readPost: "Lire l’article",
     photoEssay: "Chanter ensemble",
-    lessonCaption: "Un cours de chant à Panjim, à Goa.",
-    lessonAlt: "Deux femmes pendant un cours de chant, l’une assise au clavier et l’autre debout à proximité.",
-    singalongCaption: "Un chant collectif à Hanovre.",
-    singalongAlt: "Un grand groupe de personnes chantant ensemble dans une église.",
-    cropped: "Recadrage pour la mise en page",
+    concertCaption: "Club Choir Pointe-Claire chantant en concert à l’église Valois United.",
   },
 };
 
-type PhotoCreditProps = {
-  author: string;
-  sourceUrl: string;
-  license: string;
-  licenseUrl: string;
-  language: "en" | "fr";
-  cropped: string;
-};
-
-const PhotoCredit = ({ author, sourceUrl, license, licenseUrl, language, cropped }: PhotoCreditProps) => (
-  <p className="mt-2 text-xs leading-5 text-muted-foreground">
-    {language === "fr" ? "Photo : " : "Photo: "}
-    <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground">
-      {author} / Wikimedia Commons
-    </a>
-    {" · "}
-    <a href={licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground">
-      {license}
-    </a>
-    {" · "}{cropped}
-  </p>
-);
+const concertPhoto = choirPhotos.find((photo) => photo.id === "ptc-formation");
 
 const BlogHome = () => {
   const { language } = useLanguage();
@@ -148,63 +118,29 @@ const BlogHome = () => {
           </footer>
         </article>
 
-        <section className="mt-14 md:mt-20" aria-labelledby="singing-together">
-          <div className="mb-6 flex items-center gap-4">
-            <Guitar className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.25} aria-hidden="true" />
-            <h2 id="singing-together" className="font-heading text-xl font-semibold text-foreground md:text-2xl">{text.photoEssay}</h2>
-            <span className="h-px flex-1 bg-border" aria-hidden="true" />
-          </div>
-
-          <div className="grid gap-10 md:grid-cols-2 md:gap-8">
-            <figure>
-              <div className="aspect-[4/3] overflow-hidden rounded-md bg-muted">
-                <img
-                  src={voiceLessonPhoto.url}
-                  alt={text.lessonAlt}
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <figcaption className="mt-3">
-                <p className="text-sm font-medium text-foreground">{text.lessonCaption}</p>
-                <PhotoCredit
-                  author="Fredericknoronha"
-                  sourceUrl="https://commons.wikimedia.org/wiki/File:Voice_training,_at_Panjim,_Goa.jpg"
-                  license="CC BY-SA 4.0"
-                  licenseUrl="https://creativecommons.org/licenses/by-sa/4.0"
-                  language={language}
-                  cropped={text.cropped}
-                />
-              </figcaption>
-            </figure>
+        {concertPhoto && (
+          <section className="mt-14 md:mt-20" aria-labelledby="singing-together">
+            <div className="mb-6 flex items-center gap-4">
+              <Guitar className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.25} aria-hidden="true" />
+              <h2 id="singing-together" className="font-heading text-xl font-semibold text-foreground md:text-2xl">{text.photoEssay}</h2>
+              <span className="h-px flex-1 bg-border" aria-hidden="true" />
+            </div>
 
             <figure>
-              <div className="aspect-[4/3] overflow-hidden rounded-md bg-muted">
-                <img
-                  src={communitySingalongPhoto.url}
-                  alt={text.singalongAlt}
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <figcaption className="mt-3">
-                <p className="text-sm font-medium text-foreground">{text.singalongCaption}</p>
-                <PhotoCredit
-                  author="Buddi1947"
-                  sourceUrl="https://commons.wikimedia.org/wiki/File:Singalong_2011_Hannover.jpg"
-                  license="CC BY-SA 3.0"
-                  licenseUrl="https://creativecommons.org/licenses/by-sa/3.0"
-                  language={language}
-                  cropped={text.cropped}
-                />
+              <img
+                src={concertPhoto.wide}
+                alt={concertPhoto.alt[language]}
+                width={1600}
+                height={942}
+                loading="lazy"
+                className="h-auto w-full rounded-md"
+              />
+              <figcaption className="mt-3 text-sm font-medium text-muted-foreground">
+                {text.concertCaption}
               </figcaption>
             </figure>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section className="mt-16 md:mt-24" aria-labelledby="latest-posts">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-5">
