@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Sparkles, Calendar, Users, Heart } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
-import founderPhoto from "@/assets/founder-ailsa.webp";
+import founderPhoto from "@/assets/founder-ailsa-conducting.webp.asset.json";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -59,8 +59,10 @@ const About = () => {
         {/* Founder + Story */}
         <div className="rounded-2xl border border-border bg-card p-6 md:p-8 mb-8 overflow-hidden">
           <img
-            src={founderPhoto}
-            alt={t("alt.ailsaStudio")}
+            src={founderPhoto.url}
+            alt={t("alt.ailsaConducting")}
+            width={1600}
+            height={900}
             className="w-full h-auto rounded-xl mb-5 object-cover"
             loading="eager"
           />
