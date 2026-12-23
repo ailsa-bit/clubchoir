@@ -9,7 +9,7 @@ const copy = {
     metaDescription: "Songs that stay with us, the science of why they stick, and stories of family, community and singing together. A weekly read from Ailsa.",
     eyebrow: "A note from Ailsa",
     back: "Back to Tra-la-la",
-    opening: "You know the song you haven’t heard in forty years, and you still know every word? That’s what this place is about.",
+    opening: "Somewhere along the way, someone told you you couldn’t sing. This is the place that says otherwise.",
     paragraphs: [
       "This is for the people who hum in the car and catch themselves. For the ones who were told once, a long time ago, that they couldn’t sing, and believed it. For the ones who didn’t grow up with music in the house, or never learned it at school, and always wondered if they’d missed their chance.",
       "You haven’t. Music was never only for the people who studied it. It belongs to anyone who wants a part of it, wherever you are, whatever your level, however far along you are.",
@@ -22,7 +22,7 @@ const copy = {
     metaDescription: "Les chansons qui nous restent en tête, la science qui l’explique et des histoires de famille, de communauté et de chant ensemble. Chaque semaine, avec Ailsa.",
     eyebrow: "Un mot d’Ailsa",
     back: "Retour à Tra-la-la",
-    opening: "Vous connaissez cette chanson que vous n’avez pas entendue depuis quarante ans, mais dont vous savez encore toutes les paroles ? C’est de ça qu’il est question ici.",
+    opening: "Quelque part en chemin, quelqu’un vous a dit que vous ne saviez pas chanter. Voici l’endroit qui dit le contraire.",
     paragraphs: [
       "Ici, c’est pour celles et ceux qui fredonnent en voiture et se surprennent à le faire. Pour celles et ceux à qui on a dit un jour, il y a longtemps, qu’ils ne pouvaient pas chanter, et qui l’ont cru. Pour celles et ceux qui n’ont pas grandi avec la musique à la maison, ou ne l’ont jamais apprise à l’école, et qui se sont toujours demandé s’ils avaient manqué leur chance.",
       "Vous ne l’avez pas manquée. La musique n’a jamais été réservée à ceux qui l’ont étudiée. Elle appartient à quiconque veut y prendre part, où que vous soyez, quel que soit votre niveau, à n’importe quelle étape de votre parcours.",

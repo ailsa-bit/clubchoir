@@ -10,9 +10,9 @@ const copy = {
     metaTitle: "Tra-la-la | Ailsa's weekly singing blog — Club Choir",
     metaDescription: "Tra-la-la is Ailsa’s weekly Club Choir blog about singing, community, confidence, memory and the joy music brings. No singing experience needed.",
     eyebrow: "A weekly blog by Ailsa",
-    subtitle: "Singing, community, and everything singing brings with it.",
+    subtitle: "Sing together. Learn together. Laugh together.",
     introductionLabel: "A note from Ailsa",
-    opening: "You know the song you haven’t heard in forty years, and you still know every word? That’s what this place is about.",
+    opening: "Somewhere along the way, someone told you you couldn’t sing. This is the place that says otherwise.",
     paragraphs: [
       "This is for the people who hum in the car and catch themselves. For the ones who were told once, a long time ago, that they couldn’t sing, and believed it. For the ones who didn’t grow up with music in the house, or never learned it at school, and always wondered if they’d missed their chance.",
       "You haven’t. Music was never only for the people who studied it. It belongs to anyone who wants a part of it, wherever you are, whatever your level, however far along you are.",
@@ -31,9 +31,9 @@ const copy = {
     metaTitle: "Tra-la-la | Le blogue hebdomadaire d’Ailsa — Club Choir",
     metaDescription: "Tra-la-la est le blogue hebdomadaire d’Ailsa sur le chant, la communauté, la confiance, la mémoire et la joie que la musique apporte.",
     eyebrow: "Le blogue hebdomadaire d’Ailsa",
-    subtitle: "Le chant, la communauté et tout ce que le chant apporte.",
+    subtitle: "Chantons ensemble. Apprenons ensemble. Rions ensemble.",
     introductionLabel: "Un mot d’Ailsa",
-    opening: "Vous connaissez cette chanson que vous n’avez pas entendue depuis quarante ans, mais dont vous savez encore toutes les paroles ? C’est de ça qu’il est question ici.",
+    opening: "Quelque part en chemin, quelqu’un vous a dit que vous ne saviez pas chanter. Voici l’endroit qui dit le contraire.",
     paragraphs: [
       "Ici, c’est pour celles et ceux qui fredonnent en voiture et se surprennent à le faire. Pour celles et ceux à qui on a dit un jour, il y a longtemps, qu’ils ne pouvaient pas chanter, et qui l’ont cru. Pour celles et ceux qui n’ont pas grandi avec la musique à la maison, ou ne l’ont jamais apprise à l’école, et qui se sont toujours demandé s’ils avaient manqué leur chance.",
       "Vous ne l’avez pas manquée. La musique n’a jamais été réservée à ceux qui l’ont étudiée. Elle appartient à quiconque veut y prendre part, où que vous soyez, quel que soit votre niveau, à n’importe quelle étape de votre parcours.",

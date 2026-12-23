@@ -185,3 +185,6 @@
 - [x] Load approved Post 1 exactly, including all five Sources and the “Tra-la-la” sign-off; support posts without a Sources section and verify in preview only.
 - [x] Load Post 2, “Guitar After Dinner,” exactly as a personal essay with its own “Try this at home” section, no “In short” or Sources section, and the exact sign-off; verify in preview only.
 - [x] Load Post 3, “The songs that remember for us,” exactly with both closing paragraphs, all five Sources and the exact sign-off; exclude draft working notes and verify all three posts in preview only.
+
+## Tra-la-la front page wording
+- [x] Show the approved tagline and introduction on the Tra-la-la front page; preview only.

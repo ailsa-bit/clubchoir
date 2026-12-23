@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import BlogPostTemplate from "@/components/BlogPostTemplate";
+import BlogHome from "@/pages/BlogHome";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { blogPosts, getBlogPostsNewestFirst, type BlogPost } from "@/data/blog";
 
@@ -17,6 +18,14 @@ const renderTemplate = (post: BlogPost) => render(
   <LanguageProvider>
     <MemoryRouter>
       <BlogPostTemplate post={post} />
+    </MemoryRouter>
+  </LanguageProvider>,
+);
+
+const renderHome = () => render(
+  <LanguageProvider>
+    <MemoryRouter>
+      <BlogHome />
     </MemoryRouter>
   </LanguageProvider>,
 );
@@ -105,6 +114,22 @@ describe("Tra-la-la blog", () => {
 
     expect(screen.getByRole("heading", { name: "En bref" })).toBeInTheDocument();
     expect(document.querySelector("article footer")?.textContent?.trim()).toBe("Tra-la-la");
+  });
+
+  it("shows the approved tagline and introduction on the front page", () => {
+    renderHome();
+
+    expect(screen.getByText("Sing together. Learn together. Laugh together.")).toBeInTheDocument();
+    expect(screen.getByText("Somewhere along the way, someone told you you couldn’t sing. This is the place that says otherwise.")).toBeInTheDocument();
+    expect(screen.queryByText(/forty years/)).not.toBeInTheDocument();
+  });
+
+  it("shows the approved French tagline and introduction on the front page", () => {
+    localStorage.setItem("clubchoir-lang", "fr");
+    renderHome();
+
+    expect(screen.getByText("Chantons ensemble. Apprenons ensemble. Rions ensemble.")).toBeInTheDocument();
+    expect(screen.getByText("Quelque part en chemin, quelqu’un vous a dit que vous ne saviez pas chanter. Voici l’endroit qui dit le contraire.")).toBeInTheDocument();
   });
 
   it("gives each article its own search description and public address", () => {
