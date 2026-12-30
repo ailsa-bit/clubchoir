@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Send, Eye, Mail, Users, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
@@ -8,6 +9,7 @@ import { useAdmin } from "@/hooks/use-admin";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { FALL_VIDEO_KEYS, FALL_VIDEO_LOCATION, type FallVideoSegment } from "@/lib/fall-showcase-campaign";
+import { HUDSON_NEW_YEAR_TITLE, hudsonNewYearAudience, renderHudsonNewYearCampaign } from "@/lib/hudson-new-year-campaign";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
@@ -95,7 +97,7 @@ const Campaigns = () => {
     ...Object.fromEntries(SW.map((k) => [k, {}])),
   } as any);
 
-  const [previewSegment, setPreviewSegment] = useState<Segment | null>(null);
+  const [previewSegment, setPreviewSegment] = useState<Segment | "hudson-new-year-draft" | null>(null);
   const [previewHtml, setPreviewHtml] = useState<string>("");
   const [previewSubject, setPreviewSubject] = useState<string>("");
   const [confirmSegment, setConfirmSegment] = useState<Segment | null>(null);
@@ -105,6 +107,32 @@ const Campaigns = () => {
   const [preflight, setPreflight] = useState<Preflight | null>(null);
   const [preflightLoading, setPreflightLoading] = useState(false);
   const [excludedEmails, setExcludedEmails] = useState<string[]>([]);
+
+  const hudsonDraft = useQuery({
+    queryKey: ['hudson-new-year-draft-audience'],
+    enabled: isAdmin,
+    queryFn: async () => {
+      const registrations = [];
+      const contacts = [];
+      for (;;) {
+        const { data, error } = await supabase.from('session_registrations')
+          .select('id,email,first_name,last_name,location,session_label,payment_status,removed_at')
+          .eq('session_label', 'fall-2026').eq('location', 'Hudson')
+          .order('id').range(registrations.length, registrations.length + 499);
+        if (error) throw error;
+        if (!data?.length) break;
+        registrations.push(...data);
+      }
+      for (;;) {
+        const { data, error } = await supabase.from('members').select('id,email,crm_tags')
+          .order('id').range(contacts.length, contacts.length + 499);
+        if (error) throw error;
+        if (!data?.length) break;
+        contacts.push(...data);
+      }
+      return hudsonNewYearAudience(registrations, contacts);
+    },
+  });
 
   useEffect(() => {
     (async () => {
@@ -308,6 +336,28 @@ const Campaigns = () => {
         )}
 
         <div className="space-y-4">
+          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h2 className="font-heading font-bold text-xl">{HUDSON_NEW_YEAR_TITLE}</h2>
+                <p className="text-sm text-muted-foreground mt-1 max-w-xl">English + French. Renewed Legion contract, Tuesday February 16 return, 14 weeks, and Winter/Spring registration. Confirmed Fall 2026 Hudson members only, respecting mailing opt-outs.</p>
+              </div>
+              <span className="text-sm font-semibold text-foreground">Draft — awaiting approval</span>
+            </div>
+            <p className="text-sm mt-4" role="status">
+              {hudsonDraft.isError ? 'Could not load the Hudson audience. No emails have been sent.' : hudsonDraft.isPending ? 'Checking Hudson members…' : `${hudsonDraft.data.length} eligible Hudson members · Nothing sent`}
+            </p>
+            {hudsonDraft.isError && <Button variant="outline" size="sm" className="mt-2" onClick={() => hudsonDraft.refetch()}>Retry Hudson audience</Button>}
+            <div className="flex flex-wrap gap-2 mt-4">
+              <Button variant="outline" size="sm" onClick={() => {
+                const draft = renderHudsonNewYearCampaign();
+                setPreviewSubject(draft.subject);
+                setPreviewHtml(draft.html);
+                setPreviewSegment('hudson-new-year-draft');
+              }}><Eye className="w-4 h-4 mr-1.5" />Preview Hudson New Year email</Button>
+              <Button size="sm" disabled>Sending held for approval</Button>
+            </div>
+          </div>
           {SEGMENTS.map((s) => {
             const total = counts[s.key];
             const sent = sentCounts[s.key];

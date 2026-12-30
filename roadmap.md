@@ -188,3 +188,8 @@
 
 ## Tra-la-la front page wording
 - [x] Show the approved tagline and introduction on the Tra-la-la front page; preview only.
+
+## Hudson New Year campaign
+- [x] Prepare an English/French Legion-renewal draft for confirmed Fall 2026 Hudson members, with February 16, 14 weeks and registration links.
+- [x] Verify the draft, audience rules and campaign preview without sending or deploying; 30 eligible members, desktop/phone checks and 74 tests passed.
+- [ ] Waiting on Ailsa’s approval: enable sending the new Hudson draft.
