@@ -1,4 +1,4 @@
-import { SESSION_DATES, type SessionLocation } from "@/data/currentSession";
+import { SESSION_DATES, SESSION_VENUES, type SessionLocation } from "@/data/currentSession";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, AlertCircle, Calendar } from "lucide-react";
@@ -238,6 +238,7 @@ const Register = () => {
             <div className="grid sm:grid-cols-2 gap-3">
               {LOCATIONS.map((loc) => {
                 const selected = location === loc.name;
+                const venue = SESSION_VENUES[loc.name];
                 return (
                   <button
                     key={loc.name}
@@ -251,6 +252,10 @@ const Register = () => {
                     <div className="flex items-center gap-2 mb-1.5">
                       <span className={`w-2.5 h-2.5 rounded-full ${loc.dot}`} />
                       <span className="font-heading font-bold text-foreground">{loc.name}</span>
+                    </div>
+                    <div className="text-sm text-foreground/80 mb-1.5">
+                      <p className="font-semibold text-foreground">{venue.name}</p>
+                      <p>{venue.address}, {venue.city}</p>
                     </div>
                     <p className="text-sm text-foreground/80 flex items-start gap-1.5">
                       <Calendar className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />

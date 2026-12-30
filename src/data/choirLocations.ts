@@ -105,7 +105,7 @@ export const choirLocations: Record<LocationSlug, ChoirLocationData> = {
         "We meet every Tuesday night, led by director Ailsa through pop, folk, and feel-good harmonies with live instrumental accompaniment at every rehearsal. It's a no-audition community choir for adults, so whether you've sung your whole life or never set foot in a rehearsal, you're welcome to pull up a chair. Expect laughter, an end-of-term showcase, and friendships that spill out into the village long after rehearsal ends.",
       ],
       fr: [
-        "Club Choir Hudson sera lancée en septembre 2026 au Hudson Legion — un lieu de rassemblement communautaire très aimé, sur Beach Road, au cœur du village. C'est un espace chaleureux et accueillant, avec beaucoup de place pour chanter, rire et faire de nouvelles rencontres.",
+        "Club Choir Hudson se réunit au Hudson Legion — un lieu de rassemblement communautaire très aimé, sur Beach Road, au cœur du village. C'est un espace chaleureux et accueillant, avec beaucoup de place pour chanter, rire et faire de nouvelles rencontres.",
         "La session aura lieu chaque mardi soir, dirigée par Ailsa à travers la pop, le folk et des harmonies entraînantes, avec un accompagnement instrumental live à chaque répétition. C'est une chorale communautaire sans audition pour les adultes : que vous chantiez depuis toujours ou jamais, vous serez les bienvenus. Attendez-vous à des rires, un spectacle de fin de session, et des amitiés qui se prolongeront bien après les répétitions.",
       ],
     },
