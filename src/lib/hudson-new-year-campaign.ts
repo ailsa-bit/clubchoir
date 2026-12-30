@@ -13,7 +13,6 @@ export function renderHudsonNewYearCampaign() {
     html: `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#ffffff;font-family:Arial,sans-serif;color:#24324a"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center"><table role="presentation" width="600" style="width:100%;max-width:600px" cellspacing="0" cellpadding="0"><tr><td style="padding:32px 24px;line-height:1.7;border-top:6px solid #db2777"><h1 style="font-size:28px;color:#db2777">Club Choir · Hudson</h1>
 <section lang="en"><h2 style="font-size:23px">A new year, and more singing together!</h2>
 <p>Hello lovely Hudson singers,</p>
-<p>Happy New Year! I hope 2027 brings you plenty of laughter, good company and songs you just can’t help singing.</p>
 <p>I’m happy to report that we have renewed our contract with the Hudson Legion — we’re coming back!</p>
 <p>Choir starts again on <strong>Tuesday, February 16, 2027</strong>, for <strong>14 weeks</strong>. I can’t wait to start back in Hudson, hear your voices together again and fill that room with new music and laughter.</p>
 <p>The song list is now live in our member portal!</p>
@@ -25,7 +24,6 @@ ${button('https://clubchoir.ca/register', 'Register for Winter/Spring 2027')}
 <hr style="border:0;border-top:1px solid #dbe1e8;margin:32px 0">
 <section lang="fr"><h2 style="font-size:23px">Une nouvelle année, et encore plus de chansons ensemble !</h2>
 <p>Bonjour, chers choristes de Hudson,</p>
-<p>Bonne année ! Je vous souhaite une année 2027 remplie de rires, de belles rencontres et de chansons qu’on ne peut pas s’empêcher de chanter.</p>
 <p>Je suis heureuse de vous annoncer que nous avons renouvelé notre contrat avec la Légion de Hudson — nous y retournons !</p>
 <p>La chorale reprend le <strong>mardi 16 février 2027</strong>, pour <strong>14 semaines</strong>. J’ai tellement hâte de vous retrouver à Hudson, d’entendre vos voix réunies et de remplir cette salle de nouvelles chansons et de rires.</p>
 <p>La liste des chansons est maintenant en ligne dans notre portail des membres !</p>
