@@ -1,3 +1,4 @@
+import { HUDSON_NEW_YEAR_SEGMENT, HUDSON_NEW_YEAR_KEY, renderHudsonNewYearCampaign } from './hudson-new-year.ts';
 import { FALL_VIDEO_KEYS, fallVideoLocation, showcaseAudience, renderShowcaseCampaign, type FallVideoSegment } from "./fall-showcase.ts";
 import { EARLY_KEYS, earlyLocation, earlyRecipients, creditRecipients, renderCreditWelcome, renderEarlyWelcome } from "./early-registration.ts";
 import { SHOWCASE_SEGMENT, SHOWCASE_CAMPAIGN_KEY, INVITATION_SESSION, invitationsForLocation, type EmailInvitation } from "./showcase-invitations.ts";
@@ -17,9 +18,10 @@ const CONTACT = "ailsa@clubchoir.ca";
 const TEST_RECIPIENT = "ailsa@clubchoir.ca";
 const GARY_WHITE_EMAIL = "garwhite@hotmail.com";
 
-type Segment = FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = typeof HUDSON_NEW_YEAR_SEGMENT | FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 
 const CAMPAIGN_KEYS: Record<Segment, string> = {
+  [HUDSON_NEW_YEAR_SEGMENT]: HUDSON_NEW_YEAR_KEY,
   ...EARLY_KEYS,
   ...FALL_VIDEO_KEYS,
   "showcase-invitations": SHOWCASE_CAMPAIGN_KEY,
@@ -1107,6 +1109,7 @@ function renderShowcaseWeek(location: string) {
 }
 
 function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = []): { subject: string; html: string } {
+  if (segment === HUDSON_NEW_YEAR_SEGMENT) return renderHudsonNewYearCampaign();
   const videoLocation = fallVideoLocation(segment);
   if (videoLocation) return renderShowcaseCampaign(videoLocation, r.first_name);
   if (segment === "early-credit-rachel") return renderCreditWelcome();
@@ -1138,7 +1141,7 @@ function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitatio
 const NEVER_EMAIL = new Set<string>(["testmember@clubchoir.ca"]);
 
 async function loadRecipients(supabase: any, segment: Segment): Promise<Recipient[]> {
-  const videoLocation = fallVideoLocation(segment);
+  const videoLocation = segment === HUDSON_NEW_YEAR_SEGMENT ? "Hudson" : fallVideoLocation(segment);
   if (videoLocation) {
     const readAll = async (table: string, columns: string, fall = false) => {
       const rows: any[] = [];
@@ -1537,7 +1540,7 @@ serve(async (req) => {
     const previewOnly: boolean = !!body.previewOnly;
     const countOnly: boolean = !!body.countOnly;
     const preflightOnly: boolean = !!body.preflightOnly;
-    const location: string = fallVideoLocation(segment) || earlyLocation(segment) || (typeof body.location === "string" ? body.location : "all");
+    const location: string = (segment === HUDSON_NEW_YEAR_SEGMENT ? "Hudson" : undefined) || fallVideoLocation(segment) || earlyLocation(segment) || (typeof body.location === "string" ? body.location : "all");
 
     if (!Object.keys(CAMPAIGN_KEYS).includes(segment)) throw new Error("Invalid segment");
     if (location !== "all" && location !== "unknown" && !LOCATION_KEYS.includes(location)) {
@@ -1654,7 +1657,7 @@ serve(async (req) => {
     const targeted = onlyEmails.length > 0;
     const alreadySent = await loadAlreadySent(supabase, segment, targeted);
 
-    const toSendBase = (targeted && !skipIfAlreadySent && !fallVideoLocation(segment))
+    const toSendBase = (targeted && !skipIfAlreadySent && segment !== HUDSON_NEW_YEAR_SEGMENT && !fallVideoLocation(segment))
       ? recipients
       : recipients.filter((r) => !alreadySent.has(r.email));
 
@@ -1742,7 +1745,7 @@ serve(async (req) => {
       const batch = toSend.slice(i, i + batchSize);
       await Promise.all(batch.map(async (r) => {
         try {
-          if (earlyLocation(segment) || fallVideoLocation(segment)) {
+          if (segment === HUDSON_NEW_YEAR_SEGMENT || earlyLocation(segment) || fallVideoLocation(segment)) {
             // Payments can arrive while a long send is in progress; recheck before delivery.
             const fresh = await loadRecipients(supabase, segment);
             if (!fresh.some(person => person.email === r.email)) { results.skipped++; return; }
