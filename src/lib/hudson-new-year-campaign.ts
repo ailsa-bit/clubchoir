@@ -18,6 +18,9 @@ export function renderHudsonNewYearCampaign() {
 <p>Choir starts again on <strong>Tuesday, February 16, 2027</strong>, for <strong>14 weeks</strong>. I can’t wait to start back in Hudson, hear your voices together again and fill that room with music and laughter.</p>
 <p>If you haven’t registered for Winter/Spring 2027 yet, here’s your link. I would love to have you back with us!</p>
 ${button('https://clubchoir.ca/register', 'Register for Winter/Spring 2027')}
+<p>The song list is now live in our member portal! Sign in to take a look at what we’ll be singing together.</p>
+${button('https://clubchoir.ca/resources/winter-spring-2027', 'See the song list in the member portal')}
+<p>If you have any questions or need to reach me directly, email me at <a href="mailto:ailsa@clubchoir.ca">ailsa@clubchoir.ca</a>. I’m always happy to hear from you!</p>
 <p>Here’s to another wonderful session together. Wishing you and your loved ones a very happy New Year!</p>
 <p>Tra-la-la,<br>Ailsa</p></section>
 <hr style="border:0;border-top:1px solid #dbe1e8;margin:32px 0">
@@ -28,6 +31,9 @@ ${button('https://clubchoir.ca/register', 'Register for Winter/Spring 2027')}
 <p>La chorale reprend le <strong>mardi 16 février 2027</strong>, pour <strong>14 semaines</strong>. J’ai tellement hâte de vous retrouver à Hudson, d’entendre vos voix réunies et de remplir cette salle de musique et de rires.</p>
 <p>Si vous ne vous êtes pas encore inscrits pour l’hiver/printemps 2027, voici votre lien. J’aimerais beaucoup vous retrouver parmi nous !</p>
 ${button('https://clubchoir.ca/fr/register', 'S’inscrire pour l’hiver/printemps 2027')}
+<p>La liste des chansons est maintenant en ligne dans notre portail des membres ! Connectez-vous pour découvrir ce que nous chanterons ensemble.</p>
+${button('https://clubchoir.ca/fr/resources/winter-spring-2027', 'Voir la liste des chansons dans le portail des membres')}
+<p>Si vous avez des questions ou souhaitez me joindre directement, écrivez-moi à <a href="mailto:ailsa@clubchoir.ca">ailsa@clubchoir.ca</a>. Ça me fait toujours plaisir d’avoir de vos nouvelles !</p>
 <p>À une autre magnifique session ensemble ! Je vous souhaite, à vous et à vos proches, une très belle et heureuse année !</p>
 <p>Tra-la-la,<br>Ailsa</p></section>
 </td></tr></table></td></tr></table></body></html>`,
