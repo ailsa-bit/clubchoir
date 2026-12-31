@@ -86,8 +86,8 @@ describe('Winter/Spring 2027 outreach lists', () => {
   it('counts every active Montreal registration toward the places taken', () => {
     expect(montrealPlacesTaken([reg('a@x.ca', 'winter-spring-2027', 'paid'), reg('b@x.ca', 'winter-spring-2027', 'unpaid'), reg('c@x.ca', 'winter-spring-2027', 'unpaid', { removed_at: '2026-12-29' }), reg('d@x.ca', 'winter-spring-2027', 'paid', { location: 'Hudson' }), reg('e@x.ca', 'fall-2026', 'paid')])).toBe(2);
   });
-  it('holds all four campaigns as drafts with their own tracking keys', () => {
-    expect([...OUTREACH_DRAFTS].sort()).toEqual([...OUTREACH_SEGMENTS].sort());
+  it('unlocks all four approved campaigns and retains their own tracking keys', () => {
+    expect(OUTREACH_SEGMENTS.filter(segment => OUTREACH_DRAFTS.includes(segment))).toEqual([]);
     expect(new Set(Object.values(OUTREACH_KEYS)).size).toBe(4);
   });
 });

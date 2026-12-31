@@ -7,7 +7,9 @@ export const OUTREACH_KEYS = Object.fromEntries(OUTREACH_SEGMENTS.map(s => [s, `
 export const isOutreach = (segment: string): segment is OutreachSegment => (OUTREACH_SEGMENTS as readonly string[]).includes(segment);
 // Drafts can be previewed, counted and reviewed, but never delivered. Remove a
 // campaign from this list only when Ailsa approves it.
-export const OUTREACH_DRAFTS: readonly string[] = [...OUTREACH_SEGMENTS];
+// Ailsa approved all four final bilingual campaigns on December 31, 2026.
+// Delivery still requires her recipient review and explicit send confirmation.
+export const OUTREACH_DRAFTS: readonly string[] = [];
 export const OUTREACH_INFO: Record<OutreachSegment, { title: string; subject: string; description: string }> = {
   'ws27-returning-unpaid': { title: 'Campaign 1 — Returning members, registered but not paid', subject: 'Looking forward to singing with you again', description: 'Returning members with an unpaid Winter/Spring 2027 registration.' },
   'ws27-new-unpaid': { title: 'Campaign 2 — New members, registered but not paid', subject: 'Looking forward to welcoming you to Club Choir', description: 'New members with an unpaid Winter/Spring 2027 registration.' },
