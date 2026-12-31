@@ -25,7 +25,9 @@ const DETAILS: Record<Loc, { day: string; venue: string; start: string; startLon
 };
 export const MONTREAL_PLACES = 100;
 export const RACHEL_EMAIL = 'rachelsantini09@gmail.com';
-const NEVER = new Set(['testmember@clubchoir.ca', RACHEL_EMAIL]);
+// Ailsa's explicit hold (Dec 31, 2026): Valérie Garcia must not receive any of these four campaigns.
+export const VALERIE_EMAIL = 'vgarcia@hotmail.ca';
+const NEVER = new Set(['testmember@clubchoir.ca', RACHEL_EMAIL, VALERIE_EMAIL]);
 const CURRENT = 'winter-spring-2027';
 
 export interface OutreachRegistration {

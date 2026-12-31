@@ -13,6 +13,7 @@ describe('Winter/Spring 2027 outreach lists', () => {
     reg('trial@x.ca', 'try-a-session', 'free'), reg('openhouse@x.ca', 'open-house-2026', 'free'), reg('fallunpaid@x.ca', 'fall-2026', 'unpaid'),
     reg('paid@x.ca', 'winter-spring-2027', 'paid'), reg('paid@x.ca', 'fall-2026', 'paid'), reg('PAID@x.ca', 'winter-spring-2027', 'unpaid', { location: 'Hudson' }),
     reg('rachelsantini09@gmail.com', 'winter-spring-2027', 'unpaid', { is_returning_member: true }),
+    reg('vgarcia@hotmail.ca', 'winter-spring-2027', 'unpaid', { is_returning_member: true }),
     reg('refunded@x.ca', 'fall-2026', 'refunded'), reg('withdrawn@x.ca', 'fall-2026', 'withdrawn'),
     reg('gone@x.ca', 'fall-2026', 'paid', { removed_at: '2026-10-01' }),
     reg('both@x.ca', 'winter-spring-2027', 'unpaid', { is_returning_member: true }), reg('both@x.ca', 'winter-spring-2027', 'unpaid', { location: 'Hudson' }),
@@ -29,10 +30,11 @@ describe('Winter/Spring 2027 outreach lists', () => {
     const all = OUTREACH_SEGMENTS.flatMap(s => lists[s].map(r => r.email));
     expect(new Set(all).size).toBe(all.length);
   });
-  it('leaves out anyone paid for Winter/Spring 2027, and Rachel Santini, from all four', () => {
+  it('leaves out anyone paid for Winter/Spring 2027, Rachel Santini and Valérie Garcia, from all four', () => {
     const all = OUTREACH_SEGMENTS.flatMap(s => lists[s].map(r => r.email));
     expect(all).not.toContain('paid@x.ca');
     expect(all).not.toContain('rachelsantini09@gmail.com');
+    expect(all).not.toContain('vgarcia@hotmail.ca');
   });
   it('honours mailing opt-outs but keeps people who asked for the launch notice', () => {
     const out = outreachAudiences([reg('no@x.ca', 'fall-2026', 'paid'), reg('launch@x.ca', 'fall-2026', 'paid'), reg('archived@x.ca', 'try-a-session', 'free'), reg('unsub@x.ca', 'open-house-2026', 'free')],
