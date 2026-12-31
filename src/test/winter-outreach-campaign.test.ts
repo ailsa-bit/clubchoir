@@ -54,6 +54,15 @@ describe('Winter/Spring 2027 outreach lists', () => {
     expect(out['ws27-past-interest'].find(r => r.email === 'prospect@x.ca')?.location).toBe('Pointe-Claire');
     expect(campaign4Breakdown(out['ws27-past-interest'], registrations, contacts, sources)).toEqual({ tried_out: 3, registered_unpaid: 2, earlier_members: 1, other: 6 });
   });
+  it('removes centrally unsubscribed people from all four lists, including non-members', () => {
+    const out = outreachAudiences([
+      reg('returning@x.ca', 'winter-spring-2027', 'unpaid', { is_returning_member: true }),
+      reg('new@x.ca', 'winter-spring-2027', 'unpaid'),
+      reg('fall@x.ca', 'fall-2026', 'paid'),
+      reg('past@x.ca', 'try-a-session', 'free'),
+    ], [], { unsubscribedEmails: ['RETURNING@x.ca', 'new@x.ca', 'fall@x.ca', 'past@x.ca'] });
+    expect(OUTREACH_SEGMENTS.flatMap(s => out[s].map(r => r.email))).toEqual([]);
+  });
   it('blocks do-not-email and archived contacts even when another source lists them', () => {
     const contacts = [{ email: 'no@x.ca', crm_tags: ['no-email', 'notify-winter-spring-2027-launch'] }, { email: 'archived@x.ca', archived_at: '2026-01-01' }, { email: 'unsub@x.ca', crm_tags: ['unsubscribed'] }];
     const sources = { prospects: contacts.map(c => ({ email: c.email })), trial_guests: [{ email: 'rachelsantini09@gmail.com' }] };
@@ -139,6 +148,13 @@ describe('Winter/Spring 2027 outreach emails', () => {
     expect(t).toContain('$280');
     expect(t).toContain('Thank you, Ailsa');
     expect(t).not.toMatch(/Kensington Hall|Knox Hall/);
+  });
+  it('keeps the footer line and adds the personalized unsubscribe link', () => {
+    const url = 'https://clubchoir.ca/unsubscribe?token=signed-token';
+    const html = renderOutreach('ws27-returning-unpaid', { first_name: 'Sarah', location: 'Hudson' }, 77, url).html;
+    expect(html).toContain('To stop receiving these emails, reply or write to');
+    expect(html).toContain(`href="${url}"`);
+    expect(html).toContain('>Unsubscribe</a>');
   });
   it('only the unpaid-registration emails ask to ignore the note if already paid', () => {
     const has = (s: typeof OUTREACH_SEGMENTS[number], phrase: string) => renderOutreach(s, {}, 77).html.includes(phrase);

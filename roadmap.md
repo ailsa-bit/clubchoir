@@ -197,6 +197,7 @@
 ## Winter/Spring 2027 outreach campaigns
 - [x] Build four mutually exclusive English drafts with first-name greeting, featured own location and live Montreal figure (35, 64, 175 and 196 recipients; no overlap; Rachel and paid registrations excluded).
 - [x] Verify cards, previews, recipient lists and that the server refuses to send a draft; nothing sent.
+- [x] Add signed Unsubscribe links, Gmail/Outlook one-click headers and a shared opt-out list; verify all four previews and the confirmation flow without sending.
 - [ ] Waiting on Ailsa: approval of each campaign before its Send button is switched on; French versions to follow.
 
 ## Campaign 4 audience revision

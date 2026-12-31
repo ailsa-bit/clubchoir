@@ -38,6 +38,7 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 import ResetPassword from "./pages/ResetPassword";
 import SignedUpUsers from "./pages/SignedUpUsers";
 import Subscribe from "./pages/Subscribe";
+import Unsubscribe from "./pages/Unsubscribe";
 import CRM from "./pages/CRM";
 import Dashboard from "./pages/Dashboard";
 import Reports from "./pages/Reports";
@@ -104,6 +105,7 @@ const App = () => (
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/signed-up-users" element={<SignedUpUsers />} />
             <Route path="/subscribe" element={<Subscribe />} />
+            <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/crm" element={<CRM />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/signup-issues" element={<SignupIssues />} />

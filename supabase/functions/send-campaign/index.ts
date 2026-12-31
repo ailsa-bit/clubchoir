@@ -4,6 +4,7 @@ import { FALL_VIDEO_KEYS, fallVideoLocation, showcaseAudience, renderShowcaseCam
 import { EARLY_KEYS, earlyLocation, earlyRecipients, creditRecipients, renderCreditWelcome, renderEarlyWelcome } from "./early-registration.ts";
 import { SHOWCASE_SEGMENT, SHOWCASE_CAMPAIGN_KEY, INVITATION_SESSION, invitationsForLocation, type EmailInvitation } from "./showcase-invitations.ts";
 import { emailButton } from "../_shared/email-button.ts";
+import { unsubscribeUrls as buildUnsubscribeUrls, unsubscribeHeaders } from "../_shared/unsubscribe.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
@@ -1110,8 +1111,8 @@ function renderShowcaseWeek(location: string) {
   };
 }
 
-function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = []): { subject: string; html: string } {
-  if (isOutreach(segment)) return renderOutreach(segment, r, outreachMontrealTaken);
+function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = [], unsubscribe?: { link: string; header: string }): { subject: string; html: string } {
+  if (isOutreach(segment)) return renderOutreach(segment, r, outreachMontrealTaken, unsubscribe?.link);
   if (segment === HUDSON_NEW_YEAR_SEGMENT) return renderHudsonNewYearCampaign();
   const videoLocation = fallVideoLocation(segment);
   if (videoLocation) return renderShowcaseCampaign(videoLocation, r.first_name);
@@ -1146,6 +1147,13 @@ const NEVER_EMAIL = new Set<string>(["testmember@clubchoir.ca"]);
 // Montreal places taken, refreshed from the live registrations each time an outreach list is loaded.
 let outreachMontrealTaken = 0;
 
+async function outreachUnsubscribe(email: string): Promise<{ link: string; header: string }> {
+  const secret = Deno.env.get("UNSUBSCRIBE_SECRET");
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  if (!secret || !supabaseUrl) throw new Error("Unsubscribe is not configured");
+  return buildUnsubscribeUrls(email, secret, supabaseUrl, SITE_URL);
+}
+
 async function loadRecipients(supabase: any, segment: Segment): Promise<Recipient[]> {
   if (isOutreach(segment)) {
     // Page through every source; never truncate recipients or exclusions.
@@ -1158,11 +1166,12 @@ async function loadRecipients(supabase: any, segment: Segment): Promise<Recipien
         rows.push(...data);
       }
     };
-    const [registrations, contacts] = await Promise.all([
+    const [registrations, contacts, unsubscribes] = await Promise.all([
       readAll("session_registrations", "id,email,first_name,last_name,location,session_label,payment_status,is_returning_member,removed_at,created_at"),
       readAll("members", "id,email,first_name,last_name,location,created_at,crm_tags,archived_at"),
+      readAll("email_unsubscribes", "id,email"),
     ]);
-    const sources = segment === 'ws27-past-interest' ? await (async () => {
+    const extraSources = segment === 'ws27-past-interest' ? await (async () => {
       const [prospects, trial_guests, open_house_rsvps, member_sessions] = await Promise.all([
         readAll("prospects", "id,email,first_name,last_name,locations,created_at"),
         readAll("trial_guests", "id,email,first_name,last_name,location,created_at"),
@@ -1171,6 +1180,7 @@ async function loadRecipients(supabase: any, segment: Segment): Promise<Recipien
       ]);
       return { prospects, trial_guests, open_house_rsvps, member_sessions };
     })() : {};
+    const sources = { ...extraSources, unsubscribedEmails: unsubscribes.map((r: any) => r.email) };
     outreachMontrealTaken = montrealPlacesTaken(registrations);
     return outreachAudiences(registrations, contacts, sources)[segment];
   }
@@ -1648,7 +1658,8 @@ serve(async (req) => {
         email: "sample@example.com", first_name: "Sample", last_name: "Singer",
         location: location !== "all" && location !== "unknown" ? location : "Montreal",
       };
-      const { subject, html } = renderEmail(segment, fallback, showcaseFiles[fallback.location]);
+      const unsubscribe = isOutreach(segment) ? await outreachUnsubscribe(fallback.email) : undefined;
+      const { subject, html } = renderEmail(segment, fallback, showcaseFiles[fallback.location], unsubscribe);
       return new Response(JSON.stringify({ subject, html, count: recipients.length, attachments: showcaseFiles[fallback.location] || [] }), {
         status: 200, headers: { "Content-Type": "application/json", ...corsHeaders },
       });
@@ -1670,12 +1681,14 @@ serve(async (req) => {
         email: TEST_RECIPIENT, first_name: "Ailsa", last_name: "Pehi",
         location: location !== "all" && location !== "unknown" ? location : "Montreal",
       };
-      const { subject, html } = renderEmail(segment, testRecipient, showcaseFiles[testRecipient.location]);
+      const unsubscribe = isOutreach(segment) ? await outreachUnsubscribe(testRecipient.email) : undefined;
+      const { subject, html } = renderEmail(segment, testRecipient, showcaseFiles[testRecipient.location], unsubscribe);
       const testResult = await resend.emails.send({
         from: "Club Choir <noreply@clubchoir.ca>",
         to: [TEST_RECIPIENT],
         subject: `[TEST] ${subject}`,
         html,
+        ...(unsubscribe ? { headers: unsubscribeHeaders(unsubscribe.header) } : {}),
         attachments: (showcaseFiles[testRecipient.location] || []).map((inv) => ({ filename: inv.file_name, path: inv.url })),
       });
       if (testResult.error) throw new Error(testResult.error.message);
@@ -1793,7 +1806,8 @@ serve(async (req) => {
             const fresh = await loadRecipients(supabase, segment);
             if (!fresh.some(person => person.email === r.email)) { results.skipped++; return; }
           }
-          const { subject, html: baseHtml } = renderEmail(segment, r, showcaseFiles[r.location]);
+          const unsubscribe = isOutreach(segment) ? await outreachUnsubscribe(r.email) : undefined;
+          const { subject, html: baseHtml } = renderEmail(segment, r, showcaseFiles[r.location], unsubscribe);
           const html = apologyNote
             ? baseHtml.replace("<p style=", `${APOLOGY_HTML}<p style=`)
             : baseHtml;
@@ -1803,6 +1817,7 @@ serve(async (req) => {
             to: [r.email],
             subject,
             html,
+            ...(unsubscribe ? { headers: unsubscribeHeaders(unsubscribe.header) } : {}),
             ...(segment === SHOWCASE_SEGMENT ? {
               attachments: (showcaseFiles[r.location] || []).map((inv) => ({ filename: inv.file_name, path: inv.url })),
             } : {}),

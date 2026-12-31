@@ -42,6 +42,7 @@ export interface OutreachSources {
   trial_guests?: OutreachContact[];
   open_house_rsvps?: OutreachContact[];
   member_sessions?: { member_id: string; session_name: string }[];
+  unsubscribedEmails?: string[];
 }
 export interface OutreachRecipient { email: string; first_name: string; last_name: string; location: string }
 
@@ -55,7 +56,7 @@ export function montrealPlacesTaken(registrations: OutreachRegistration[]) {
 
 /** The four lists. A person appears in at most one; the earlier campaign wins. */
 export function outreachAudiences(registrations: OutreachRegistration[], contacts: OutreachContact[], sources: OutreachSources = {}): Record<OutreachSegment, OutreachRecipient[]> {
-  const optedOut = new Set<string>();
+  const optedOut = new Set<string>((sources.unsubscribedEmails || []).map(key));
   for (const c of contacts) {
     const tags = c.crm_tags || [];
     // Mailing opt-outs are honoured, except for people who asked to be told when this session launches.
@@ -151,7 +152,7 @@ const esc = (s: string) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&am
 const MAIL = '<a href="mailto:ailsa@clubchoir.ca" style="color:#db2777">ailsa@clubchoir.ca</a>';
 const SITE = '<a href="https://clubchoir.ca/register" style="color:#db2777">clubchoir.ca</a>';
 
-export function renderOutreach(segment: OutreachSegment, r: { first_name?: string; location?: string }, _montrealTaken = 0) {
+export function renderOutreach(segment: OutreachSegment, r: { first_name?: string; location?: string }, _montrealTaken = 0, unsubscribeUrl = '') {
   const own = r.location || '';
   const first = String(r.first_name || '').trim();
   const alreadyPaid = 'If you have already sent your payment in the last day or two, thank you, and please just ignore this note.';
@@ -203,6 +204,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
 <div>${d.day} at ${d.venue}, 7:00 to 8:30 PM</div>
 <div>Starting <strong>${d.startLong}</strong></div></td></tr></table>` : '';
   const [opening, ...rest] = body[segment];
+  const unsubscribeLink = unsubscribeUrl ? ` &nbsp;·&nbsp; <a href="${esc(unsubscribeUrl)}" style="color:#7b8794;text-decoration:underline">Unsubscribe</a>` : '';
   return {
     subject: OUTREACH_INFO[segment].subject,
     html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#ffffff;font-family:Arial,sans-serif;color:#24324a"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center"><table role="presentation" width="600" style="width:100%;max-width:600px" cellspacing="0" cellpadding="0"><tr><td style="padding:32px 24px;font-size:16px;line-height:1.7;border-top:6px solid #db2777"><h1 style="margin:0 0 20px;font-size:26px;color:#db2777">Club Choir</h1>
@@ -211,7 +213,7 @@ ${p(opening)}
 ${featured}
 ${rest.map(block).join('\n')}
 ${p('Thank you,<br>Ailsa')}
-<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #dbe1e8;font-size:12px;color:#7b8794">You are receiving this because you signed up with Club Choir. To stop receiving these emails, reply or write to ${MAIL}.</p>
+<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #dbe1e8;font-size:12px;color:#7b8794">You are receiving this because you signed up with Club Choir. To stop receiving these emails, reply or write to ${MAIL}.${unsubscribeLink}</p>
 </td></tr></table></td></tr></table></body></html>`,
   };
 }

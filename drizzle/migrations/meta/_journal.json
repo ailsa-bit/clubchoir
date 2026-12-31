@@ -71,6 +71,20 @@
       "when": 1797693201377,
       "tag": "0009_create_location_trial_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798738905086,
+      "tag": "0010_create_email_unsubscribes",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798739025413,
+      "tag": "0011_optimize_email_unsubscribe_policy",
+      "breakpoints": true
     }
   ]
 }
