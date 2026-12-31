@@ -114,8 +114,8 @@ describe('Winter/Spring 2027 outreach emails', () => {
     expect(t3).toContain('Your choir Hudson Tuesdays at the Legion, 7:00 to 8:30 PM Starting Tuesday, February 16, 2027');
     expect(t3).toContain('clubchoir.ca');
     expect(t3).toContain('please register online first before sending your payment');
-    expect(t3).toContain('How to pay by e-Transfer');
-    expect(t3).toContain('What is the choir name?');
+    expect(t3).toContain('receive the e-Transfer details right away once you register');
+    expect(t3).not.toContain('How to pay by e-Transfer');
     expect(t3).not.toMatch(/binder|No auditions|learn by ear|Montreal|Saint-Hubert|Pointe-Claire|Showcase|May 17|May 18|cash|waitlist|of 100 places/i);
 
     const t4 = text(renderOutreach('ws27-past-interest', { first_name: 'Sarah', location: 'Hudson' }, 77).html);

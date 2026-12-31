@@ -183,8 +183,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
     'ws27-fall-not-registered': [
       isLoc(own) ? `I have been thinking of you as we get ready for Winter/Spring 2027 in ${esc(own)}, and I wanted to write personally to say we would love to have you back.` : 'I have been thinking of you as we get ready for Winter/Spring 2027, and I wanted to write personally to say we would love to have you back.',
       'Ten new songs, the same great energy, and another 14 weeks of singing together — it would not be the same without you.',
-      `Registration is open now at ${SITE} ($280 by e-Transfer). Spots are filling up as we get closer to February — please register online first before sending your payment so we have your spot on our list when your e-Transfer arrives.`,
-      eTransferBox,
+      `Registration is open now at ${SITE} ($280 by e-Transfer). Spots are filling up as we get closer to February — please register online first before sending your payment, and you will receive the e-Transfer details right away once you register.`,
       'I hope to see you in February.',
     ],
     'ws27-past-interest': [
