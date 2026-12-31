@@ -8,12 +8,13 @@ import { useAdmin } from "@/hooks/use-admin";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { FALL_VIDEO_KEYS, FALL_VIDEO_LOCATION, type FallVideoSegment } from "@/lib/fall-showcase-campaign";
+import { OUTREACH_SEGMENTS, OUTREACH_KEYS, OUTREACH_INFO, OUTREACH_DRAFTS, type OutreachSegment } from "@/lib/winter-outreach-campaign";
 import { HUDSON_NEW_YEAR_TITLE, HUDSON_NEW_YEAR_SEGMENT, HUDSON_NEW_YEAR_KEY } from "@/lib/hudson-new-year-campaign";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 
-type Segment = typeof HUDSON_NEW_YEAR_SEGMENT | FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = OutreachSegment | typeof HUDSON_NEW_YEAR_SEGMENT | FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "choir-tonight" | "resources-week3-paid" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 const SW = ["showcase-week-montreal", "showcase-week-hudson", "showcase-week-saint-hubert", "showcase-week-pointe-claire"] as const;
 
 const LOCATIONS = ["Montreal", "Hudson", "Saint-Hubert", "Pointe-Claire"] as const;
@@ -42,7 +43,10 @@ interface Preflight {
 const EARLY = ["early-welcome-montreal", "early-welcome-hudson", "early-welcome-saint-hubert", "early-welcome-pointe-claire", "early-credit-rachel"] as const;
 const EARLY_LOCATION = Object.fromEntries(EARLY.map((key, i) => [key, LOCATIONS[i] || "Pointe-Claire"]));
 
+const isDraft = (seg: Segment | null) => !!seg && OUTREACH_DRAFTS.includes(seg);
+
 const EMPTY_COUNTS = {
+  ...Object.fromEntries(OUTREACH_SEGMENTS.map(k => [k, 0])),
   [HUDSON_NEW_YEAR_SEGMENT]: 0,
   ...Object.fromEntries(Object.keys(FALL_VIDEO_KEYS).map(key => [key, 0])),
   ...Object.fromEntries(EARLY.map(k => [k, 0])),
@@ -54,9 +58,13 @@ const EMPTY_COUNTS = {
 } as Record<Segment, number>;
 
 // Each location has its own tracking key. Past send history stays stored.
-const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = { [HUDSON_NEW_YEAR_SEGMENT]: HUDSON_NEW_YEAR_KEY, ...FALL_VIDEO_KEYS, ...Object.fromEntries(EARLY.map(key => [key, `winter-spring-2027-${key}-v1`])) };
+const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = { ...OUTREACH_KEYS, [HUDSON_NEW_YEAR_SEGMENT]: HUDSON_NEW_YEAR_KEY, ...FALL_VIDEO_KEYS, ...Object.fromEntries(EARLY.map(key => [key, `winter-spring-2027-${key}-v1`])) };
 
-const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [{ key: HUDSON_NEW_YEAR_SEGMENT, title: HUDSON_NEW_YEAR_TITLE, description: "Approved English + French invitation: renewed Legion contract, February 16 return, 14 weeks, song-list announcement and registration. Confirmed Fall Hudson members only, excluding mailing opt-outs.", color: "border-primary/30 bg-primary/5" }, ...Object.entries(FALL_VIDEO_LOCATION).map(([key, location]) => ({
+const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [...OUTREACH_SEGMENTS.map(key => ({
+  key, title: OUTREACH_INFO[key].title,
+  description: `Subject: “${OUTREACH_INFO[key].subject}”. ${OUTREACH_INFO[key].description} English only. Greets each person by first name and features their own location; choose a location below to preview that version. Paid Winter/Spring 2027 registrations, Rachel Santini and mailing opt-outs are excluded, and nobody is on more than one of the four lists.`,
+  color: "border-amber-300 bg-amber-50",
+})), { key: HUDSON_NEW_YEAR_SEGMENT, title: HUDSON_NEW_YEAR_TITLE, description: "Approved English + French invitation: renewed Legion contract, February 16 return, 14 weeks, song-list announcement and registration. Confirmed Fall Hudson members only, excluding mailing opt-outs.", color: "border-primary/30 bg-primary/5" }, ...Object.entries(FALL_VIDEO_LOCATION).map(([key, location]) => ({
   key: key as FallVideoSegment, title: `${location} — Showcase video`,
   description: "Fall 2026 congratulations, your location’s showcase playlist, and Winter/Spring 2027 registration. English + French. Confirmed Fall members only, excluding mailing opt-outs.",
   color: "border-primary/30 bg-primary/5",
@@ -79,6 +87,7 @@ const Campaigns = () => {
     ...Object.fromEntries(SW.map((k) => [k, {}])),
   } as any);
   const [locFilter, setLocFilter] = useState<Record<Segment, LocationFilter>>({
+    ...Object.fromEntries(OUTREACH_SEGMENTS.map(k => [k, "all"])),
     [HUDSON_NEW_YEAR_SEGMENT]: "Hudson",
     ...FALL_VIDEO_LOCATION,
     ...Object.fromEntries(EARLY.map(key => [key, EARLY_LOCATION[key]])),
@@ -295,7 +304,7 @@ const Campaigns = () => {
         <div className="text-center mb-8">
           <Mail className="w-10 h-10 text-primary mx-auto mb-3" />
           <h1 className="font-heading font-bold text-3xl mb-2">Club Choir Email Campaigns</h1>
-          <p className="text-muted-foreground">Fall showcase video campaigns and Winter/Spring 2027 welcome emails. Nothing is sent until you review and confirm.</p>
+          <p className="text-muted-foreground">Winter/Spring 2027 campaigns and Fall showcase video emails. Nothing is sent until you review and confirm; drafts cannot be sent until you approve them.</p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => navigate("/deliverability")}>
             View email deliverability
           </Button>
@@ -324,6 +333,9 @@ const Campaigns = () => {
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
                   <div>
                     <h2 className="font-heading font-bold text-xl text-foreground">{s.title}</h2>
+                    {isDraft(s.key) && (
+                      <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold">Draft — awaiting your approval · Nothing sent</span>
+                    )}
                     <p className="text-sm text-muted-foreground mt-1 max-w-xl">{s.description}</p>
                   </div>
                   <div className="flex items-center gap-4 text-sm">
@@ -382,7 +394,7 @@ const Campaigns = () => {
                     {sending === s.key ? (
                       <><Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> Sending…</>
                     ) : (
-                      <><Send className="w-4 h-4 mr-1.5" /> Send to {newAudience ?? "…"} new {filter === "all" ? "(all locations)" : filter === "unknown" ? "(no location)" : `(${filter})`}</>
+                      <>{isDraft(s.key) ? <><Users className="w-4 h-4 mr-1.5" /> Review {newAudience ?? "…"} recipients</> : <><Send className="w-4 h-4 mr-1.5" /> Send to {newAudience ?? "…"} new</>} {filter === "all" ? "(all locations)" : filter === "unknown" ? "(no location)" : `(${filter})`}</>
                     )}
 
                   </Button>
@@ -419,7 +431,7 @@ const Campaigns = () => {
       <Dialog open={confirmSegment !== null} onOpenChange={(v) => { if (!v && !preflightLoading) { setConfirmSegment(null); setPreflight(null); setExcludedEmails([]); } }}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
           <DialogHeader>
-            <DialogTitle>Send this campaign?</DialogTitle>
+            <DialogTitle>{isDraft(confirmSegment) ? "Draft recipients — nothing will be sent" : "Send this campaign?"}</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
             This verified list contains <strong>{preflight?.count ?? 0}</strong> people in the "{SEGMENTS.find((s) => s.key === confirmSegment)?.title}" segment
@@ -475,8 +487,8 @@ const Campaigns = () => {
 
           <DialogFooter>
             <Button variant="outline" onClick={() => { setConfirmSegment(null); setPreflight(null); setExcludedEmails([]); }}>Cancel</Button>
-            <Button disabled={!preflight || preflightLoading || preflight.count === 0 || preflight.issues.length > 0} onClick={() => confirmSegment && handleSend(confirmSegment)}>
-              <Send className="w-4 h-4 mr-1.5" /> Send now to {preflight?.count ?? 0}
+            <Button disabled={isDraft(confirmSegment) || !preflight || preflightLoading || preflight.count === 0 || preflight.issues.length > 0} onClick={() => confirmSegment && !isDraft(confirmSegment) && handleSend(confirmSegment)}>
+              <Send className="w-4 h-4 mr-1.5" /> {isDraft(confirmSegment) ? "Sending held for approval" : `Send now to ${preflight?.count ?? 0}`}
             </Button>
           </DialogFooter>
         </DialogContent>

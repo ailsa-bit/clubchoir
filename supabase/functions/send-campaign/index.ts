@@ -1,3 +1,4 @@
+import { OUTREACH_KEYS, OUTREACH_DRAFTS, isOutreach, outreachAudiences, montrealPlacesTaken, renderOutreach, type OutreachSegment } from './winter-outreach.ts';
 import { HUDSON_NEW_YEAR_SEGMENT, HUDSON_NEW_YEAR_KEY, renderHudsonNewYearCampaign } from './hudson-new-year.ts';
 import { FALL_VIDEO_KEYS, fallVideoLocation, showcaseAudience, renderShowcaseCampaign, type FallVideoSegment } from "./fall-showcase.ts";
 import { EARLY_KEYS, earlyLocation, earlyRecipients, creditRecipients, renderCreditWelcome, renderEarlyWelcome } from "./early-registration.ts";
@@ -18,9 +19,10 @@ const CONTACT = "ailsa@clubchoir.ca";
 const TEST_RECIPIENT = "ailsa@clubchoir.ca";
 const GARY_WHITE_EMAIL = "garwhite@hotmail.com";
 
-type Segment = typeof HUDSON_NEW_YEAR_SEGMENT | FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
+type Segment = OutreachSegment | typeof HUDSON_NEW_YEAR_SEGMENT | FallVideoSegment | "early-credit-rachel" | "early-welcome-montreal" | "early-welcome-hudson" | "early-welcome-saint-hubert" | "early-welcome-pointe-claire" | "fall-paid" | "fall-unpaid" | "fall-considering" | "hudson-open-house" | "fall-unpaid-reminder" | "fall-considering-reminder" | "hudson-open-house-reminder" | "hudson-open-house-thanks" | "binder-count-unpaid" | "binder-count-considering" | "resources-week3-paid" | "welcome-new-paid" | "welcome-late-paid" | "choir-tonight" | "showcase-invitations" | "early-reg-showcase" | "showcase-week-montreal" | "showcase-week-hudson" | "showcase-week-saint-hubert" | "showcase-week-pointe-claire";
 
 const CAMPAIGN_KEYS: Record<Segment, string> = {
+  ...OUTREACH_KEYS,
   [HUDSON_NEW_YEAR_SEGMENT]: HUDSON_NEW_YEAR_KEY,
   ...EARLY_KEYS,
   ...FALL_VIDEO_KEYS,
@@ -1109,6 +1111,7 @@ function renderShowcaseWeek(location: string) {
 }
 
 function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitation[] = []): { subject: string; html: string } {
+  if (isOutreach(segment)) return renderOutreach(segment, r, outreachMontrealTaken);
   if (segment === HUDSON_NEW_YEAR_SEGMENT) return renderHudsonNewYearCampaign();
   const videoLocation = fallVideoLocation(segment);
   if (videoLocation) return renderShowcaseCampaign(videoLocation, r.first_name);
@@ -1140,7 +1143,28 @@ function renderEmail(segment: Segment, r: Recipient, invitations: EmailInvitatio
 // Never-email addresses (test accounts etc.) — blocked on every path, no exceptions.
 const NEVER_EMAIL = new Set<string>(["testmember@clubchoir.ca"]);
 
+// Montreal places taken, refreshed from the live registrations each time an outreach list is loaded.
+let outreachMontrealTaken = 0;
+
 async function loadRecipients(supabase: any, segment: Segment): Promise<Recipient[]> {
+  if (isOutreach(segment)) {
+    // Page through both tables; never silently truncate the paid or opt-out exclusions.
+    const readAll = async (table: string, columns: string) => {
+      const rows: any[] = [];
+      for (;;) {
+        const { data, error } = await supabase.from(table).select(columns).order("id").range(rows.length, rows.length + 499);
+        if (error) throw error;
+        if (!data?.length) return rows;
+        rows.push(...data);
+      }
+    };
+    const [registrations, contacts] = await Promise.all([
+      readAll("session_registrations", "id,email,first_name,last_name,location,session_label,payment_status,is_returning_member,removed_at,created_at"),
+      readAll("members", "id,email,crm_tags,archived_at"),
+    ]);
+    outreachMontrealTaken = montrealPlacesTaken(registrations);
+    return outreachAudiences(registrations, contacts)[segment];
+  }
   const videoLocation = segment === HUDSON_NEW_YEAR_SEGMENT ? "Hudson" : fallVideoLocation(segment);
   if (videoLocation) {
     const readAll = async (table: string, columns: string, fall = false) => {
@@ -1445,15 +1469,16 @@ async function loadAlreadySent(
   return skip;
 }
 
-function validateRecipients(recipients: Recipient[]): RecipientIssue[] {
+function validateRecipients(recipients: Recipient[], relaxed = false): RecipientIssue[] {
   const seen = new Set<string>();
   const issues: RecipientIssue[] = [];
   for (const r of recipients) {
     const problems: string[] = [];
     const email = String(r.email || "").trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push("invalid email");
-    if (!String(r.first_name || "").trim()) problems.push("missing first name");
-    if (!LOCATION_KEYS.includes(r.location)) problems.push("missing or invalid location");
+    // Outreach emails fall back to "Hi," and the general location order, so neither is required.
+    if (!relaxed && !String(r.first_name || "").trim()) problems.push("missing first name");
+    if (!relaxed && !LOCATION_KEYS.includes(r.location)) problems.push("missing or invalid location");
     if (seen.has(email)) problems.push("duplicate email");
     seen.add(email);
     if (problems.length) issues.push({ email: email || "(missing email)", problems });
@@ -1476,7 +1501,7 @@ async function buildPreflight(segment: Segment, location: string, recipients: Re
   const fingerprint = Array.from(new Uint8Array(digest))
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
-  return { manifest, fingerprint, issues: validateRecipients(recipients) };
+  return { manifest, fingerprint, issues: validateRecipients(recipients, isOutreach(segment)) };
 }
 
 // ---------- handler ----------
@@ -1562,7 +1587,7 @@ serve(async (req) => {
       : location === "unknown" ? all.filter((r) => !r.location)
       : all.filter((r) => r.location === location);
     // Gary White (accompanist, home location Hudson) must be on every Saint-Hubert mailing
-    if (!fallVideoLocation(segment) && !earlyLocation(segment) && (location === "Saint-Hubert" || segment === "showcase-week-saint-hubert") && !recipients.some((r) => r.email.toLowerCase() === GARY_WHITE_EMAIL)) {
+    if (!isOutreach(segment) && !fallVideoLocation(segment) && !earlyLocation(segment) && (location === "Saint-Hubert" || segment === "showcase-week-saint-hubert") && !recipients.some((r) => r.email.toLowerCase() === GARY_WHITE_EMAIL)) {
       const { data: gary } = await supabase
         .from("members")
         .select("email, first_name, last_name, crm_tags")
@@ -1688,6 +1713,15 @@ serve(async (req) => {
       });
     }
 
+    // Drafts can be previewed, counted and reviewed, but never delivered.
+    if (OUTREACH_DRAFTS.includes(segment)) {
+      return new Response(JSON.stringify({
+        error: "This campaign is a draft. Sending is held until Ailsa approves it.",
+      }), {
+        status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
     if (preflight.issues.length) {
       return new Response(JSON.stringify({
         error: "Send blocked: recipient verification failed",
@@ -1745,7 +1779,7 @@ serve(async (req) => {
       const batch = toSend.slice(i, i + batchSize);
       await Promise.all(batch.map(async (r) => {
         try {
-          if (segment === HUDSON_NEW_YEAR_SEGMENT || earlyLocation(segment) || fallVideoLocation(segment)) {
+          if (isOutreach(segment) || segment === HUDSON_NEW_YEAR_SEGMENT || earlyLocation(segment) || fallVideoLocation(segment)) {
             // Payments can arrive while a long send is in progress; recheck before delivery.
             const fresh = await loadRecipients(supabase, segment);
             if (!fresh.some(person => person.email === r.email)) { results.skipped++; return; }

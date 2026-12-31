@@ -193,3 +193,8 @@
 - [x] Prepare an English/French Legion-renewal draft for confirmed Fall 2026 Hudson members, with February 16, 14 weeks and registration links.
 - [x] Verify the draft, audience rules and campaign preview without sending or deploying; 30 eligible members, desktop/phone checks and 74 tests passed.
 - [x] Enable and verify the approved Hudson campaign’s reviewed-recipient sending controls: deployed email capability, 30-recipient review, bilingual desktop/phone preview and 74 tests passed; no emails sent and website not published.
+
+## Winter/Spring 2027 outreach campaigns
+- [x] Build four mutually exclusive English drafts with first-name greeting, featured own location and live Montreal figure (35, 64, 175 and 196 recipients; no overlap; Rachel and paid registrations excluded).
+- [x] Verify cards, previews, recipient lists and that the server refuses to send a draft; nothing sent.
+- [ ] Waiting on Ailsa: approval of each campaign before its Send button is switched on; French versions to follow.

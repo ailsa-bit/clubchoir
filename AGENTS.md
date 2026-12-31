@@ -16,3 +16,4 @@
 - Registration removals go through `remove_session_registration`: preserve the registration as withdrawn with its reason, exclude `removed_at` rows from active dashboard lists and counts, and keep the historical row visible in Reports; the trial-waitlist reason also creates an ordered entry in `trial_waitlist_entries` for the registration's location.
 
 - Hudson New Year previews and delivery share one pure renderer in the campaign function folder, with a pinned Hudson Fall audience and dedicated tracking key, so approved wording and recipient selection cannot drift.
+- Winter/Spring outreach campaigns share one pure audience-and-renderer module in the campaign function folder; lists are assigned in campaign order so no person is on two, and a campaign listed as a draft is refused by the server on every delivery path until the owner approves it.
