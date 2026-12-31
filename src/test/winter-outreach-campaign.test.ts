@@ -39,6 +39,20 @@ describe('Winter/Spring 2027 outreach lists', () => {
       [{ email: 'NO@x.ca', crm_tags: ['no-email'] }, { email: 'launch@x.ca', crm_tags: ['no-email', 'notify-winter-spring-2027-launch'] }, { email: 'archived@x.ca', archived_at: '2026-09-01' }, { email: 'unsub@x.ca', crm_tags: ['unsubscribed'] }]);
     expect(OUTREACH_SEGMENTS.flatMap(s => out[s].map(r => r.email))).toEqual(['launch@x.ca']);
   });
+  it('keeps people who asked to join Fall 2027 off all four lists', () => {
+    const out = outreachAudiences([
+      reg('returning@x.ca', 'winter-spring-2027', 'unpaid', { is_returning_member: true }),
+      reg('new@x.ca', 'winter-spring-2027', 'unpaid'),
+      reg('fall@x.ca', 'fall-2026', 'paid'),
+      reg('past@x.ca', 'try-a-session', 'free'),
+    ], [
+      { email: 'RETURNING@x.ca', crm_tags: ['fall-2027'] },
+      { email: 'new@x.ca', crm_tags: ['fall-2027'] },
+      { email: 'fall@x.ca', crm_tags: ['fall-2027'] },
+      { email: 'past@x.ca', crm_tags: ['fall-2027'] },
+    ]);
+    expect(OUTREACH_SEGMENTS.flatMap(s => out[s].map(r => r.email))).toEqual([]);
+  });
   it('includes everyone remaining from all record sources and keeps campaigns 1–3 unchanged', () => {
     const contacts = [{ id: 'old', email: 'old@x.ca', first_name: 'Older', location: 'Hudson' }, { id: 'recent', email: 'recent@x.ca', first_name: 'Recent', location: 'Montreal' }];
     const sources = {

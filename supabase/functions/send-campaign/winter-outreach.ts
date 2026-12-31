@@ -59,11 +59,15 @@ export function montrealPlacesTaken(registrations: OutreachRegistration[]) {
 /** The four lists. A person appears in at most one; the earlier campaign wins. */
 export function outreachAudiences(registrations: OutreachRegistration[], contacts: OutreachContact[], sources: OutreachSources = {}): Record<OutreachSegment, OutreachRecipient[]> {
   const optedOut = new Set<string>((sources.unsubscribedEmails || []).map(key));
+  // People who asked to join a later session (Fall 2027) skip this session's
+  // outreach but stay on the email list for that later session.
+  const laterSession = new Set<string>();
   for (const c of contacts) {
     const tags = c.crm_tags || [];
     // Mailing opt-outs are honoured, except for people who asked to be told when this session launches.
     const launch = tags.includes('notify-winter-spring-2027-launch');
     if (c.archived_at || tags.includes('unsubscribed') || (tags.includes('no-email') && !launch)) optedOut.add(key(c.email));
+    if (tags.includes('fall-2027')) laterSession.add(key(c.email));
   }
   const active = registrations.filter(r => !r.removed_at).map(r => ({ ...r, email: key(r.email) }));
   const current = active.filter(r => r.session_label === CURRENT);
@@ -82,7 +86,7 @@ export function outreachAudiences(registrations: OutreachRegistration[], contact
     const picked = new Map<string, OutreachRegistration>();
     for (const r of active) {
       if (!rules[segment](r)) continue;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email) || NEVER.has(r.email) || optedOut.has(r.email) || paidNow.has(r.email) || taken.has(r.email)) continue;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email) || NEVER.has(r.email) || optedOut.has(r.email) || laterSession.has(r.email) || paidNow.has(r.email) || taken.has(r.email)) continue;
       const seen = picked.get(r.email);
       // Someone with several sign-ups is addressed through their most recent one.
       if (!seen || String(r.created_at || '') > String(seen.created_at || '')) picked.set(r.email, r);
@@ -94,7 +98,7 @@ export function outreachAudiences(registrations: OutreachRegistration[], contact
   }
   // Campaigns 1–3 above keep their original selection. Campaign 4 is the
   // complement across every record source, not a previous-registration filter.
-  const blocked = new Set(optedOut);
+  const blocked = new Set([...optedOut, ...laterSession]);
   for (const c of [...contacts, ...(sources.prospects || [])]) {
     if (c.archived_at || (c.crm_tags || []).some(t => ['no-email', 'unsubscribed'].includes(t))) blocked.add(key(c.email));
   }
