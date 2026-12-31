@@ -9,7 +9,7 @@ export const isOutreach = (segment: string): segment is OutreachSegment => (OUTR
 // campaign from this list only when Ailsa approves it.
 export const OUTREACH_DRAFTS: readonly string[] = [...OUTREACH_SEGMENTS];
 export const OUTREACH_INFO: Record<OutreachSegment, { title: string; subject: string; description: string }> = {
-  'ws27-returning-unpaid': { title: 'Campaign 1 — Returning members, registered but not paid', subject: 'Your spot is waiting, and Montreal is filling up', description: 'Returning members with an unpaid Winter/Spring 2027 registration.' },
+  'ws27-returning-unpaid': { title: 'Campaign 1 — Returning members, registered but not paid', subject: 'Your spot is waiting', description: 'Returning members with an unpaid Winter/Spring 2027 registration.' },
   'ws27-new-unpaid': { title: 'Campaign 2 — New members, registered but not paid', subject: 'Welcome to Club Choir, here is what happens next', description: 'New members with an unpaid Winter/Spring 2027 registration.' },
   'ws27-fall-not-registered': { title: 'Campaign 3 — Fall 2026 members not yet registered', subject: 'We would love to have you back in February', description: 'Paid Fall 2026 members with no Winter/Spring 2027 registration.' },
   'ws27-past-interest': { title: 'Campaign 4 — Everyone else on Ailsa’s list', subject: 'Thinking about singing with us again?', description: 'Everyone else across members, past sessions, prospects, trials and Open House records, excluding campaigns 1–3, paid Winter/Spring registrations, mailing opt-outs and archived contacts.' },
@@ -166,12 +166,17 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
   const alreadyPaid = 'If you have already sent your payment in the last day or two, thank you, and please just ignore this note.';
   const fee = `The session is $280 for 14 weeks, by e-transfer to ${MAIL}, or in cash, and it finishes with a showcase for friends and family in each location, May 17 to 20, 2027.`;
   const registerNow = `You can register at ${SITE}. ${montreal}, so if you are thinking of coming back, I would love to have you settled soon.`;
+  const eTransferBox = `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;line-height:1.6">
+<div style="font-size:13px;font-weight:bold;color:#24324a;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">How to pay by e-Transfer</div>
+<div><strong>Send to:</strong> ${MAIL}</div>
+<div><strong>Amount:</strong> $280.00 CAD</div>
+<div><strong>Security question:</strong> What is the choir name?</div>
+<div><strong>Answer:</strong> clubchoir <em>(one word, all lowercase)</em></div></td></tr></table>`;
   const body: Record<OutreachSegment, string[]> = {
     'ws27-returning-unpaid': [
-      'Thank you for registering for Winter/Spring 2027, it is so good to have you coming back.',
-      `I wanted to write personally because your place is held by your registration, and paying now locks it in. ${montreal}, so I would love to have you settled before the January rush.`,
-      `It is the same $280 as last session, by e-transfer to ${MAIL}, or in cash. Same format, same feeling, ten new songs, and your binder from last session is ready to go.`,
-      `${firstRehearsals} We finish with a showcase for friends and family in each location, May 17 to 20, 2027.`,
+      isLoc(own) ? `Thank you for registering for Winter/Spring 2027 in ${esc(own)}, it is so good to have you coming back.` : 'Thank you for registering for Winter/Spring 2027, it is so good to have you coming back.',
+      'I wanted to write personally because your place is held by your registration, and paying now locks it in.',
+      eTransferBox,
       alreadyPaid,
       'I cannot wait to sing with you again.',
     ],
@@ -201,13 +206,14 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
     ],
   };
   const p = (text: string) => `<p style="margin:0 0 16px">${text}</p>`;
+  const block = (item: string) => item.startsWith('<table') ? item : p(item);
   const d = isLoc(own) ? DETAILS[own] : null;
+  const showcaseLine = segment === 'ws27-returning-unpaid' ? '' : `\n<div>Showcase: ${d?.showcase}</div>`;
   const featured = d ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#fdf2f8;border-left:5px solid #db2777;border-radius:8px;padding:16px 18px;line-height:1.6">
 <div style="font-size:13px;font-weight:bold;color:#db2777;text-transform:uppercase;letter-spacing:.04em">Your choir</div>
 <div style="font-size:20px;font-weight:bold;color:#24324a">${esc(own)}</div>
 <div>${d.day} at ${d.venue}, 7:00 to 8:30 PM</div>
-<div>Starting <strong>${d.startLong}</strong></div>
-<div>Showcase: ${d.showcase}</div></td></tr></table>` : '';
+<div>Starting <strong>${d.startLong}</strong></div>${showcaseLine}</td></tr></table>` : '';
   const [opening, ...rest] = body[segment];
   return {
     subject: OUTREACH_INFO[segment].subject,
@@ -215,7 +221,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
 ${p(first ? `Hi ${esc(first)},` : 'Hi,')}
 ${p(opening)}
 ${featured}
-${rest.map(p).join('\n')}
+${rest.map(block).join('\n')}
 ${p('Thank you,<br>Ailsa')}
 <p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #dbe1e8;font-size:12px;color:#7b8794">You are receiving this because you signed up with Club Choir. To stop receiving these emails, reply or write to ${MAIL}.</p>
 </td></tr></table></td></tr></table></body></html>`,
