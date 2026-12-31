@@ -9,10 +9,10 @@ export const isOutreach = (segment: string): segment is OutreachSegment => (OUTR
 // campaign from this list only when Ailsa approves it.
 export const OUTREACH_DRAFTS: readonly string[] = [...OUTREACH_SEGMENTS];
 export const OUTREACH_INFO: Record<OutreachSegment, { title: string; subject: string; description: string }> = {
-  'ws27-returning-unpaid': { title: 'Campaign 1 — Returning members, registered but not paid', subject: 'Your spot is waiting', description: 'Returning members with an unpaid Winter/Spring 2027 registration.' },
-  'ws27-new-unpaid': { title: 'Campaign 2 — New members, registered but not paid', subject: 'Welcome to Club Choir, here is what happens next', description: 'New members with an unpaid Winter/Spring 2027 registration.' },
+  'ws27-returning-unpaid': { title: 'Campaign 1 — Returning members, registered but not paid', subject: 'Looking forward to singing with you again', description: 'Returning members with an unpaid Winter/Spring 2027 registration.' },
+  'ws27-new-unpaid': { title: 'Campaign 2 — New members, registered but not paid', subject: 'Looking forward to welcoming you to Club Choir', description: 'New members with an unpaid Winter/Spring 2027 registration.' },
   'ws27-fall-not-registered': { title: 'Campaign 3 — Fall 2026 members not yet registered', subject: 'We would love to have you back in February', description: 'Paid Fall 2026 members with no Winter/Spring 2027 registration.' },
-  'ws27-past-interest': { title: 'Campaign 4 — Everyone else on Ailsa’s list', subject: 'Thinking about singing with us again?', description: 'Everyone else across members, past sessions, prospects, trials and Open House records, excluding campaigns 1–3, paid Winter/Spring registrations, mailing opt-outs and archived contacts.' },
+  'ws27-past-interest': { title: 'Campaign 4 — Everyone else on Ailsa’s list', subject: 'Would you like to sing with us this February?', description: 'Everyone else across members, past sessions, prospects, trials and Open House records, excluding campaigns 1–3, paid Winter/Spring registrations, mailing opt-outs and archived contacts.' },
 };
 
 export const OUTREACH_LOCATIONS = ['Montreal', 'Hudson', 'Saint-Hubert', 'Pointe-Claire'] as const;
@@ -166,32 +166,33 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
   const body: Record<OutreachSegment, string[]> = {
     'ws27-returning-unpaid': [
       isLoc(own) ? `Thank you for registering for Winter/Spring 2027 in ${esc(own)}, it is so good to have you coming back.` : 'Thank you for registering for Winter/Spring 2027, it is so good to have you coming back.',
-      'I wanted to write personally because your place is held by your registration, and paying now locks it in.',
+      'There is just your session payment left to complete your registration. You’ll find the e-Transfer details below. Thank you — I’m really looking forward to singing with you again.',
       eTransferBox,
       alreadyPaid,
       'I cannot wait to sing with you again.',
     ],
     'ws27-new-unpaid': [
       isLoc(own) ? `Thank you for registering for Winter/Spring 2027 in ${esc(own)}, I am so glad you are joining us.` : 'Thank you for registering for Winter/Spring 2027, I am so glad you are joining us.',
-      'Your place is held by your registration, and paying now locks it in.',
+      'I’m looking forward to welcoming you on your first night. You don’t need any singing experience — we’ll learn together, and I’ll help you find your feet.',
+      'We’ll spend 14 weeks together, learning ten songs and finishing with a showcase for friends and family. Your song binder will be waiting on the first night, and you’ll have words and Friday practice recordings on the member portal.',
+      'To complete your registration, please send your $280 session payment using the e-Transfer details below.',
       eTransferBox,
       'If life changes, you can have a full refund within three weeks following your purchase.',
-      'Here is what the session looks like: it is a 14-week session where we learn ten songs over ten weeks, spend three weeks putting it all together, and finish with a showcase for friends and family in week fourteen.',
-      'No auditions, no experience needed, and no reading music. You learn by ear, with the words up on a screen, and when you join, everything is on our member portal: the words, the Friday practice recordings, and your song binder, which will be waiting for you on the first night.',
       alreadyPaid,
       'I cannot wait to meet you.',
     ],
     'ws27-fall-not-registered': [
       isLoc(own) ? `I have been thinking of you as we get ready for Winter/Spring 2027 in ${esc(own)}, and I wanted to write personally to say we would love to have you back.` : 'I have been thinking of you as we get ready for Winter/Spring 2027, and I wanted to write personally to say we would love to have you back.',
-      'Ten new songs, the same great energy, and another 14 weeks of singing together — it would not be the same without you.',
-      `Registration is open now at ${SITE} ($280 by e-Transfer). Spots are filling up as we get closer to February — please register online first before sending your payment, and you will receive the e-Transfer details right away once you register.`,
+      'Ten new songs, the same great energy, and another 14 weeks of singing together. I would love to share another session of singing with you.',
+      `If you’d like to join us again, please register at ${SITE}. The session is $280. Register first, and you’ll receive the e-Transfer details in your registration email.`,
       'I hope to see you in February.',
     ],
     'ws27-past-interest': [
-      isLoc(own) ? `You were part of Club Choir before, came along to try it out, or signed up to stay in touch — and I have been thinking of you as we get ready for Winter/Spring 2027 in ${esc(own)}.` : 'You were part of Club Choir before, came along to try it out, or signed up to stay in touch — and I have been thinking of you as we get ready for Winter/Spring 2027.',
-      'If you have been thinking about singing with us this session, now is the time. Ten new songs, 14 weeks together, no auditions, no experience needed, and you learn by ear — we sing together, learn together, laugh together.',
+      isLoc(own) ? `I wanted to get in touch as we get ready for Winter/Spring 2027 in ${esc(own)}.` : 'I wanted to get in touch as we get ready for Winter/Spring 2027.',
+      'If singing with Club Choir is something you’d enjoy, I’d love to welcome you.',
+      'No auditions or music-reading needed — we learn by ear and enjoy singing together. We’ll share ten new songs over 14 weeks.',
       ...(!isLoc(own) ? [allLocationsLine] : []),
-      `Registration is open now at ${SITE} ($280 by e-Transfer). Spots are filling up as we get closer to February — please register online first before sending your payment, and you will receive the e-Transfer details right away once you register.`,
+      `If you’d like to join us, please register at ${SITE}. The session is $280, and you’ll receive the e-Transfer details once you’ve registered. Please register before sending payment.`,
       'I hope to see you in February.',
     ],
   };
