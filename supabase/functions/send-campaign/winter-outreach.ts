@@ -166,7 +166,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
   const body: Record<OutreachSegment, string[]> = {
     'ws27-returning-unpaid': [
       isLoc(own) ? `Thank you for registering for Winter/Spring 2027 in ${esc(own)}, it is so good to have you coming back.` : 'Thank you for registering for Winter/Spring 2027, it is so good to have you coming back.',
-      'There is just your session payment left to complete your registration. You’ll find the e-Transfer details below. Thank you — I’m really looking forward to singing with you again.',
+      'There is just your session payment left to complete your registration. You’ll find the e-Transfer details below.',
       eTransferBox,
       alreadyPaid,
       'Wishing you a happy New Year — I’m looking forward to singing with you again in 2027.',
