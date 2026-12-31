@@ -98,7 +98,7 @@ describe('Winter/Spring 2027 outreach emails', () => {
     expect(t).toContain('clubchoir');
     expect(t).not.toMatch(/Montreal|Saint-Hubert|Pointe-Claire|Showcase|May 17|May 18|cash|January rush|first rehearsals are the week/i);
   });
-  it('makes Campaigns 2 and 3 location-specific and puts the recipient\'s own location first on Campaign 4', () => {
+  it('makes Campaigns 2, 3, and 4 location-specific with no showcase dates, cash, or Montreal spot counts', () => {
     const c2 = renderOutreach('ws27-new-unpaid', { first_name: 'Sarah', location: 'Hudson' }, 77);
     const t2 = text(c2.html);
     expect(c2.subject).toBe('Welcome to Club Choir, here is what happens next');
@@ -117,27 +117,24 @@ describe('Winter/Spring 2027 outreach emails', () => {
 
     const t4 = text(renderOutreach('ws27-past-interest', { first_name: 'Sarah', location: 'Hudson' }, 77).html);
     expect(t4).toContain('Hi Sarah,');
-    expect(t4).toContain('Your choir Hudson Tuesdays at the Legion, 7:00 to 8:30 PM Starting Tuesday, February 16, 2027 Showcase: Tuesday, May 18, 2027');
-    expect(t4).toContain('7:00 to 8:30 PM: Hudson on Tuesdays at the Legion, starting February 16, Montreal on Mondays at Kensington, starting February 8, Saint-Hubert on Wednesdays at St-Gabriel, starting February 17, and Pointe-Claire on Thursdays at Valois United, starting February 18.');
-    expect(t4).toContain('Montreal is already at 77 of 100 places, and when we are full, we are full');
+    expect(t4).toContain('Winter/Spring 2027 in Hudson');
+    expect(t4).toContain('Your choir Hudson Tuesdays at the Legion, 7:00 to 8:30 PM Starting Tuesday, February 16, 2027');
+    expect(t4).toContain('clubchoir.ca');
+    expect(t4).not.toMatch(/Montreal|Saint-Hubert|Pointe-Claire|Showcase|May 17|May 18|cash|of 100 places/i);
   });
-  it('keeps the approved order and a plain greeting when name and location are unknown', () => {
+  it('lists all four choirs and uses a plain greeting on Campaign 4 when name and location are unknown', () => {
     const t = text(renderOutreach('ws27-past-interest', { first_name: '', location: '' }, 81).html);
     expect(t).toContain('Hi, You were part of Club Choir');
     expect(t).not.toContain('Your choir');
-    expect(t).toContain('7:00 to 8:30 PM: Montreal on Mondays at Kensington, starting February 8, Hudson on Tuesdays at the Legion, starting February 16,');
-    expect(t).toContain('Montreal is already at 81 of 100 places');
+    expect(t).toContain('Montreal on Mondays at Kensington (starting February 8)');
+    expect(t).toContain('Pointe-Claire on Thursdays at Valois United (starting February 18)');
+    expect(t).not.toMatch(/Showcase|May 17|cash|of 100 places/i);
   });
   it.each(OUTREACH_SEGMENTS)('%s mentions $280, Ailsa\'s sign-off, and no hall names', segment => {
     const t = text(renderOutreach(segment, { first_name: 'Sam', location: 'Pointe-Claire' }, 77).html);
     expect(t).toContain('$280');
     expect(t).toContain('Thank you, Ailsa');
     expect(t).not.toMatch(/Kensington Hall|Knox Hall/);
-  });
-  it('Campaign 4 mentions all four locations and showcase dates', () => {
-    const t = text(renderOutreach('ws27-past-interest', { first_name: 'Sam', location: 'Pointe-Claire' }, 77).html);
-    for (const start of ['starting February 8', 'starting February 16', 'starting February 17', 'starting February 18']) expect(t).toContain(start);
-    expect(t).toContain('May 17 to 20, 2027');
   });
   it('only the unpaid-registration emails ask to ignore the note if already paid', () => {
     const has = (s: typeof OUTREACH_SEGMENTS[number], phrase: string) => renderOutreach(s, {}, 77).html.includes(phrase);

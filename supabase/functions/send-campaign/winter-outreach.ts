@@ -151,21 +151,11 @@ const esc = (s: string) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&am
 const MAIL = '<a href="mailto:ailsa@clubchoir.ca" style="color:#db2777">ailsa@clubchoir.ca</a>';
 const SITE = '<a href="https://clubchoir.ca/register" style="color:#db2777">clubchoir.ca</a>';
 
-/** The four locations in one sentence, the recipient's own first. */
-function locationList(own: string, yearOnFirst: boolean) {
-  const order = isLoc(own) ? [own, ...OUTREACH_LOCATIONS.filter(l => l !== own)] : [...OUTREACH_LOCATIONS];
-  const parts = order.map((l, i) => `${l} on ${DETAILS[l].day} at ${DETAILS[l].venue}, starting ${DETAILS[l].start}${yearOnFirst && i === 0 ? ', 2027' : ''}`);
-  return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`;
-}
-
-export function renderOutreach(segment: OutreachSegment, r: { first_name?: string; location?: string }, montrealTaken: number) {
+export function renderOutreach(segment: OutreachSegment, r: { first_name?: string; location?: string }, _montrealTaken = 0) {
   const own = r.location || '';
   const first = String(r.first_name || '').trim();
-  const montreal = `Montreal is already at ${Math.min(montrealTaken, MONTREAL_PLACES)} of ${MONTREAL_PLACES} places, and when we are full, we are full`;
-  const firstRehearsals = `Our first rehearsals are the week of February 15, 2027, 7:00 to 8:30 PM: ${locationList(own, false)}.`;
   const alreadyPaid = 'If you have already sent your payment in the last day or two, thank you, and please just ignore this note.';
-  const fee = `The session is $280 for 14 weeks, by e-transfer to ${MAIL}, or in cash, and it finishes with a showcase for friends and family in each location, May 17 to 20, 2027.`;
-  const registerNow = `You can register at ${SITE}. ${montreal}, so if you are thinking of coming back, I would love to have you settled soon.`;
+  const allLocationsLine = 'We meet once a week, 7:00 to 8:30 PM: Montreal on Mondays at Kensington (starting February 8), Hudson on Tuesdays at the Legion (starting February 16), Saint-Hubert on Wednesdays at St-Gabriel (starting February 17), and Pointe-Claire on Thursdays at Valois United (starting February 18).';
   const eTransferBox = `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;line-height:1.6">
 <div style="font-size:13px;font-weight:bold;color:#24324a;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">How to pay by e-Transfer</div>
 <div><strong>Send to:</strong> ${MAIL}</div>
@@ -197,22 +187,21 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
       'I hope to see you in February.',
     ],
     'ws27-past-interest': [
-      'You were part of Club Choir before, or came along to try it out, and I have been thinking of you as we get ready for Winter/Spring 2027.',
-      'If you have been thinking about another session with us, now is the time. It is the same format, same feeling, ten new songs, no auditions, no experience needed, you learn by ear, in a new and exciting way, and we sing together, learn together, laugh together.',
-      `${firstRehearsals} ${fee}`,
-      registerNow,
+      isLoc(own) ? `You were part of Club Choir before, came along to try it out, or signed up to stay in touch — and I have been thinking of you as we get ready for Winter/Spring 2027 in ${esc(own)}.` : 'You were part of Club Choir before, came along to try it out, or signed up to stay in touch — and I have been thinking of you as we get ready for Winter/Spring 2027.',
+      'If you have been thinking about singing with us this session, now is the time. Ten new songs, 14 weeks together, no auditions, no experience needed, and you learn by ear — we sing together, learn together, laugh together.',
+      ...(!isLoc(own) ? [allLocationsLine] : []),
+      `Registration is open now at ${SITE} ($280 by e-Transfer). Spots are filling up as we get closer to February, so if you would like to join us, reserve your place soon.`,
       'I hope to see you in February.',
     ],
   };
   const p = (text: string) => `<p style="margin:0 0 16px">${text}</p>`;
   const block = (item: string) => item.startsWith('<table') ? item : p(item);
   const d = isLoc(own) ? DETAILS[own] : null;
-  const showcaseLine = segment === 'ws27-past-interest' ? `\n<div>Showcase: ${d?.showcase}</div>` : '';
   const featured = d ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#fdf2f8;border-left:5px solid #db2777;border-radius:8px;padding:16px 18px;line-height:1.6">
 <div style="font-size:13px;font-weight:bold;color:#db2777;text-transform:uppercase;letter-spacing:.04em">Your choir</div>
 <div style="font-size:20px;font-weight:bold;color:#24324a">${esc(own)}</div>
 <div>${d.day} at ${d.venue}, 7:00 to 8:30 PM</div>
-<div>Starting <strong>${d.startLong}</strong></div>${showcaseLine}</td></tr></table>` : '';
+<div>Starting <strong>${d.startLong}</strong></div></td></tr></table>` : '';
   const [opening, ...rest] = body[segment];
   return {
     subject: OUTREACH_INFO[segment].subject,
