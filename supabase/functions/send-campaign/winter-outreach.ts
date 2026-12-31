@@ -191,11 +191,9 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
       'I cannot wait to meet you.',
     ],
     'ws27-fall-not-registered': [
-      'I have been thinking of you as we get ready for Winter/Spring 2027, and I wanted to write personally to say we would love to have you back.',
-      'It is the same format, same feeling, ten new songs, and your binder from last session is ready to go. No auditions, no experience needed, you learn by ear, in a new and exciting way, and we sing together, learn together, laugh together.',
-      `${firstRehearsals} ${fee}`,
-      registerNow,
-      'If you were hoping to try out first, please email me and I will add you to the waitlist. If numbers allow, waitlisted singers may try out on the first night, but there is no guarantee of a place, so registering is the way to be sure of your spot.',
+      isLoc(own) ? `I have been thinking of you as we get ready for Winter/Spring 2027 in ${esc(own)}, and I wanted to write personally to say we would love to have you back.` : 'I have been thinking of you as we get ready for Winter/Spring 2027, and I wanted to write personally to say we would love to have you back.',
+      'Ten new songs, the same great energy, and another 14 weeks of singing together — it would not be the same without you.',
+      `Registration is open now ($280 by e-Transfer). Spots are filling up as we get closer to February, so if you are planning to come back, head to ${SITE} to reserve your place.`,
       'I hope to see you in February.',
     ],
     'ws27-past-interest': [
@@ -209,7 +207,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
   const p = (text: string) => `<p style="margin:0 0 16px">${text}</p>`;
   const block = (item: string) => item.startsWith('<table') ? item : p(item);
   const d = isLoc(own) ? DETAILS[own] : null;
-  const showcaseLine = segment === 'ws27-returning-unpaid' || segment === 'ws27-new-unpaid' ? '' : `\n<div>Showcase: ${d?.showcase}</div>`;
+  const showcaseLine = segment === 'ws27-past-interest' ? `\n<div>Showcase: ${d?.showcase}</div>` : '';
   const featured = d ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#fdf2f8;border-left:5px solid #db2777;border-radius:8px;padding:16px 18px;line-height:1.6">
 <div style="font-size:13px;font-weight:bold;color:#db2777;text-transform:uppercase;letter-spacing:.04em">Your choir</div>
 <div style="font-size:20px;font-weight:bold;color:#24324a">${esc(own)}</div>
