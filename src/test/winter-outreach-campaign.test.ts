@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OUTREACH_SEGMENTS, OUTREACH_DRAFTS, OUTREACH_KEYS, montrealPlacesTaken, outreachAudiences, renderOutreach } from '@/lib/winter-outreach-campaign';
+import { OUTREACH_SEGMENTS, OUTREACH_DRAFTS, OUTREACH_KEYS, montrealPlacesTaken, outreachAudiences, campaign4Breakdown, beforeFall2026, renderOutreach } from '@/lib/winter-outreach-campaign';
 
 const reg = (email: string, session_label: string, payment_status: string, extra: Record<string, unknown> = {}) => ({ email, session_label, payment_status, first_name: 'Sarah', last_name: 'Test', location: 'Montreal', is_returning_member: false, ...extra });
 const emails = (list: { email: string }[]) => list.map(r => r.email).sort();
@@ -23,7 +23,7 @@ describe('Winter/Spring 2027 outreach lists', () => {
     expect(emails(lists['ws27-returning-unpaid'])).toEqual(['both@x.ca', 'returning@x.ca']);
     expect(emails(lists['ws27-new-unpaid'])).toEqual(['new@x.ca']);
     expect(emails(lists['ws27-fall-not-registered'])).toEqual(['fall@x.ca']);
-    expect(emails(lists['ws27-past-interest'])).toEqual(['fallunpaid@x.ca', 'openhouse@x.ca', 'trial@x.ca']);
+    expect(emails(lists['ws27-past-interest'])).toEqual(['fallunpaid@x.ca', 'gone@x.ca', 'openhouse@x.ca', 'refunded@x.ca', 'trial@x.ca', 'withdrawn@x.ca']);
   });
   it('never puts one person on two lists', () => {
     const all = OUTREACH_SEGMENTS.flatMap(s => lists[s].map(r => r.email));
@@ -38,6 +38,41 @@ describe('Winter/Spring 2027 outreach lists', () => {
     const out = outreachAudiences([reg('no@x.ca', 'fall-2026', 'paid'), reg('launch@x.ca', 'fall-2026', 'paid'), reg('archived@x.ca', 'try-a-session', 'free'), reg('unsub@x.ca', 'open-house-2026', 'free')],
       [{ email: 'NO@x.ca', crm_tags: ['no-email'] }, { email: 'launch@x.ca', crm_tags: ['no-email', 'notify-winter-spring-2027-launch'] }, { email: 'archived@x.ca', archived_at: '2026-09-01' }, { email: 'unsub@x.ca', crm_tags: ['unsubscribed'] }]);
     expect(OUTREACH_SEGMENTS.flatMap(s => out[s].map(r => r.email))).toEqual(['launch@x.ca']);
+  });
+  it('includes everyone remaining from all record sources and keeps campaigns 1–3 unchanged', () => {
+    const contacts = [{ id: 'old', email: 'old@x.ca', first_name: 'Older', location: 'Hudson' }, { id: 'recent', email: 'recent@x.ca', first_name: 'Recent', location: 'Montreal' }];
+    const sources = {
+      prospects: [{ email: 'prospect@x.ca', first_name: 'Pat', locations: ['Pointe-Claire'] }],
+      trial_guests: [{ email: 'trial-only@x.ca', first_name: 'Terry', location: 'Saint-Hubert' }, { email: 'PROSPECT@x.ca' }],
+      open_house_rsvps: [{ email: 'rsvp-only@x.ca' }],
+      member_sessions: [{ member_id: 'old', session_name: 'Fall 2025' }, { member_id: 'recent', session_name: 'Winter 2026' }, { member_id: 'recent', session_name: 'Fall 2026' }],
+    };
+    const registrations = [...rows, reg('older-unpaid@x.ca', 'winter-2025', 'unpaid')];
+    const out = outreachAudiences(registrations, contacts, sources);
+    for (const segment of OUTREACH_SEGMENTS.slice(0, 3)) expect(out[segment]).toEqual(lists[segment]);
+    expect(emails(out['ws27-past-interest'])).toEqual(['fallunpaid@x.ca', 'gone@x.ca', 'old@x.ca', 'older-unpaid@x.ca', 'openhouse@x.ca', 'prospect@x.ca', 'recent@x.ca', 'refunded@x.ca', 'rsvp-only@x.ca', 'trial-only@x.ca', 'trial@x.ca', 'withdrawn@x.ca']);
+    expect(out['ws27-past-interest'].find(r => r.email === 'prospect@x.ca')?.location).toBe('Pointe-Claire');
+    expect(campaign4Breakdown(out['ws27-past-interest'], registrations, contacts, sources)).toEqual({ tried_out: 3, registered_unpaid: 2, earlier_members: 1, other: 6 });
+  });
+  it('blocks do-not-email and archived contacts even when another source lists them', () => {
+    const contacts = [{ email: 'no@x.ca', crm_tags: ['no-email', 'notify-winter-spring-2027-launch'] }, { email: 'archived@x.ca', archived_at: '2026-01-01' }, { email: 'unsub@x.ca', crm_tags: ['unsubscribed'] }];
+    const sources = { prospects: contacts.map(c => ({ email: c.email })), trial_guests: [{ email: 'rachelsantini09@gmail.com' }] };
+    expect(outreachAudiences([], contacts, sources)['ws27-past-interest']).toEqual([]);
+  });
+  it('excludes paid current-session records, including removed ones, and deduplicates across sources', () => {
+    const registrations = [reg('paid@x.ca', 'winter-spring-2027', 'paid', { removed_at: '2026-12-01' }), reg('same@x.ca', 'fall-2026', 'unpaid', { first_name: 'Sarah', location: 'Hudson' })];
+    const out = outreachAudiences(registrations, [{ email: 'PAID@x.ca' }, { email: ' SAME@x.ca ', first_name: 'Other' }], { prospects: [{ email: 'same@x.ca' }] });
+    expect(out['ws27-past-interest']).toEqual([{ email: 'same@x.ca', first_name: 'Sarah', last_name: 'Test', location: 'Hudson' }]);
+  });
+  it('does not count a duplicate member record as pre-Fall when the same email joined Fall 2026', () => {
+    const contacts = [{ id: 'old', email: 'same@x.ca' }, { id: 'fall', email: 'SAME@x.ca' }];
+    const sources = { member_sessions: [{ member_id: 'old', session_name: 'Fall 2025' }, { member_id: 'fall', session_name: 'Fall 2026' }] };
+    const list = outreachAudiences([], contacts, sources)['ws27-past-interest'];
+    expect(campaign4Breakdown(list, [], contacts, sources)).toEqual({ tried_out: 0, registered_unpaid: 0, earlier_members: 0, other: 1 });
+  });
+  it('recognizes sessions before Fall 2026 across years and seasons', () => {
+    expect(['Fall 2025', 'Winter 2025', 'Winter 2026', 'Spring 2026', 'Summer 2026'].map(beforeFall2026)).toEqual([true, true, true, true, true]);
+    expect(['Fall 2026', 'Winter 2027', 'Fall 2027', 'unknown'].map(beforeFall2026)).toEqual([false, false, false, false]);
   });
   it('counts every active Montreal registration toward the places taken', () => {
     expect(montrealPlacesTaken([reg('a@x.ca', 'winter-spring-2027', 'paid'), reg('b@x.ca', 'winter-spring-2027', 'unpaid'), reg('c@x.ca', 'winter-spring-2027', 'unpaid', { removed_at: '2026-12-29' }), reg('d@x.ca', 'winter-spring-2027', 'paid', { location: 'Hudson' }), reg('e@x.ca', 'fall-2026', 'paid')])).toBe(2);

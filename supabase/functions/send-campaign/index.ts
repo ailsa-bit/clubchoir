@@ -1148,7 +1148,7 @@ let outreachMontrealTaken = 0;
 
 async function loadRecipients(supabase: any, segment: Segment): Promise<Recipient[]> {
   if (isOutreach(segment)) {
-    // Page through both tables; never silently truncate the paid or opt-out exclusions.
+    // Page through every source; never truncate recipients or exclusions.
     const readAll = async (table: string, columns: string) => {
       const rows: any[] = [];
       for (;;) {
@@ -1160,10 +1160,19 @@ async function loadRecipients(supabase: any, segment: Segment): Promise<Recipien
     };
     const [registrations, contacts] = await Promise.all([
       readAll("session_registrations", "id,email,first_name,last_name,location,session_label,payment_status,is_returning_member,removed_at,created_at"),
-      readAll("members", "id,email,crm_tags,archived_at"),
+      readAll("members", "id,email,first_name,last_name,location,created_at,crm_tags,archived_at"),
     ]);
+    const sources = segment === 'ws27-past-interest' ? await (async () => {
+      const [prospects, trial_guests, open_house_rsvps, member_sessions] = await Promise.all([
+        readAll("prospects", "id,email,first_name,last_name,locations,created_at"),
+        readAll("trial_guests", "id,email,first_name,last_name,location,created_at"),
+        readAll("open_house_rsvps", "id,email,first_name,last_name,location,created_at"),
+        readAll("member_sessions", "id,member_id,session_name"),
+      ]);
+      return { prospects, trial_guests, open_house_rsvps, member_sessions };
+    })() : {};
     outreachMontrealTaken = montrealPlacesTaken(registrations);
-    return outreachAudiences(registrations, contacts)[segment];
+    return outreachAudiences(registrations, contacts, sources)[segment];
   }
   const videoLocation = segment === HUDSON_NEW_YEAR_SEGMENT ? "Hudson" : fallVideoLocation(segment);
   if (videoLocation) {

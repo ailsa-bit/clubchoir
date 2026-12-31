@@ -12,7 +12,7 @@ export const OUTREACH_INFO: Record<OutreachSegment, { title: string; subject: st
   'ws27-returning-unpaid': { title: 'Campaign 1 — Returning members, registered but not paid', subject: 'Your spot is waiting, and Montreal is filling up', description: 'Returning members with an unpaid Winter/Spring 2027 registration.' },
   'ws27-new-unpaid': { title: 'Campaign 2 — New members, registered but not paid', subject: 'Welcome to Club Choir, here is what happens next', description: 'New members with an unpaid Winter/Spring 2027 registration.' },
   'ws27-fall-not-registered': { title: 'Campaign 3 — Fall 2026 members not yet registered', subject: 'We would love to have you back in February', description: 'Paid Fall 2026 members with no Winter/Spring 2027 registration.' },
-  'ws27-past-interest': { title: 'Campaign 4 — Past registrants who never became members', subject: 'Thinking about singing with us again?', description: 'Unpaid Fall 2026, Try a Session and Open House sign-ups with no Winter/Spring 2027 registration.' },
+  'ws27-past-interest': { title: 'Campaign 4 — Everyone else on Ailsa’s list', subject: 'Thinking about singing with us again?', description: 'Everyone else across members, past sessions, prospects, trials and Open House records, excluding campaigns 1–3, paid Winter/Spring registrations, mailing opt-outs and archived contacts.' },
 };
 
 export const OUTREACH_LOCATIONS = ['Montreal', 'Hudson', 'Saint-Hubert', 'Pointe-Claire'] as const;
@@ -27,13 +27,22 @@ export const MONTREAL_PLACES = 100;
 export const RACHEL_EMAIL = 'rachelsantini09@gmail.com';
 const NEVER = new Set(['testmember@clubchoir.ca', RACHEL_EMAIL]);
 const CURRENT = 'winter-spring-2027';
-const PAST = ['fall-2026', 'try-a-session', 'open-house-2026'];
 
 export interface OutreachRegistration {
   email: string; first_name: string; last_name?: string | null; location: string; session_label: string;
   payment_status: string; is_returning_member?: boolean | null; removed_at?: string | null; created_at?: string | null;
 }
-export interface OutreachContact { email?: string | null; crm_tags?: string[] | null; archived_at?: string | null }
+export interface OutreachContact {
+  id?: string; email?: string | null; first_name?: string | null; last_name?: string | null;
+  location?: string | null; locations?: string[] | null; created_at?: string | null;
+  crm_tags?: string[] | null; archived_at?: string | null;
+}
+export interface OutreachSources {
+  prospects?: OutreachContact[];
+  trial_guests?: OutreachContact[];
+  open_house_rsvps?: OutreachContact[];
+  member_sessions?: { member_id: string; session_name: string }[];
+}
 export interface OutreachRecipient { email: string; first_name: string; last_name: string; location: string }
 
 const key = (email: unknown) => String(email || '').trim().toLowerCase();
@@ -45,7 +54,7 @@ export function montrealPlacesTaken(registrations: OutreachRegistration[]) {
 }
 
 /** The four lists. A person appears in at most one; the earlier campaign wins. */
-export function outreachAudiences(registrations: OutreachRegistration[], contacts: OutreachContact[]): Record<OutreachSegment, OutreachRecipient[]> {
+export function outreachAudiences(registrations: OutreachRegistration[], contacts: OutreachContact[], sources: OutreachSources = {}): Record<OutreachSegment, OutreachRecipient[]> {
   const optedOut = new Set<string>();
   for (const c of contacts) {
     const tags = c.crm_tags || [];
@@ -57,17 +66,16 @@ export function outreachAudiences(registrations: OutreachRegistration[], contact
   const current = active.filter(r => r.session_label === CURRENT);
   const registered = new Set(current.map(r => r.email));
   const paidNow = new Set(current.filter(r => r.payment_status === 'paid').map(r => r.email));
-  const fallPaid = new Set(active.filter(r => r.session_label === 'fall-2026' && r.payment_status === 'paid').map(r => r.email));
   const owes = (r: OutreachRegistration) => !['paid', 'free'].includes(r.payment_status);
   const rules: Record<OutreachSegment, (r: OutreachRegistration) => boolean> = {
     'ws27-returning-unpaid': r => r.session_label === CURRENT && !!r.is_returning_member && owes(r),
     'ws27-new-unpaid': r => r.session_label === CURRENT && !r.is_returning_member && owes(r),
     'ws27-fall-not-registered': r => r.session_label === 'fall-2026' && r.payment_status === 'paid' && !registered.has(r.email),
-    'ws27-past-interest': r => PAST.includes(r.session_label) && ['unpaid', 'free'].includes(r.payment_status) && !registered.has(r.email) && !fallPaid.has(r.email),
+    'ws27-past-interest': () => false, // Rebuilt from all record sources below.
   };
   const taken = new Set<string>();
   const out = {} as Record<OutreachSegment, OutreachRecipient[]>;
-  for (const segment of OUTREACH_SEGMENTS) {
+  for (const segment of OUTREACH_SEGMENTS.slice(0, 3)) {
     const picked = new Map<string, OutreachRegistration>();
     for (const r of active) {
       if (!rules[segment](r)) continue;
@@ -81,7 +89,62 @@ export function outreachAudiences(registrations: OutreachRegistration[], contact
       .map(r => ({ email: r.email, first_name: String(r.first_name || '').trim(), last_name: String(r.last_name || '').trim(), location: isLoc(r.location) ? r.location : '' }))
       .sort((a, b) => `${a.last_name} ${a.first_name} ${a.email}`.localeCompare(`${b.last_name} ${b.first_name} ${b.email}`));
   }
+  // Campaigns 1–3 above keep their original selection. Campaign 4 is the
+  // complement across every record source, not a previous-registration filter.
+  const blocked = new Set(optedOut);
+  for (const c of [...contacts, ...(sources.prospects || [])]) {
+    if (c.archived_at || (c.crm_tags || []).some(t => ['no-email', 'unsubscribed'].includes(t))) blocked.add(key(c.email));
+  }
+  // A paid current-session record blocks this campaign even if later removed.
+  for (const r of registrations) if (r.session_label === CURRENT && r.payment_status === 'paid') blocked.add(key(r.email));
+  const candidates: OutreachContact[] = [
+    ...registrations.slice().sort((a, b) => Number(!!a.removed_at) - Number(!!b.removed_at) || String(b.created_at || '').localeCompare(String(a.created_at || ''))),
+    ...contacts, ...(sources.prospects || []), ...(sources.trial_guests || []), ...(sources.open_house_rsvps || []),
+  ];
+  const picked = new Map<string, OutreachRecipient>();
+  for (const c of candidates) {
+    const email = key(c.email);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || NEVER.has(email) || blocked.has(email) || taken.has(email)) continue;
+    const loc = c.location || (c.locations || []).find(isLoc) || '';
+    const next = { email, first_name: String(c.first_name || '').trim(), last_name: String(c.last_name || '').trim(), location: isLoc(loc) ? loc : '' };
+    const previous = picked.get(email);
+    if (!previous) picked.set(email, next);
+    else {
+      // Preserve the latest registration's details, filling gaps from other records.
+      previous.first_name ||= next.first_name;
+      previous.last_name ||= next.last_name;
+      previous.location ||= next.location;
+    }
+  }
+  out['ws27-past-interest'] = [...picked.values()].sort((a, b) => `${a.last_name} ${a.first_name} ${a.email}`.localeCompare(`${b.last_name} ${b.first_name} ${b.email}`));
   return out;
+}
+
+/** Season names in member_sessions are human-readable, not sortable strings. */
+export function beforeFall2026(session: string) {
+  const match = session.trim().match(/^(winter|spring|summer|fall|autumn)[ -]+(\d{4})$/i);
+  if (!match) return false;
+  return Number(match[2]) < 2026 || (Number(match[2]) === 2026 && !['fall', 'autumn'].includes(match[1].toLowerCase()));
+}
+
+/** Exclusive reporting buckets: tried out, previous unpaid, earlier member, other. */
+export function campaign4Breakdown(recipients: OutreachRecipient[], registrations: OutreachRegistration[], contacts: OutreachContact[], sources: OutreachSources = {}) {
+  const trial = new Set([...(sources.trial_guests || []).map(r => key(r.email)), ...registrations.filter(r => r.session_label === 'try-a-session').map(r => key(r.email))]);
+  const unpaid = new Set(registrations.filter(r => r.payment_status === 'unpaid' && (r.session_label === 'fall-2026' || beforeFall2026(r.session_label))).map(r => key(r.email)));
+  const history = sources.member_sessions || [];
+  const fall = new Set(history.filter(r => r.session_name.trim().toLowerCase() === 'fall 2026').map(r => r.member_id));
+  const earlier = new Set(history.filter(r => beforeFall2026(r.session_name) && !fall.has(r.member_id)).map(r => r.member_id));
+  const fallEmails = new Set(contacts.filter(c => c.id && fall.has(c.id)).map(c => key(c.email)));
+  const members = new Set(contacts.filter(c => c.id && earlier.has(c.id) && !fallEmails.has(key(c.email))).map(c => key(c.email)));
+  const counts = { tried_out: 0, registered_unpaid: 0, earlier_members: 0, other: 0 };
+  for (const r of recipients) {
+    const email = key(r.email);
+    if (trial.has(email)) counts.tried_out++;
+    else if (unpaid.has(email)) counts.registered_unpaid++;
+    else if (members.has(email)) counts.earlier_members++;
+    else counts.other++;
+  }
+  return counts;
 }
 
 const esc = (s: string) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));

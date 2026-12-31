@@ -198,3 +198,7 @@
 - [x] Build four mutually exclusive English drafts with first-name greeting, featured own location and live Montreal figure (35, 64, 175 and 196 recipients; no overlap; Rachel and paid registrations excluded).
 - [x] Verify cards, previews, recipient lists and that the server refuses to send a draft; nothing sent.
 - [ ] Waiting on Ailsa: approval of each campaign before its Send button is switched on; French versions to follow.
+
+## Campaign 4 audience revision
+- [x] Rebuild only Campaign 4 from all six record sources, preserving exclusions and drafts (437 recipients).
+- [x] Verify 437 live recipients: 26 tried out, 102 previous unpaid, 47 pre-Fall members, 262 other; no overlap, Campaigns 1–3 unchanged (35/64/175), 92 tests passed, all sending held and no sends logged. Identify Valérie Garcia as the Campaign 1 no-payment-emails contact.
