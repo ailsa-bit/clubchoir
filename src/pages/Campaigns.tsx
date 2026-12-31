@@ -62,7 +62,7 @@ const CURRENT_CAMPAIGN_KEYS: Partial<Record<Segment, string>> = { ...OUTREACH_KE
 
 const SEGMENTS: { key: Segment; title: string; description: string; color: string }[] = [...OUTREACH_SEGMENTS.map(key => ({
   key, title: OUTREACH_INFO[key].title,
-  description: `Subject: “${OUTREACH_INFO[key].subject}”. ${OUTREACH_INFO[key].description} English only. Greets each person by first name and features their own location; choose a location below to preview that version. Paid Winter/Spring 2027 registrations, Rachel Santini and mailing opt-outs are excluded, and nobody is on more than one of the four lists.`,
+  description: `Subject: “${OUTREACH_INFO[key].subject}”. ${OUTREACH_INFO[key].description} English followed by French. Greets each person by first name and features their own location; choose a location below to preview that version. Paid Winter/Spring 2027 registrations, Rachel Santini and mailing opt-outs are excluded, and nobody is on more than one of the four lists.`,
   color: "border-amber-300 bg-amber-50",
 })), { key: HUDSON_NEW_YEAR_SEGMENT, title: HUDSON_NEW_YEAR_TITLE, description: "Approved English + French invitation: renewed Legion contract, February 16 return, 14 weeks, song-list announcement and registration. Confirmed Fall Hudson members only, excluding mailing opt-outs.", color: "border-primary/30 bg-primary/5" }, ...Object.entries(FALL_VIDEO_LOCATION).map(([key, location]) => ({
   key: key as FallVideoSegment, title: `${location} — Showcase video`,

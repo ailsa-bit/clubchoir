@@ -204,6 +204,65 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
 <div style="font-size:20px;font-weight:bold;color:#24324a">${esc(own)}</div>
 <div>${d.day} at ${d.venue}, 7:00 to 8:30 PM</div>
 <div>Starting <strong>${d.startLong}</strong></div></td></tr></table>` : '';
+  const frenchLocation = own === 'Montreal' ? 'Montréal' : own;
+  const whereFr = isLoc(own) ? ` à ${esc(frenchLocation)}` : '';
+  const transferFr = `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;line-height:1.6">
+<div style="font-size:13px;font-weight:bold;color:#24324a;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Comment payer par virement Interac</div>
+<div><strong>Destinataire :</strong> ${MAIL}</div>
+<div><strong>Montant :</strong> 280,00 $ CAD</div>
+<div><strong>Question de sécurité :</strong> What is the choir name? <em>(Quel est le nom de la chorale ?)</em></div>
+<div><strong>Réponse :</strong> clubchoir <em>(un seul mot, tout en minuscules)</em></div></td></tr></table>`;
+  const paidFr = 'Si vous avez déjà envoyé votre paiement au cours des derniers jours, merci ! Vous pouvez simplement ignorer ce rappel.';
+  const french: Record<OutreachSegment, string[]> = {
+    'ws27-returning-unpaid': [
+      `Merci de vous être inscrit à la session Hiver/Printemps 2027${whereFr}. Je suis tellement heureuse de vous retrouver.`,
+      'Il ne reste que le paiement de la session pour compléter votre inscription. Vous trouverez les renseignements pour le virement Interac ci-dessous.',
+      transferFr, paidFr,
+      'Je vous souhaite une bonne année — j’ai hâte de chanter à nouveau avec vous en 2027.',
+    ],
+    'ws27-new-unpaid': [
+      `Merci de vous être inscrit à la session Hiver/Printemps 2027${whereFr}. Je suis tellement heureuse que vous vous joigniez à nous.`,
+      'J’ai hâte de vous accueillir à votre première soirée. Aucune expérience en chant n’est nécessaire — nous apprendrons ensemble, et je vous aiderai à vous sentir à l’aise.',
+      'Nous passerons 14 semaines ensemble à apprendre dix chansons, pour terminer avec un spectacle pour nos proches. Votre cartable de chansons vous attendra à la première soirée, et vous trouverez les paroles et les enregistrements de pratique du vendredi sur le portail des membres.',
+      'Pour compléter votre inscription, veuillez envoyer votre paiement de 280 $ en suivant les renseignements pour le virement Interac ci-dessous.',
+      transferFr,
+      'Si votre situation change, vous pouvez obtenir un remboursement complet dans les trois semaines suivant votre achat.',
+      paidFr,
+      'Je vous souhaite une bonne année — j’ai hâte de vous accueillir et de chanter ensemble en 2027.',
+    ],
+    'ws27-fall-not-registered': [
+      `Je pense à vous alors que nous préparons la session Hiver/Printemps 2027${whereFr}, et je voulais vous écrire personnellement pour vous dire que nous aimerions beaucoup vous retrouver.`,
+      'Dix nouvelles chansons, la même belle énergie et 14 autres semaines à chanter ensemble. J’aimerais beaucoup partager une autre session de chant avec vous.',
+      `Si vous souhaitez revenir, inscrivez-vous sur ${SITE}. La session coûte 280 $. Inscrivez-vous d’abord : vous recevrez les renseignements pour le virement Interac dans votre courriel de confirmation d’inscription.`,
+      'Je vous souhaite une bonne année — j’espère que nous chanterons à nouveau ensemble en 2027.',
+    ],
+    'ws27-past-interest': [
+      `Je voulais vous donner des nouvelles alors que nous préparons la session Hiver/Printemps 2027${whereFr}.`,
+      'Si chanter avec Club Choir vous tente, j’aimerais beaucoup vous accueillir.',
+      'Pas d’audition ni besoin de savoir lire la musique — nous apprenons à l’oreille et prenons plaisir à chanter ensemble. Nous découvrirons dix nouvelles chansons au fil de 14 semaines.',
+      ...(!isLoc(own) ? ['Nous nous retrouvons une fois par semaine, de 19 h à 20 h 30 : Montréal les lundis à Kensington (dès le 8 février), Hudson les mardis à la Légion (dès le 16 février), Saint-Hubert les mercredis à St-Gabriel (dès le 17 février) et Pointe-Claire les jeudis à Valois United (dès le 18 février).'] : []),
+      `Si vous souhaitez vous joindre à nous, inscrivez-vous sur ${SITE}. La session coûte 280 $, et vous recevrez les renseignements pour le virement Interac après votre inscription. Veuillez vous inscrire avant d’envoyer votre paiement.`,
+      'Je vous souhaite une bonne année — peut-être que 2027 sera une année où nous chanterons ensemble !',
+    ],
+  };
+  const datesFr: Record<Loc, { day: string; venue: string; start: string }> = {
+    Montreal: { day: 'Les lundis', venue: 'Kensington', start: 'lundi 8 février 2027' },
+    Hudson: { day: 'Les mardis', venue: 'la Légion', start: 'mardi 16 février 2027' },
+    'Saint-Hubert': { day: 'Les mercredis', venue: 'St-Gabriel', start: 'mercredi 17 février 2027' },
+    'Pointe-Claire': { day: 'Les jeudis', venue: 'Valois United', start: 'jeudi 18 février 2027' },
+  };
+  const f = isLoc(own) ? datesFr[own] : null;
+  const featuredFr = f ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#fdf2f8;border-left:5px solid #db2777;border-radius:8px;padding:16px 18px;line-height:1.6">
+<div style="font-size:13px;font-weight:bold;color:#db2777;text-transform:uppercase;letter-spacing:.04em">Votre chorale</div>
+<div style="font-size:20px;font-weight:bold;color:#24324a">${esc(frenchLocation)}</div>
+<div>${f.day} à ${f.venue}, de 19 h à 20 h 30</div>
+<div>Début : <strong>${f.start}</strong></div></td></tr></table>` : '';
+  const [openingFr, ...restFr] = french[segment];
+  const frenchHtml = `<div lang="fr" style="margin-top:32px;padding-top:24px;border-top:1px solid #dbe1e8">
+<h2 style="font-size:18px;color:#db2777;margin:0 0 20px">Version française</h2>
+${p(first ? `Bonjour ${esc(first)},` : 'Bonjour,')}
+${p(openingFr)}${featuredFr}${restFr.map(block).join('\n')}
+${p('Tra-la-la,<br>Ailsa')}</div>`;
   const [opening, ...rest] = body[segment];
   const unsubscribeLink = unsubscribeUrl ? ` &nbsp;·&nbsp; <a href="${esc(unsubscribeUrl)}" style="color:#7b8794;text-decoration:underline">Unsubscribe</a>` : '';
   return {
@@ -214,7 +273,8 @@ ${p(opening)}
 ${featured}
 ${rest.map(block).join('\n')}
 ${p('Tra-la-la,<br>Ailsa')}
-<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #dbe1e8;font-size:12px;color:#7b8794">You are receiving this because you signed up with Club Choir. To stop receiving these emails, reply or write to ${MAIL}.${unsubscribeLink}</p>
+${frenchHtml}
+<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #dbe1e8;font-size:12px;color:#7b8794">You are receiving this because you signed up with Club Choir. To stop receiving these emails, reply or write to ${MAIL}.${unsubscribeLink}<br>Vous recevez ce courriel parce que vous avez manifesté votre intérêt pour Club Choir. Pour ne plus recevoir ces courriels, répondez à ce message ou écrivez à ${MAIL}.${unsubscribeUrl ? ` &nbsp;·&nbsp; <a href="${esc(unsubscribeUrl)}" style="color:#7b8794;text-decoration:underline">Se désabonner</a>` : ''}</p>
 </td></tr></table></td></tr></table></body></html>`,
   };
 }
