@@ -99,6 +99,15 @@ describe('Winter/Spring 2027 outreach emails', () => {
     expect(t).not.toMatch(/Montreal|Saint-Hubert|Pointe-Claire|Showcase|May 17|May 18|cash|January rush|first rehearsals are the week/i);
   });
   it('greets by first name and puts the recipient\'s own location first on Campaigns 2–4', () => {
+    const c2 = renderOutreach('ws27-new-unpaid', { first_name: 'Sarah', location: 'Hudson' }, 77);
+    const t2 = text(c2.html);
+    expect(c2.subject).toBe('Welcome to Club Choir, here is what happens next');
+    expect(t2).toContain('Thank you for registering for Winter/Spring 2027 in Hudson, I am so glad you are joining us.');
+    expect(t2).toContain('Your choir Hudson Tuesdays at the Legion, 7:00 to 8:30 PM Starting Tuesday, February 16, 2027');
+    expect(t2).toContain('How to pay by e-Transfer');
+    expect(t2).toContain('full refund within three weeks following your purchase');
+    expect(t2).not.toMatch(/Montreal|Saint-Hubert|Pointe-Claire|May 17|May 18|cash|of 100 places/i);
+
     const t = text(renderOutreach('ws27-fall-not-registered', { first_name: 'Sarah', location: 'Hudson' }, 77).html);
     expect(t).toContain('Hi Sarah,');
     expect(t).toContain('Your choir Hudson Tuesdays at the Legion, 7:00 to 8:30 PM Starting Tuesday, February 16, 2027 Showcase: Tuesday, May 18, 2027');
@@ -106,12 +115,11 @@ describe('Winter/Spring 2027 outreach emails', () => {
     expect(t).toContain('Montreal is already at 77 of 100 places, and when we are full, we are full');
   });
   it('keeps the approved order and a plain greeting when name and location are unknown', () => {
-    const t = text(renderOutreach('ws27-new-unpaid', { first_name: '', location: '' }, 81).html);
-    expect(t).toContain('Hi, Thank you for registering');
+    const t = text(renderOutreach('ws27-past-interest', { first_name: '', location: '' }, 81).html);
+    expect(t).toContain('Hi, You were part of Club Choir');
     expect(t).not.toContain('Your choir');
-    expect(t).toContain('We meet once a week, 7:00 to 8:30 PM: Montreal on Mondays at Kensington, starting February 8, 2027, Hudson on Tuesdays at the Legion, starting February 16,');
+    expect(t).toContain('7:00 to 8:30 PM: Montreal on Mondays at Kensington, starting February 8, Hudson on Tuesdays at the Legion, starting February 16,');
     expect(t).toContain('Montreal is already at 81 of 100 places');
-    expect(t).toContain('full refund within three weeks following your purchase');
   });
   it.each(OUTREACH_SEGMENTS)('%s mentions $280, Ailsa\'s sign-off, and no hall names', segment => {
     const t = text(renderOutreach(segment, { first_name: 'Sam', location: 'Pointe-Claire' }, 77).html);
@@ -119,7 +127,7 @@ describe('Winter/Spring 2027 outreach emails', () => {
     expect(t).toContain('Thank you, Ailsa');
     expect(t).not.toMatch(/Kensington Hall|Knox Hall/);
   });
-  it.each(OUTREACH_SEGMENTS.slice(1))('%s mentions all four locations and showcase dates', segment => {
+  it.each(OUTREACH_SEGMENTS.slice(2))('%s mentions all four locations and showcase dates', segment => {
     const t = text(renderOutreach(segment, { first_name: 'Sam', location: 'Pointe-Claire' }, 77).html);
     for (const start of ['starting February 8', 'starting February 16', 'starting February 17', 'starting February 18']) expect(t).toContain(start);
     expect(t).toContain('May 17 to 20, 2027');

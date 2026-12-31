@@ -181,11 +181,12 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
       'I cannot wait to sing with you again.',
     ],
     'ws27-new-unpaid': [
-      'Thank you for registering for Winter/Spring 2027, I am so glad you are joining us.',
-      `Your place is held by your registration, and paying now locks it in. It is $280 for the whole session, 14 weeks, by e-transfer to ${MAIL}, or in cash. If life changes, you can have a full refund within three weeks following your purchase.`,
-      `Here is what the session looks like. We meet once a week, 7:00 to 8:30 PM: ${locationList(own, true)}. We learn ten songs over ten weeks, then spend three weeks putting it all together, and week fourteen is our showcase for friends and family, May 17 to 20, 2027.`,
+      isLoc(own) ? `Thank you for registering for Winter/Spring 2027 in ${esc(own)}, I am so glad you are joining us.` : 'Thank you for registering for Winter/Spring 2027, I am so glad you are joining us.',
+      'Your place is held by your registration, and paying now locks it in.',
+      eTransferBox,
+      'If life changes, you can have a full refund within three weeks following your purchase.',
+      'Here is what the session looks like: it is a 14-week session where we learn ten songs over ten weeks, spend three weeks putting it all together, and finish with a showcase for friends and family in week fourteen.',
       'No auditions, no experience needed, and no reading music. You learn by ear, with the words up on a screen, and when you join, everything is on our member portal: the words, the Friday practice recordings, and your song binder, which will be waiting for you on the first night.',
-      `${montreal}, so if you know you want to sing with us, now is the time.`,
       alreadyPaid,
       'I cannot wait to meet you.',
     ],
@@ -208,7 +209,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
   const p = (text: string) => `<p style="margin:0 0 16px">${text}</p>`;
   const block = (item: string) => item.startsWith('<table') ? item : p(item);
   const d = isLoc(own) ? DETAILS[own] : null;
-  const showcaseLine = segment === 'ws27-returning-unpaid' ? '' : `\n<div>Showcase: ${d?.showcase}</div>`;
+  const showcaseLine = segment === 'ws27-returning-unpaid' || segment === 'ws27-new-unpaid' ? '' : `\n<div>Showcase: ${d?.showcase}</div>`;
   const featured = d ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:4px 0 20px"><tr><td style="background:#fdf2f8;border-left:5px solid #db2777;border-radius:8px;padding:16px 18px;line-height:1.6">
 <div style="font-size:13px;font-weight:bold;color:#db2777;text-transform:uppercase;letter-spacing:.04em">Your choir</div>
 <div style="font-size:20px;font-weight:bold;color:#24324a">${esc(own)}</div>
