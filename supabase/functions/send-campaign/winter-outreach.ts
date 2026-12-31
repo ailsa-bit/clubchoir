@@ -169,7 +169,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
       'There is just your session payment left to complete your registration. You’ll find the e-Transfer details below. Thank you — I’m really looking forward to singing with you again.',
       eTransferBox,
       alreadyPaid,
-      'I cannot wait to sing with you again.',
+      'Wishing you a happy New Year — I’m looking forward to singing with you again in 2027.',
     ],
     'ws27-new-unpaid': [
       isLoc(own) ? `Thank you for registering for Winter/Spring 2027 in ${esc(own)}, I am so glad you are joining us.` : 'Thank you for registering for Winter/Spring 2027, I am so glad you are joining us.',
@@ -179,13 +179,13 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
       eTransferBox,
       'If life changes, you can have a full refund within three weeks following your purchase.',
       alreadyPaid,
-      'I cannot wait to meet you.',
+      'Wishing you a happy New Year — I’m looking forward to welcoming you and singing together in 2027.',
     ],
     'ws27-fall-not-registered': [
       isLoc(own) ? `I have been thinking of you as we get ready for Winter/Spring 2027 in ${esc(own)}, and I wanted to write personally to say we would love to have you back.` : 'I have been thinking of you as we get ready for Winter/Spring 2027, and I wanted to write personally to say we would love to have you back.',
       'Ten new songs, the same great energy, and another 14 weeks of singing together. I would love to share another session of singing with you.',
       `If you’d like to join us again, please register at ${SITE}. The session is $280. Register first, and you’ll receive the e-Transfer details in your registration email.`,
-      'I hope to see you in February.',
+      'Wishing you a happy New Year — I hope we’ll be singing together again in 2027.',
     ],
     'ws27-past-interest': [
       isLoc(own) ? `I wanted to get in touch as we get ready for Winter/Spring 2027 in ${esc(own)}.` : 'I wanted to get in touch as we get ready for Winter/Spring 2027.',
@@ -193,7 +193,7 @@ export function renderOutreach(segment: OutreachSegment, r: { first_name?: strin
       'No auditions or music-reading needed — we learn by ear and enjoy singing together. We’ll share ten new songs over 14 weeks.',
       ...(!isLoc(own) ? [allLocationsLine] : []),
       `If you’d like to join us, please register at ${SITE}. The session is $280, and you’ll receive the e-Transfer details once you’ve registered. Please register before sending payment.`,
-      'I hope to see you in February.',
+      'Wishing you a happy New Year — perhaps 2027 will be a year of singing together!',
     ],
   };
   const p = (text: string) => `<p style="margin:0 0 16px">${text}</p>`;
@@ -213,7 +213,7 @@ ${p(first ? `Hi ${esc(first)},` : 'Hi,')}
 ${p(opening)}
 ${featured}
 ${rest.map(block).join('\n')}
-${p('Thank you,<br>Ailsa')}
+${p('Tra-la-la,<br>Ailsa')}
 <p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #dbe1e8;font-size:12px;color:#7b8794">You are receiving this because you signed up with Club Choir. To stop receiving these emails, reply or write to ${MAIL}.${unsubscribeLink}</p>
 </td></tr></table></td></tr></table></body></html>`,
   };

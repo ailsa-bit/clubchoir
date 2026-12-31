@@ -146,7 +146,7 @@ describe('Winter/Spring 2027 outreach emails', () => {
   it.each(OUTREACH_SEGMENTS)('%s mentions $280, Ailsa\'s sign-off, and no hall names', segment => {
     const t = text(renderOutreach(segment, { first_name: 'Sam', location: 'Pointe-Claire' }, 77).html);
     expect(t).toContain('$280');
-    expect(t).toContain('Thank you, Ailsa');
+    expect(t).toContain('Tra-la-la, Ailsa');
     expect(t).not.toMatch(/Kensington Hall|Knox Hall/);
   });
   it('keeps the footer line and adds the personalized unsubscribe link', () => {
