@@ -32,10 +32,11 @@ const Index = () => {
   const isFr = language === "fr";
   const [showAllTestimonials, setShowAllTestimonials] = useState(false);
 
-  // FAQ reordered: registration mindset first (cost, audition, miss, music), then softer questions
+  // FAQ reordered: registration mindset first (cost, audition, tryout, miss, music), then softer questions
   const faqItems = [
     { q: t("home.faq.q.cost"), a: t("home.faq.a.cost") },
     { q: t("home.faq.q.audition"), a: t("home.faq.a.audition") },
+    { q: t("home.faq.q.tryout"), a: t("home.faq.a.tryout") },
     { q: t("home.faq.q.miss"), a: t("home.faq.a.miss") },
     { q: t("home.faq.q.music"), a: t("home.faq.a.music") },
     { q: t("home.faq.q.shy"), a: t("home.faq.a.shy") },

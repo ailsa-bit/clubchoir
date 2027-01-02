@@ -23,6 +23,7 @@ const ChoirLocation = () => {
     { q: t("home.faq.q.music"), a: t("home.faq.a.music") },
     { q: t("home.faq.q.shy"), a: t("home.faq.a.shy") },
     { q: t("home.faq.q.audition"), a: t("home.faq.a.audition") },
+    { q: t("home.faq.q.tryout"), a: t("home.faq.a.tryout") },
     { q: t("home.faq.q.kind"), a: t("home.faq.a.kind") },
     { q: t("home.faq.q.bring"), a: t("home.faq.a.bring") },
   ];
